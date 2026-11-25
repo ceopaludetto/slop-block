@@ -1,0 +1,22 @@
+id: no-debug-output-dart
+snapshots:
+  "void run() {\n  debugPrint(\"ready\");\n}\n":
+    labels:
+    - source: debugPrint("ready")
+      style: primary
+      start: 15
+      end: 34
+    - source: debugPrint
+      style: secondary
+      start: 15
+      end: 25
+  "void run() {\n  print(\"ready\");\n}\n":
+    labels:
+    - source: print("ready")
+      style: primary
+      start: 15
+      end: 29
+    - source: print
+      style: secondary
+      start: 15
+      end: 20

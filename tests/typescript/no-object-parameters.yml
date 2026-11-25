@@ -1,0 +1,11 @@
+id: no-object-parameters
+valid:
+  - |
+    function save(user: User) {}
+  - |
+    function keys<T extends object>(value: T) {}
+invalid:
+  - |
+    function save(value: object) {}
+  - |
+    const save = (value: object | null) => value;

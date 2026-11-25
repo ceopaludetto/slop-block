@@ -1,0 +1,14 @@
+id: no-section-comments-java
+snapshots:
+  "/* ===== Models ===== */\nclass A {}\n":
+    labels:
+    - source: /* ===== Models ===== */
+      style: primary
+      start: 0
+      end: 24
+  "// -------- Helpers --------\nclass A {}\n":
+    labels:
+    - source: // -------- Helpers --------
+      style: primary
+      start: 0
+      end: 28

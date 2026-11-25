@@ -1,0 +1,22 @@
+id: no-debug-output-rust
+snapshots:
+  "fn run() {\n\tlet value = dbg!(compute());\n}\n":
+    labels:
+    - source: dbg!(compute())
+      style: primary
+      start: 24
+      end: 39
+    - source: dbg
+      style: secondary
+      start: 24
+      end: 27
+  "fn run() {\n\tprintln!(\"starting\");\n}\n":
+    labels:
+    - source: println!("starting")
+      style: primary
+      start: 12
+      end: 32
+    - source: println
+      style: secondary
+      start: 12
+      end: 19

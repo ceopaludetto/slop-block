@@ -1,0 +1,20 @@
+id: no-unsafe-dictionary-type-typescript
+language: tsx
+severity: error
+message: 'Give dictionary values a real type instead of unknown, any, object or {}'
+note: |
+  Generic constraints such as `T extends Record<string, unknown>` are allowed.
+metadata:
+  concept: no-unsafe-dictionary-type
+ignores:
+  - "**/*.d.ts"
+rule:
+  any:
+    - kind: generic_type
+      regex: '^Record<[^,]+,\s*(unknown|any|object|\{\s*\})\s*>$'
+    - kind: index_signature
+      regex: ':\s*(unknown|any|object|\{\s*\})$'
+  not:
+    inside:
+      stopBy: end
+      kind: constraint

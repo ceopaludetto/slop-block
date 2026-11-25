@@ -1,0 +1,14 @@
+id: no-commented-out-code-java
+snapshots:
+  "// if (ready) process();\nclass A {}\n":
+    labels:
+    - source: // if (ready) process();
+      style: primary
+      start: 0
+      end: 24
+  "// return new User(id);\nclass A {}\n":
+    labels:
+    - source: // return new User(id);
+      style: primary
+      start: 0
+      end: 23

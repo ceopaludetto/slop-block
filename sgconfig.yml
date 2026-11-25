@@ -1,0 +1,12 @@
+ruleDirs:
+  - rules
+utilDirs:
+  - utilities
+testConfigs:
+  - testDir: tests
+# Parse TypeScript with the TSX grammar so one rule covers .ts and .tsx files.
+languageGlobs:
+  tsx:
+    - "*.ts"
+    - "*.mts"
+    - "*.cts"

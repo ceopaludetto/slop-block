@@ -1,0 +1,50 @@
+id: blank-line-after-multiline-statement-dart
+snapshots:
+  "int run(int value) {\n  if (value > 10) {\n    return 10;\n  }\n  final doubled = value * 2;\n\n  return doubled;\n}\n":
+    labels:
+    - source: |-
+        if (value > 10) {
+            return 10;
+          }
+      style: primary
+      start: 23
+      end: 59
+    - source: |-
+        {
+          if (value > 10) {
+            return 10;
+          }
+          final doubled = value * 2;
+
+          return doubled;
+        }
+      style: secondary
+      start: 19
+      end: 109
+    - source: final doubled = value * 2;
+      style: secondary
+      start: 62
+      end: 88
+  "void run() {\n  final result = client.query(\n    QueryOptions(document: document),\n  );\n  setData(result);\n}\n":
+    labels:
+    - source: |-
+        final result = client.query(
+            QueryOptions(document: document),
+          );
+      style: primary
+      start: 15
+      end: 86
+    - source: |-
+        {
+          final result = client.query(
+            QueryOptions(document: document),
+          );
+          setData(result);
+        }
+      style: secondary
+      start: 11
+      end: 107
+    - source: setData(result);
+      style: secondary
+      start: 89
+      end: 105

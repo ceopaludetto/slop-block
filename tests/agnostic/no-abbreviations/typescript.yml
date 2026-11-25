@@ -1,0 +1,19 @@
+id: no-abbreviations-typescript
+valid:
+  - |
+    const userId = request.id;
+    items.map((item) => item.name);
+    try { run(); } catch (error) { report(error); }
+invalid:
+  - |
+    const res = await fetch(url);
+  - |
+    items.map(el => el.name);
+  - |
+    try { run(); } catch (e) { report(e); }
+  - |
+    function parseCfg(value: string) {}
+  - |
+    class UserCtx {}
+  - |
+    function handle(req: Request) {}

@@ -1,0 +1,22 @@
+id: lint-suppression-needs-reason-typescript
+valid:
+  - |
+    // eslint-disable-next-line no-console -- startup banner
+    console.warn("ready");
+  - |
+    // @ts-expect-error the library types miss this overload
+    call(1);
+  - |
+    // The generated client lacks this field
+    // @ts-expect-error
+    call(1);
+invalid:
+  - |
+    // eslint-disable-next-line no-console
+    console.warn("ready");
+  - |
+    // @ts-ignore
+    call(1);
+  - |
+    // @ts-expect-error
+    call(1);

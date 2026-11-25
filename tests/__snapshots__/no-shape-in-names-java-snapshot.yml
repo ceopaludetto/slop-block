@@ -1,0 +1,22 @@
+id: no-shape-in-names-java
+snapshots:
+  "class User {\n  String getResponseShape() { return \"\"; }\n}\n":
+    labels:
+    - source: getResponseShape
+      style: primary
+      start: 22
+      end: 38
+    - source: String getResponseShape() { return ""; }
+      style: secondary
+      start: 15
+      end: 55
+  "class UserShape {}\n":
+    labels:
+    - source: UserShape
+      style: primary
+      start: 6
+      end: 15
+    - source: class UserShape {}
+      style: secondary
+      start: 0
+      end: 18

@@ -1,0 +1,23 @@
+id: prefer-early-continue-rust
+valid:
+  - |
+    fn run(users: &[User]) {
+    	for user in users {
+    		if !user.active {
+    			continue;
+    		}
+    
+    		validate(user);
+    		store(user);
+    	}
+    }
+invalid:
+  - |
+    fn run(users: &[User]) {
+    	for user in users {
+    		if user.active {
+    			validate(user);
+    			store(user);
+    		}
+    	}
+    }

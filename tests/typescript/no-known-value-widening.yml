@@ -1,0 +1,19 @@
+id: no-known-value-widening
+valid:
+  - |
+    const handlers = {
+    	start: startHandler,
+    } satisfies Record<string, Handler>;
+  - |
+    const cache: Record<string, User> = {};
+  - |
+    const variables: Record<ColorScheme, string> = { dark: "#000", light: "#fff" };
+invalid:
+  - |
+    const handlers: Record<string, Handler> = {
+    	start: startHandler,
+    };
+  - |
+    const payload: unknown = "ready";
+  - |
+    const tokens: { [key: string]: string } = { primary: "#fff" };

@@ -1,0 +1,13 @@
+id: typescript-function-body
+language: tsx
+rule:
+  kind: statement_block
+  inside:
+    field: body
+    any:
+      - kind: function_declaration
+      - kind: function_expression
+      - kind: generator_function_declaration
+      - kind: generator_function
+      - kind: arrow_function
+      - kind: method_definition

@@ -1,0 +1,21 @@
+id: blank-line-before-return-java
+valid:
+  - |
+    class A {
+      int run() {
+        int first = 1;
+        int second = 2;
+    
+        return first + second;
+      }
+    }
+invalid:
+  - |
+    class A {
+      int run() {
+        int first = 1;
+        int second = 2;
+        return first + second;
+      }
+    }
+    

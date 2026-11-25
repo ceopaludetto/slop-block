@@ -1,0 +1,14 @@
+id: no-unsafe-dictionary-type-dart
+snapshots:
+  "Map<String, dynamic> toJson() => {};\n":
+    labels:
+    - source: Map<String, dynamic>
+      style: primary
+      start: 0
+      end: 20
+  "void merge(Map<String, Object?> previous) {}\n":
+    labels:
+    - source: Map<String, Object?>
+      style: primary
+      start: 11
+      end: 31

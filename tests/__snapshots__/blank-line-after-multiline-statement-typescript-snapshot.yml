@@ -1,0 +1,53 @@
+id: blank-line-after-multiline-statement-typescript
+snapshots:
+  "function run() {\n\tregister({\n\t\tname: \"core\",\n\t});\n\tregister({\n\t\tname: \"theme\",\n\t});\n}\n":
+    labels:
+    - source: |-
+        register({
+        		name: "core",
+        	});
+      style: primary
+      start: 18
+      end: 49
+    - source: |-
+        {
+        	register({
+        		name: "core",
+        	});
+        	register({
+        		name: "theme",
+        	});
+        }
+      style: secondary
+      start: 15
+      end: 85
+    - source: |-
+        register({
+        		name: "theme",
+        	});
+      style: secondary
+      start: 51
+      end: 83
+  "function run(value: number) {\n\tfor (const item of items) {\n\t\tprocess(item);\n\t}\n\treturn value;\n}\n":
+    labels:
+    - source: |-
+        for (const item of items) {
+        		process(item);
+        	}
+      style: primary
+      start: 31
+      end: 78
+    - source: |-
+        {
+        	for (const item of items) {
+        		process(item);
+        	}
+        	return value;
+        }
+      style: secondary
+      start: 28
+      end: 95
+    - source: return value;
+      style: secondary
+      start: 80
+      end: 93

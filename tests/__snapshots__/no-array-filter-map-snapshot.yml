@@ -1,0 +1,14 @@
+id: no-array-filter-map
+snapshots:
+  "const emails = users.filter((user) => user.active).map((user) => user.email);\n":
+    labels:
+    - source: users.filter((user) => user.active).map((user) => user.email)
+      style: primary
+      start: 15
+      end: 76
+  "const found = users.map(lookup).filter((value) => value !== undefined);\n":
+    labels:
+    - source: users.map(lookup).filter((value) => value !== undefined)
+      style: primary
+      start: 14
+      end: 70

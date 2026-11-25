@@ -1,0 +1,35 @@
+id: no-shape-in-names-typescript
+snapshots:
+  "const responseShape = z.object({});\n":
+    labels:
+    - source: responseShape
+      style: primary
+      start: 6
+      end: 19
+    - source: responseShape = z.object({})
+      style: secondary
+      start: 6
+      end: 34
+  "interface UserShape {\n\tid: string;\n}\n":
+    labels:
+    - source: UserShape
+      style: primary
+      start: 10
+      end: 19
+    - source: |-
+        interface UserShape {
+        	id: string;
+        }
+      style: secondary
+      start: 0
+      end: 36
+  "type ShapeOfUser = { id: string };\n":
+    labels:
+    - source: ShapeOfUser
+      style: primary
+      start: 5
+      end: 16
+    - source: "type ShapeOfUser = { id: string };"
+      style: secondary
+      start: 0
+      end: 34

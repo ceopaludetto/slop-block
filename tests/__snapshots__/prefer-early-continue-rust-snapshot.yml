@@ -1,0 +1,38 @@
+id: prefer-early-continue-rust
+snapshots:
+  "fn run(users: &[User]) {\n\tfor user in users {\n\t\tif user.active {\n\t\t\tvalidate(user);\n\t\t\tstore(user);\n\t\t}\n\t}\n}\n":
+    labels:
+    - source: |-
+        if user.active {
+        			validate(user);
+        			store(user);
+        		}
+      style: primary
+      start: 48
+      end: 103
+    - source: |-
+        {
+        		if user.active {
+        			validate(user);
+        			store(user);
+        		}
+        	}
+      style: secondary
+      start: 44
+      end: 106
+    - source: |-
+        if user.active {
+        			validate(user);
+        			store(user);
+        		}
+      style: secondary
+      start: 48
+      end: 103
+    - source: store(user);
+      style: secondary
+      start: 87
+      end: 99
+    - source: store(user);
+      style: secondary
+      start: 87
+      end: 99

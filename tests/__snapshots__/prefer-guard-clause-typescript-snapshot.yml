@@ -1,0 +1,58 @@
+id: prefer-guard-clause-typescript
+snapshots:
+  "const save = (user: User) => {\n\tif (user.active) {\n\t\tvalidate(user);\n\t\tstore(user);\n\t}\n};\n":
+    labels:
+    - source: |-
+        if (user.active) {
+        		validate(user);
+        		store(user);
+        	}
+      style: primary
+      start: 32
+      end: 86
+    - source: |-
+        {
+        	if (user.active) {
+        		validate(user);
+        		store(user);
+        	}
+        }
+      style: secondary
+      start: 29
+      end: 88
+    - source: store(user);
+      style: secondary
+      start: 71
+      end: 83
+    - source: store(user);
+      style: secondary
+      start: 71
+      end: 83
+  "function save(user: User) {\n\tif (user.active) {\n\t\tvalidate(user);\n\t\tstore(user);\n\t}\n}\n":
+    labels:
+    - source: |-
+        if (user.active) {
+        		validate(user);
+        		store(user);
+        	}
+      style: primary
+      start: 29
+      end: 83
+    - source: |-
+        {
+        	if (user.active) {
+        		validate(user);
+        		store(user);
+        	}
+        }
+      style: secondary
+      start: 26
+      end: 85
+    - source: store(user);
+      style: secondary
+      start: 68
+      end: 80
+    - source: store(user);
+      style: secondary
+      start: 68
+      end: 80

@@ -1,0 +1,58 @@
+id: prefer-early-continue-typescript
+snapshots:
+  "for (const user of users) {\n\tif (user.active) {\n\t\tvalidate(user);\n\t\tstore(user);\n\t}\n}\n":
+    labels:
+    - source: |-
+        if (user.active) {
+        		validate(user);
+        		store(user);
+        	}
+      style: primary
+      start: 29
+      end: 83
+    - source: |-
+        {
+        	if (user.active) {
+        		validate(user);
+        		store(user);
+        	}
+        }
+      style: secondary
+      start: 26
+      end: 85
+    - source: store(user);
+      style: secondary
+      start: 68
+      end: 80
+    - source: store(user);
+      style: secondary
+      start: 68
+      end: 80
+  "while (queue.length > 0) {\n\tif (ready) {\n\t\tprocess(queue.pop());\n\t\tnotify();\n\t}\n}\n":
+    labels:
+    - source: |-
+        if (ready) {
+        		process(queue.pop());
+        		notify();
+        	}
+      style: primary
+      start: 28
+      end: 79
+    - source: |-
+        {
+        	if (ready) {
+        		process(queue.pop());
+        		notify();
+        	}
+        }
+      style: secondary
+      start: 25
+      end: 81
+    - source: notify();
+      style: secondary
+      start: 67
+      end: 76
+    - source: notify();
+      style: secondary
+      start: 67
+      end: 76

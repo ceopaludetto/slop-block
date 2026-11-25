@@ -1,0 +1,22 @@
+id: one-import-per-line
+snapshots:
+  "use async_graphql::{Context, Object};\n":
+    labels:
+    - source: "{Context, Object}"
+      style: primary
+      start: 19
+      end: 36
+    - source: use async_graphql::{Context, Object};
+      style: secondary
+      start: 0
+      end: 37
+  "use std::{fs, io::{Read, Write}};\n":
+    labels:
+    - source: "{fs, io::{Read, Write}}"
+      style: primary
+      start: 9
+      end: 32
+    - source: use std::{fs, io::{Read, Write}};
+      style: secondary
+      start: 0
+      end: 33

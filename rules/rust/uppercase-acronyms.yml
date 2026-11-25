@@ -1,0 +1,25 @@
+id: uppercase-acronyms
+language: rust
+severity: warning
+message: 'Write the acronym in $NAME in capitals'
+note: |
+  For example `UserID`, `ParseURL` and `GraphQL`.
+rule:
+  pattern: $NAME
+  any:
+    - kind: type_identifier
+      inside:
+        field: name
+        any:
+          - kind: struct_item
+          - kind: enum_item
+          - kind: trait_item
+          - kind: type_item
+          - kind: union_item
+    - kind: identifier
+      inside:
+        kind: enum_variant
+        field: name
+constraints:
+  NAME:
+    regex: '(Id|Url|Uri|Json|Http|Https|Sql|Jwt|Api|Html|Css|Xml|Csv|Tcp|Udp|Dns|Tls|Ssl|Oidc|Graphql|GraphQl|Sdl|Ip)([A-Z0-9]|$)'

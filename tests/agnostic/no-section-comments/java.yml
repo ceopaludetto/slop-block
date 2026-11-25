@@ -1,0 +1,13 @@
+id: no-section-comments-java
+valid:
+  - |
+    // Validate the request before saving
+    class A {}
+invalid:
+  - |
+    // -------- Helpers --------
+    class A {}
+  - |
+    /* ===== Models ===== */
+    class A {}
+    

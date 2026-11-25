@@ -1,0 +1,17 @@
+id: java-statement
+language: java
+rule:
+  any:
+    - kind: expression_statement
+    - kind: local_variable_declaration
+    - kind: if_statement
+    - kind: for_statement
+    - kind: enhanced_for_statement
+    - kind: while_statement
+    - kind: do_statement
+    - kind: switch_expression
+    - kind: try_statement
+    - kind: return_statement
+    - kind: throw_statement
+    - kind: break_statement
+    - kind: continue_statement

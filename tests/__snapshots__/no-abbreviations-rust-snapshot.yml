@@ -1,0 +1,82 @@
+id: no-abbreviations-rust
+snapshots:
+  "fn handle(ctx: &Context) {}\n":
+    labels:
+    - source: ctx
+      style: primary
+      start: 10
+      end: 13
+    - source: "ctx: &Context"
+      style: secondary
+      start: 10
+      end: 23
+  "fn init_cfg() {}\n":
+    labels:
+    - source: init_cfg
+      style: primary
+      start: 3
+      end: 11
+    - source: fn init_cfg() {}
+      style: secondary
+      start: 0
+      end: 16
+  "fn run() {\n\tconnection.transaction(async |tx| save(tx)).await;\n}\n":
+    labels:
+    - source: tx
+      style: primary
+      start: 42
+      end: 44
+    - source: "|tx|"
+      style: secondary
+      start: 41
+      end: 45
+  "fn run() {\n\tif let Err(e) = call() {\n\t\tlog(e);\n\t}\n}\n":
+    labels:
+    - source: e
+      style: primary
+      start: 23
+      end: 24
+    - source: Err(e)
+      style: secondary
+      start: 19
+      end: 25
+  "fn run() {\n\tlet res = call();\n}\n":
+    labels:
+    - source: res
+      style: primary
+      start: 16
+      end: 19
+    - source: let res = call();
+      style: secondary
+      start: 12
+      end: 29
+  "fn run() {\n\tlet uuid_str = \"\";\n}\n":
+    labels:
+    - source: uuid_str
+      style: primary
+      start: 16
+      end: 24
+    - source: let uuid_str = "";
+      style: secondary
+      start: 12
+      end: 30
+  "struct Settings {\n\tdb_url: String,\n}\n":
+    labels:
+    - source: db_url
+      style: primary
+      start: 19
+      end: 25
+    - source: "db_url: String"
+      style: secondary
+      start: 19
+      end: 33
+  "trait PgPoolExt {}\n":
+    labels:
+    - source: PgPoolExt
+      style: primary
+      start: 6
+      end: 15
+    - source: trait PgPoolExt {}
+      style: secondary
+      start: 0
+      end: 18

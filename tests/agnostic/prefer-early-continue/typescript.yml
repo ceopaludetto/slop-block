@@ -1,0 +1,26 @@
+id: prefer-early-continue-typescript
+valid:
+  - |
+    for (const user of users) {
+    	if (!user.active) {
+    		continue;
+    	}
+    
+    	validate(user);
+    	store(user);
+    }
+invalid:
+  - |
+    for (const user of users) {
+    	if (user.active) {
+    		validate(user);
+    		store(user);
+    	}
+    }
+  - |
+    while (queue.length > 0) {
+    	if (ready) {
+    		process(queue.pop());
+    		notify();
+    	}
+    }

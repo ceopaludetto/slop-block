@@ -1,0 +1,22 @@
+id: uppercase-acronyms
+valid:
+  - |
+    pub struct UserID(Uuid);
+  - |
+    enum AuthenticationError {
+    	ParseURL(ParseError),
+    	MissingIDToken,
+    }
+  - |
+    struct Identity;
+invalid:
+  - |
+    pub struct UserId(Uuid);
+  - |
+    enum AuthenticationError {
+    	MissingIdToken,
+    }
+  - |
+    struct HttpClient;
+  - |
+    type JsonValue = Value;

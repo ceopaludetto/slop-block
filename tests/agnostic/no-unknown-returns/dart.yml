@@ -1,0 +1,15 @@
+id: no-unknown-returns-dart
+valid:
+  - |
+    User load() => User();
+  - |
+    Future<User> load() async => User();
+invalid:
+  - |
+    dynamic load() => input;
+  - |
+    Future<Object?> load() async => input;
+  - |
+    class Store {
+      Object get value => input;
+    }

@@ -1,0 +1,13 @@
+id: typescript-parameter-type
+language: tsx
+rule:
+  any:
+    - inside:
+        kind: type_annotation
+        inside:
+          any:
+            - kind: required_parameter
+            - kind: optional_parameter
+    - inside:
+        kind: union_type
+        matches: typescript-parameter-type

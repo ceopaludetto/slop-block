@@ -1,0 +1,16 @@
+id: no-file-level-lint-suppression-dart
+language: dart
+severity: warning
+message: 'ignore_for_file silences the lint for the whole file'
+note: |
+  Use `// ignore:` on the line that needs it, with a comment above saying why.
+metadata:
+  concept: no-file-level-lint-suppression
+ignores:
+  - "**/*.g.dart"
+  - "**/*.gr.dart"
+  - "**/*.freezed.dart"
+  - "**/__generated__/**"
+rule:
+  kind: comment
+  regex: '^//\s*ignore_for_file:'

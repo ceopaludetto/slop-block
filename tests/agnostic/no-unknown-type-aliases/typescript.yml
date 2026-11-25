@@ -1,0 +1,9 @@
+id: no-unknown-type-aliases-typescript
+valid:
+  - |
+    type UserID = string;
+  - |
+    type Payload<T> = { data: T };
+invalid:
+  - |
+    type ExternalValue = unknown;

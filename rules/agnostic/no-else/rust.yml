@@ -1,0 +1,10 @@
+id: no-else-rust
+language: rust
+severity: error
+message: 'Replace this else with an early exit'
+note: |
+  Return, continue or break early, or use `match`. let-else is allowed.
+metadata:
+  concept: no-else
+rule:
+  kind: else_clause

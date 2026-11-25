@@ -1,0 +1,31 @@
+id: no-known-value-widening
+language: tsx
+severity: warning
+message: 'This annotation discards the keys and values TypeScript already knows'
+note: |
+  Drop the annotation, or use `satisfies Record<string, Handler>` to check the shape and keep the known keys.
+  Empty objects used as accumulators and Record types with a finite key type are allowed.
+ignores:
+  - "**/*.d.ts"
+rule:
+  kind: variable_declarator
+  all:
+    - has:
+        field: type
+        regex: '^:\s*(unknown|object|Record<\s*(string|number|symbol|PropertyKey)\s*,|\{\s*\[)'
+    - has:
+        field: value
+        any:
+          - kind: object
+            has:
+              any:
+                - kind: pair
+                - kind: shorthand_property_identifier
+                - kind: method_definition
+          - kind: array
+            has: { nthChild: 1 }
+          - kind: string
+          - kind: number
+          - kind: template_string
+          - kind: "true"
+          - kind: "false"

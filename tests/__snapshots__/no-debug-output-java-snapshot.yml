@@ -1,0 +1,14 @@
+id: no-debug-output-java
+snapshots:
+  "class A {\n  void run() {\n    System.out.println(\"ready\");\n  }\n}\n":
+    labels:
+    - source: System.out.println("ready")
+      style: primary
+      start: 29
+      end: 56
+  "class A {\n  void run() {\n    try {} catch (Exception error) { error.printStackTrace(); }\n  }\n}\n":
+    labels:
+    - source: error.printStackTrace()
+      style: primary
+      start: 62
+      end: 85

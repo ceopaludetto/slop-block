@@ -1,0 +1,29 @@
+name: CI
+run-name: CI (${{ github.event.pull_request.title }})
+
+on:
+  pull_request:
+    branches: [main]
+
+env:
+  CI: true
+
+jobs:
+  test:
+    name: Test ast-grep Rules
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install ast-grep
+        run: npm install --global @ast-grep/cli@0.51.3
+
+      - name: Run Rule Tests
+        run: ast-grep test

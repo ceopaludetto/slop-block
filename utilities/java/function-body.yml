@@ -1,0 +1,10 @@
+id: java-function-body
+language: java
+rule:
+  kind: block
+  inside:
+    field: body
+    any:
+      - kind: method_declaration
+      - kind: constructor_declaration
+      - kind: lambda_expression

@@ -1,0 +1,16 @@
+id: no-unknown-type-aliases-dart
+language: dart
+severity: error
+message: 'Do not alias dynamic or Object'
+note: |
+  A name for `dynamic` hides that the value was never checked. Parse the value and name the parsed type.
+metadata:
+  concept: no-unknown-type-aliases
+ignores:
+  - "**/*.g.dart"
+  - "**/*.gr.dart"
+  - "**/*.freezed.dart"
+  - "**/__generated__/**"
+rule:
+  kind: type_alias
+  regex: '=\s*(dynamic|Object\??)\s*;$'

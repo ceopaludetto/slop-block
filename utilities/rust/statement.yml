@@ -1,0 +1,6 @@
+id: rust-statement
+language: rust
+rule:
+  any:
+    - kind: expression_statement
+    - kind: let_declaration

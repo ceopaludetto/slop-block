@@ -1,0 +1,23 @@
+id: prefer-early-continue-dart
+valid:
+  - |
+    void run(List<User> users) {
+      for (final user in users) {
+        if (!user.active) {
+          continue;
+        }
+    
+        validate(user);
+        store(user);
+      }
+    }
+invalid:
+  - |
+    void run(List<User> users) {
+      for (final user in users) {
+        if (user.active) {
+          validate(user);
+          store(user);
+        }
+      }
+    }

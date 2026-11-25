@@ -1,0 +1,17 @@
+id: no-shape-in-names-typescript
+valid:
+  - |
+    interface User {
+    	id: string;
+    }
+  - |
+    const fields = schema.shape;
+invalid:
+  - |
+    interface UserShape {
+    	id: string;
+    }
+  - |
+    const responseShape = z.object({});
+  - |
+    type ShapeOfUser = { id: string };

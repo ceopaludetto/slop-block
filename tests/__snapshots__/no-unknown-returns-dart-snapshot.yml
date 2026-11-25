@@ -1,0 +1,32 @@
+id: no-unknown-returns-dart
+snapshots:
+  "Future<Object?> load() async => input;\n":
+    labels:
+    - source: Future<Object?>
+      style: primary
+      start: 0
+      end: 15
+    - source: Future<Object?> load()
+      style: secondary
+      start: 0
+      end: 22
+  "class Store {\n  Object get value => input;\n}\n":
+    labels:
+    - source: Object
+      style: primary
+      start: 16
+      end: 22
+    - source: Object get value
+      style: secondary
+      start: 16
+      end: 32
+  "dynamic load() => input;\n":
+    labels:
+    - source: dynamic
+      style: primary
+      start: 0
+      end: 7
+    - source: dynamic load()
+      style: secondary
+      start: 0
+      end: 14

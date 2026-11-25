@@ -1,0 +1,25 @@
+id: no-abbreviations-java
+snapshots:
+  "class Config {\n  String readCfg() { return \"\"; }\n}\n":
+    labels:
+    - source: Config
+      style: primary
+      start: 6
+      end: 12
+    - source: |-
+        class Config {
+          String readCfg() { return ""; }
+        }
+      style: secondary
+      start: 0
+      end: 50
+  "class User {\n  void create(String userId, String tx) {}\n}\n":
+    labels:
+    - source: tx
+      style: primary
+      start: 49
+      end: 51
+    - source: String tx
+      style: secondary
+      start: 42
+      end: 51

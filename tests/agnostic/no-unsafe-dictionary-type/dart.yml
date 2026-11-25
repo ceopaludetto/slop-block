@@ -1,0 +1,11 @@
+id: no-unsafe-dictionary-type-dart
+valid:
+  - |
+    final Map<String, String> labels = {};
+  - |
+    class Cache<T extends Map<String, dynamic>> {}
+invalid:
+  - |
+    Map<String, dynamic> toJson() => {};
+  - |
+    void merge(Map<String, Object?> previous) {}

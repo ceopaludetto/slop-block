@@ -1,0 +1,19 @@
+id: trait-returns-impl-future
+snapshots:
+  "pub trait UserRepository {\n\tasync fn find_by_id(executor: E, id: &UserID) -> Result<Option<Self>>;\n}\n":
+    labels:
+    - source: "async fn find_by_id(executor: E, id: &UserID) -> Result<Option<Self>>;"
+      style: primary
+      start: 28
+      end: 98
+    - source: |-
+        pub trait UserRepository {
+        	async fn find_by_id(executor: E, id: &UserID) -> Result<Option<Self>>;
+        }
+      style: secondary
+      start: 0
+      end: 100
+    - source: async
+      style: secondary
+      start: 28
+      end: 33

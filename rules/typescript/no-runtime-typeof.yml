@@ -1,0 +1,23 @@
+id: no-runtime-typeof
+language: tsx
+severity: warning
+message: 'Parse the value at the boundary instead of narrowing it with typeof'
+note: |
+  Comparing with `"undefined"` is allowed, since it checks that a binding exists.
+ignores:
+  - "**/*.d.ts"
+rule:
+  any:
+    - kind: binary_expression
+      has:
+        kind: unary_expression
+        regex: '^typeof\b'
+      regex: '(===|!==|==|!=)'
+      not:
+        has:
+          kind: string
+          regex: '^.undefined.$'
+    - kind: switch_statement
+      has:
+        field: value
+        regex: '^\(\s*typeof\b'

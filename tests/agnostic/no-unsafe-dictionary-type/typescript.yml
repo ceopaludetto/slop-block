@@ -1,0 +1,13 @@
+id: no-unsafe-dictionary-type-typescript
+valid:
+  - |
+    type Labels = Record<string, string>;
+  - |
+    function merge<T extends Record<string, unknown>>(value: T) {}
+invalid:
+  - |
+    type Metadata = Record<string, unknown>;
+  - |
+    type Options = Record<string, any>;
+  - |
+    type OtherMetadata = { [key: string]: object };

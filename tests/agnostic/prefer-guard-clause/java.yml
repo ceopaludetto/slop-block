@@ -1,0 +1,22 @@
+id: prefer-guard-clause-java
+valid:
+  - |
+    class A {
+      void save(User user) {
+        if (!user.active) return;
+    
+        validate(user);
+        store(user);
+      }
+    }
+invalid:
+  - |
+    class A {
+      void save(User user) {
+        if (user.active) {
+          validate(user);
+          store(user);
+        }
+      }
+    }
+    

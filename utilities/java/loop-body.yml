@@ -1,0 +1,11 @@
+id: java-loop-body
+language: java
+rule:
+  kind: block
+  inside:
+    field: body
+    any:
+      - kind: for_statement
+      - kind: enhanced_for_statement
+      - kind: while_statement
+      - kind: do_statement

@@ -1,0 +1,22 @@
+id: no-abbreviations-dart
+valid:
+  - |
+    void run(int index) {
+      final userId = 1;
+      try { call(); } catch (error) { report(error); }
+    }
+invalid:
+  - |
+    void run(int idx) {}
+  - |
+    void run() {
+      final res = call();
+    }
+  - |
+    void run() {
+      try { call(); } catch (e) { report(e); }
+    }
+  - |
+    void run() {
+      items.map((el) => el.name);
+    }

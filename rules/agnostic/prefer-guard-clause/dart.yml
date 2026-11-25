@@ -1,0 +1,32 @@
+id: prefer-guard-clause-dart
+language: dart
+severity: warning
+message: 'The whole function body sits inside one if'
+note: |
+  Invert the condition and return early, then write the rest of the body one level up.
+metadata:
+  concept: prefer-guard-clause
+ignores:
+  - "**/*.g.dart"
+  - "**/*.gr.dart"
+  - "**/*.freezed.dart"
+  - "**/__generated__/**"
+rule:
+  kind: if_statement
+  not:
+    has:
+      field: alternative
+      any:
+        - kind: block
+        - kind: if_statement
+        - kind: expression_statement
+        - kind: return_statement
+  has:
+    field: consequence
+    has:
+      nthChild: 2
+  all:
+    - nthChild: 1
+    - nthChild: { position: 1, reverse: true }
+  inside:
+    matches: dart-function-body

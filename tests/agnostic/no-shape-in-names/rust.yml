@@ -1,0 +1,19 @@
+id: no-shape-in-names-rust
+valid:
+  - |
+    struct UserInput {
+    	name: String,
+    }
+  - |
+    fn run() {
+    	let fields = schema.shape();
+    }
+invalid:
+  - |
+    struct UserShape {
+    	name: String,
+    }
+  - |
+    fn run() {
+    	let response_shape = load();
+    }

@@ -1,0 +1,9 @@
+id: rust-function-body
+language: rust
+rule:
+  kind: block
+  inside:
+    field: body
+    any:
+      - kind: function_item
+      - kind: closure_expression

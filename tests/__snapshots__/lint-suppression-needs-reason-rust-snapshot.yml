@@ -1,0 +1,14 @@
+id: lint-suppression-needs-reason-rust
+snapshots:
+  "#[allow(clippy::cast_possible_wrap)]\nfn run() {}\n":
+    labels:
+    - source: "#[allow(clippy::cast_possible_wrap)]"
+      style: primary
+      start: 0
+      end: 36
+  "#[expect(unused_variables)]\nfn run() {}\n":
+    labels:
+    - source: "#[expect(unused_variables)]"
+      style: primary
+      start: 0
+      end: 27

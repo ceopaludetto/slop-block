@@ -1,0 +1,45 @@
+id: no-abbreviations-rust
+valid:
+  - |
+    fn find_by_id(executor: E, id: &UserID) -> Result<User> {
+    	let user_id = id;
+    
+    	return connection.transaction(async |transaction| load(transaction, user_id)).await;
+    }
+  - |
+    fn environment() -> String {
+    	return env::var("HOST").unwrap_or_default();
+    }
+  - |
+    struct Configuration {
+    	connection: PgPool,
+    }
+invalid:
+  - |
+    fn run() {
+    	let res = call();
+    }
+  - |
+    fn run() {
+    	connection.transaction(async |tx| save(tx)).await;
+    }
+  - |
+    fn handle(ctx: &Context) {}
+  - |
+    fn run() {
+    	if let Err(e) = call() {
+    		log(e);
+    	}
+    }
+  - |
+    fn run() {
+    	let uuid_str = "";
+    }
+  - |
+    struct Settings {
+    	db_url: String,
+    }
+  - |
+    trait PgPoolExt {}
+  - |
+    fn init_cfg() {}

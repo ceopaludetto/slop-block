@@ -1,0 +1,13 @@
+id: no-commented-out-code-rust
+language: rust
+severity: warning
+message: 'Delete this commented-out code'
+note: |
+  Git keeps the old version if you need it back.
+metadata:
+  concept: no-commented-out-code
+rule:
+  kind: line_comment
+  regex: '^//[^/!]\s*(#!?\[.*|@[A-Za-z]\w*(\(.*\))?|.*[;{]|\}[;,)]*|.*\{\s*\}|[A-Za-z_][\w:.<>]*\(.*\)[;,]?|[A-Za-z_]\w*\s*[:=]\s*.+[,;])\s*$'
+  not:
+    regex: '^//\s*(ignore|ignore_for_file|eslint-|@ts-|biome-ignore|prettier-ignore|TODO|FIXME|SAFETY|NOTE)'

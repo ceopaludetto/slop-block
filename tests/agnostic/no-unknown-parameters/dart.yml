@@ -1,0 +1,16 @@
+id: no-unknown-parameters-dart
+valid:
+  - |
+    void save(User user) {}
+  - |
+    class User {
+      @override
+      bool operator ==(Object other) => other is User;
+    }
+invalid:
+  - |
+    void handle(dynamic input) {}
+  - |
+    void handle(Object? input) {}
+  - |
+    void handle({required Object input}) {}

@@ -1,0 +1,13 @@
+id: no-commented-out-code-dart
+valid:
+  - |
+    // Keeps the newest pageInfo and merges edges
+    void run() {}
+  - |
+    /// Example: final value = run();
+    void run() {}
+invalid:
+  - |
+    void run() {
+      // final value = compute();
+    }

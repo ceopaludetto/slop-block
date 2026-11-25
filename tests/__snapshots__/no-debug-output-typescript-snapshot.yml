@@ -1,0 +1,26 @@
+id: no-debug-output-typescript
+snapshots:
+  "console.log(\"ready\");\n":
+    labels:
+    - source: console.log("ready")
+      style: primary
+      start: 0
+      end: 20
+    - source: console
+      style: secondary
+      start: 0
+      end: 7
+    - source: log
+      style: secondary
+      start: 8
+      end: 11
+    - source: console.log
+      style: secondary
+      start: 0
+      end: 11
+  "function run() {\n\tdebugger;\n}\n":
+    labels:
+    - source: debugger;
+      style: primary
+      start: 18
+      end: 27

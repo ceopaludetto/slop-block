@@ -1,0 +1,21 @@
+id: no-unknown-returns-dart
+language: dart
+severity: error
+message: 'Do not declare dynamic or Object as a return type'
+note: |
+  Return the type the function produces. When the value comes from outside the program, parse it before returning.
+metadata:
+  concept: no-unknown-returns
+ignores:
+  - "**/*.g.dart"
+  - "**/*.gr.dart"
+  - "**/*.freezed.dart"
+  - "**/__generated__/**"
+rule:
+  kind: type
+  regex: '^(dynamic|Object\??|(Future|FutureOr|Stream)<\s*(dynamic|Object\??)\s*>)$'
+  inside:
+    field: return_type
+    any:
+      - kind: function_signature
+      - kind: getter_signature

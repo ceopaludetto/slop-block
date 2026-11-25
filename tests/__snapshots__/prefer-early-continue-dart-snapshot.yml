@@ -1,0 +1,30 @@
+id: prefer-early-continue-dart
+snapshots:
+  "void run(List<User> users) {\n  for (final user in users) {\n    if (user.active) {\n      validate(user);\n      store(user);\n    }\n  }\n}\n":
+    labels:
+    - source: |-
+        if (user.active) {
+              validate(user);
+              store(user);
+            }
+      style: primary
+      start: 63
+      end: 128
+    - source: |-
+        {
+            if (user.active) {
+              validate(user);
+              store(user);
+            }
+          }
+      style: secondary
+      start: 57
+      end: 132
+    - source: store(user);
+      style: secondary
+      start: 110
+      end: 122
+    - source: store(user);
+      style: secondary
+      start: 110
+      end: 122

@@ -1,0 +1,12 @@
+id: no-shape-in-names-java
+valid:
+  - |
+    class UserInput {}
+invalid:
+  - |
+    class UserShape {}
+  - |
+    class User {
+      String getResponseShape() { return ""; }
+    }
+    

@@ -1,0 +1,90 @@
+id: single-statement-if-without-braces-dart
+language: dart
+severity: warning
+message: 'Remove the braces around this single statement'
+note: |
+  Write an if that has one single-line statement and no else on one line without braces, as in `if (index < 0) return;`.
+  Keep the braces when the statement spans several lines, the block has a comment, or the joined line would pass 120 columns.
+metadata:
+  concept: single-statement-if-without-braces
+ignores:
+  - "**/*.g.dart"
+  - "**/*.gr.dart"
+  - "**/*.freezed.dart"
+  - "**/__generated__/**"
+rule:
+  kind: if_statement
+  not:
+    has:
+      field: alternative
+      any:
+        - kind: block
+        - kind: if_statement
+        - kind: expression_statement
+        - kind: return_statement
+        - kind: break_statement
+        - kind: continue_statement
+  has:
+    field: condition
+    pattern: $CONDITION
+  all:
+    - has:
+        field: consequence
+        kind: block
+        pattern: $BLOCK
+        not:
+          has:
+            nthChild: 2
+        has:
+          nthChild: 1
+          regex: '^[^\n]*$'
+          any:
+            - kind: expression_statement
+            - kind: return_statement
+            - kind: break_statement
+            - kind: continue_statement
+            - kind: yield_statement
+    # The joined line must fit in 120 columns. Its length is the statement line
+    # (indentation included) plus the condition plus 4 characters, so each band pairs
+    # a maximum condition length with a maximum statement line length.
+    - any:
+        - all:
+            - has: { field: condition, regex: '^.{0,10}$' }
+            - has: { field: consequence, regex: '^\{\n[^\n]{0,106}\n[ \t]*\}$' }
+        - all:
+            - has: { field: condition, regex: '^.{0,20}$' }
+            - has: { field: consequence, regex: '^\{\n[^\n]{0,96}\n[ \t]*\}$' }
+        - all:
+            - has: { field: condition, regex: '^.{0,30}$' }
+            - has: { field: consequence, regex: '^\{\n[^\n]{0,86}\n[ \t]*\}$' }
+        - all:
+            - has: { field: condition, regex: '^.{0,40}$' }
+            - has: { field: consequence, regex: '^\{\n[^\n]{0,76}\n[ \t]*\}$' }
+        - all:
+            - has: { field: condition, regex: '^.{0,50}$' }
+            - has: { field: consequence, regex: '^\{\n[^\n]{0,66}\n[ \t]*\}$' }
+        - all:
+            - has: { field: condition, regex: '^.{0,60}$' }
+            - has: { field: consequence, regex: '^\{\n[^\n]{0,56}\n[ \t]*\}$' }
+        - all:
+            - has: { field: condition, regex: '^.{0,70}$' }
+            - has: { field: consequence, regex: '^\{\n[^\n]{0,46}\n[ \t]*\}$' }
+        - all:
+            - has: { field: condition, regex: '^.{0,80}$' }
+            - has: { field: consequence, regex: '^\{\n[^\n]{0,36}\n[ \t]*\}$' }
+        - all:
+            - has: { field: condition, regex: '^.{0,90}$' }
+            - has: { field: consequence, regex: '^\{\n[^\n]{0,26}\n[ \t]*\}$' }
+        - all:
+            - has: { field: condition, regex: '^.{0,100}$' }
+            - has: { field: consequence, regex: '^\{\n[^\n]{0,16}\n[ \t]*\}$' }
+        - all:
+            - has: { field: condition, regex: '^.{0,110}$' }
+            - has: { field: consequence, regex: '^\{\n[^\n]{0,6}\n[ \t]*\}$' }
+transform:
+  STATEMENT:
+    replace:
+      source: $BLOCK
+      replace: '^\{\s*|\s*\}$'
+      by: ''
+fix: if ($CONDITION) $STATEMENT

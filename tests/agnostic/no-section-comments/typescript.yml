@@ -1,0 +1,14 @@
+id: no-section-comments-typescript
+valid:
+  - |
+    /**
+     * Builds the settings.
+     */
+    function build() {}
+invalid:
+  - |
+    // ======== Types ========
+    type A = string;
+  - |
+    /* ---------- */
+    const a = 1;

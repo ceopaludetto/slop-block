@@ -1,0 +1,15 @@
+id: no-debug-output-rust
+valid:
+  - |
+    fn run() {
+    	tracing::debug!("starting");
+    }
+invalid:
+  - |
+    fn run() {
+    	println!("starting");
+    }
+  - |
+    fn run() {
+    	let value = dbg!(compute());
+    }
