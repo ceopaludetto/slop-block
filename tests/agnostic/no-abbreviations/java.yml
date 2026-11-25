@@ -1,0 +1,17 @@
+id: no-abbreviations-java
+valid:
+  - |
+    class UserID {
+      private String userID;
+      void create(String userId, String id) {}
+    }
+invalid:
+  - |
+    class User {
+      void create(String userId, String tx) {}
+    }
+  - |
+    class Config {
+      String readCfg() { return ""; }
+    }
+    

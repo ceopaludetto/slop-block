@@ -1,0 +1,32 @@
+id: prefer-early-continue-dart
+language: dart
+severity: warning
+message: 'The whole loop body sits inside one if'
+note: |
+  Invert the condition and `continue`, then write the rest of the body one level up.
+metadata:
+  concept: prefer-early-continue
+ignores:
+  - "**/*.g.dart"
+  - "**/*.gr.dart"
+  - "**/*.freezed.dart"
+  - "**/__generated__/**"
+rule:
+  kind: if_statement
+  not:
+    has:
+      field: alternative
+      any:
+        - kind: block
+        - kind: if_statement
+        - kind: expression_statement
+        - kind: return_statement
+  has:
+    field: consequence
+    has:
+      nthChild: 2
+  all:
+    - nthChild: 1
+    - nthChild: { position: 1, reverse: true }
+  inside:
+    matches: dart-loop-body

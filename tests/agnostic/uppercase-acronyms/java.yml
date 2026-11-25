@@ -1,0 +1,19 @@
+id: uppercase-acronyms-java
+valid:
+  - |
+    class UserID {
+      String parseURL() { return ""; }
+    }
+  - |
+    class Identity {
+      String name() { return ""; }
+    }
+invalid:
+  - |
+    class UserId {}
+  - |
+    class HttpClient {}
+  - |
+    class User {
+      String parseUrl() { return ""; }
+    }

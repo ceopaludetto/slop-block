@@ -1,0 +1,16 @@
+id: no-section-comments-dart
+language: dart
+severity: warning
+message: 'Remove this section separator comment'
+note: |
+  If a file needs sections, split it into functions or modules.
+metadata:
+  concept: no-section-comments
+ignores:
+  - "**/*.g.dart"
+  - "**/*.gr.dart"
+  - "**/*.freezed.dart"
+  - "**/__generated__/**"
+rule:
+  kind: comment
+  regex: '^(//+|/\*+)\s*([-=─━═*#~_+]{3,}|.*[-=─━═*#~_+]{3,}\s*(\*/)?$|#?(end)?region\b|MARK:)'

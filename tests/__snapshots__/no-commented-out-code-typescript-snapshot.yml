@@ -1,0 +1,14 @@
+id: no-commented-out-code-typescript
+snapshots:
+  "// const value = compute();\nconst a = 1;\n":
+    labels:
+    - source: // const value = compute();
+      style: primary
+      start: 0
+      end: 27
+  "// render(width);\nconst a = 1;\n":
+    labels:
+    - source: // render(width);
+      style: primary
+      start: 0
+      end: 17

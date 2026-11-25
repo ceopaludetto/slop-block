@@ -1,0 +1,34 @@
+id: prefer-early-continue-java
+snapshots:
+  "class A {\n  void run(List<User> users) {\n    for (User user : users) {\n      if (user.active) {\n        validate(user);\n        process(user);\n      }\n    }\n  }\n}\n":
+    labels:
+    - source: |-
+        if (user.active) {
+                validate(user);
+                process(user);
+              }
+      style: primary
+      start: 77
+      end: 150
+    - source: |-
+        {
+              if (user.active) {
+                validate(user);
+                process(user);
+              }
+            }
+      style: secondary
+      start: 69
+      end: 156
+    - source: process(user);
+      style: secondary
+      start: 128
+      end: 142
+    - source: |-
+        {
+                validate(user);
+                process(user);
+              }
+      style: secondary
+      start: 94
+      end: 150

@@ -1,0 +1,16 @@
+id: blank-line-before-return-dart
+valid:
+  - |
+    Settings build() {
+      final host = getHost();
+      final port = getPort();
+    
+      return Settings(host, port);
+    }
+invalid:
+  - |
+    Settings build() {
+      final host = getHost();
+      final port = getPort();
+      return Settings(host, port);
+    }

@@ -1,0 +1,8 @@
+id: no-section-comments-dart
+snapshots:
+  "// ===== Widgets =====\nvoid run() {}\n":
+    labels:
+    - source: // ===== Widgets =====
+      style: primary
+      start: 0
+      end: 22

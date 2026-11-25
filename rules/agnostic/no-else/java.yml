@@ -1,0 +1,20 @@
+id: no-else-java
+language: java
+severity: error
+message: 'Replace this else with an early exit'
+note: |
+  Return, continue or break early, or use a switch statement.
+metadata:
+  concept: no-else
+rule:
+  kind: if_statement
+  has:
+    field: alternative
+    any:
+      - kind: block
+      - kind: if_statement
+      - kind: return_statement
+      - kind: throw_statement
+      - kind: expression_statement
+      - kind: break_statement
+      - kind: continue_statement

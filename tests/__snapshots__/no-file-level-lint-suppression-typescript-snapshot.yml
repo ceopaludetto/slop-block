@@ -1,0 +1,14 @@
+id: no-file-level-lint-suppression-typescript
+snapshots:
+  "/* eslint-disable */\nconst a = 1;\n":
+    labels:
+    - source: /* eslint-disable */
+      style: primary
+      start: 0
+      end: 20
+  "// @ts-nocheck\nconst a = 1;\n":
+    labels:
+    - source: // @ts-nocheck
+      style: primary
+      start: 0
+      end: 14

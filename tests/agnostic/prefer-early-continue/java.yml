@@ -1,0 +1,25 @@
+id: prefer-early-continue-java
+valid:
+  - |
+    class A {
+      void run(List<User> users) {
+        for (User user : users) {
+          if (!user.active) continue;
+    
+          process(user);
+        }
+      }
+    }
+invalid:
+  - |
+    class A {
+      void run(List<User> users) {
+        for (User user : users) {
+          if (user.active) {
+            validate(user);
+            process(user);
+          }
+        }
+      }
+    }
+    

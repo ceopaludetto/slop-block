@@ -1,0 +1,8 @@
+id: dart-function-body
+language: dart
+rule:
+  kind: block
+  inside:
+    any:
+      - kind: function_body
+      - kind: function_expression_body

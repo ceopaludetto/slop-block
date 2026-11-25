@@ -1,0 +1,20 @@
+id: no-unsafe-dictionary-type-typescript
+snapshots:
+  "type Metadata = Record<string, unknown>;\n":
+    labels:
+    - source: Record<string, unknown>
+      style: primary
+      start: 16
+      end: 39
+  "type Options = Record<string, any>;\n":
+    labels:
+    - source: Record<string, any>
+      style: primary
+      start: 15
+      end: 34
+  "type OtherMetadata = { [key: string]: object };\n":
+    labels:
+    - source: "[key: string]: object"
+      style: primary
+      start: 23
+      end: 44

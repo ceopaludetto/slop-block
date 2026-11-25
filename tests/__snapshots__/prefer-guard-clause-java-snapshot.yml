@@ -1,0 +1,34 @@
+id: prefer-guard-clause-java
+snapshots:
+  "class A {\n  void save(User user) {\n    if (user.active) {\n      validate(user);\n      store(user);\n    }\n  }\n}\n":
+    labels:
+    - source: |-
+        if (user.active) {
+              validate(user);
+              store(user);
+            }
+      style: primary
+      start: 39
+      end: 104
+    - source: |-
+        {
+            if (user.active) {
+              validate(user);
+              store(user);
+            }
+          }
+      style: secondary
+      start: 33
+      end: 108
+    - source: store(user);
+      style: secondary
+      start: 86
+      end: 98
+    - source: |-
+        {
+              validate(user);
+              store(user);
+            }
+      style: secondary
+      start: 56
+      end: 104

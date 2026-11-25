@@ -1,0 +1,16 @@
+id: blank-line-between-top-level-declarations-dart
+valid:
+  - |
+    import "package:a/a.dart";
+    
+    class First {
+      void run() {}
+    }
+    
+    class Second {}
+invalid:
+  - |
+    class First {
+      void run() {}
+    }
+    class Second {}

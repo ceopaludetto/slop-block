@@ -1,0 +1,9 @@
+id: no-file-level-lint-suppression-rust
+valid:
+  - |
+    #![forbid(unsafe_code)]
+    fn run() {}
+invalid:
+  - |
+    #![allow(clippy::useless_let_if_seq)]
+    fn run() {}

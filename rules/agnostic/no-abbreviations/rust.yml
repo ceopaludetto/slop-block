@@ -1,0 +1,48 @@
+id: no-abbreviations-rust
+language: rust
+severity: warning
+message: '$NAME uses an abbreviation'
+note: |
+  Spell the word out: transaction for tx, context for ctx, error for e or err, result or response for res, request for req, configuration for cfg or config, connection for conn, environment for env, index for i or idx, message for msg, information for info, utilities for utils, authentication for auth, extension for ext.
+  `id` is the only abbreviation allowed. Names fixed by a language, library or protocol keep their spelling.
+metadata:
+  concept: no-abbreviations
+rule:
+  pattern: $NAME
+  not:
+    inside:
+      kind: tuple_struct_pattern
+      field: type
+  any:
+    - kind: identifier
+      any:
+        - inside: { kind: let_declaration, field: pattern }
+        - inside: { kind: parameter, field: pattern }
+        - inside: { kind: closure_parameters }
+        - inside: { kind: for_expression, field: pattern }
+        - inside: { kind: let_condition, field: pattern }
+        - inside: { kind: match_pattern }
+        - inside: { kind: tuple_pattern }
+        - inside: { kind: tuple_struct_pattern }
+        - inside: { kind: field_pattern }
+        - inside: { kind: ref_pattern }
+        - inside: { kind: mut_pattern }
+        - inside: { kind: function_item, field: name }
+        - inside: { kind: function_signature_item, field: name }
+        - inside: { kind: enum_variant, field: name }
+    - kind: field_identifier
+      inside: { kind: field_declaration, field: name }
+    - kind: type_identifier
+      inside:
+        field: name
+        any:
+          - kind: struct_item
+          - kind: enum_item
+          - kind: trait_item
+          - kind: type_item
+          - kind: union_item
+constraints:
+  NAME:
+    regex: '^(e|i|j|k|n|x|v)$|(^|_)(ctx|tx|cfg|conf|config|err|ex|exc|req|res|resp|db|idx|buf|msg|conn|repo|env|tmp|temp|val|arg|args|param|params|info|util|utils|str|num|cnt|ptr|obj|arr|el|elem|acc|cb|func|fn|opt|opts|addr|pwd|auth|src|dst|dest|prev|cur|curr|btn|evt|ev|img|dir|pkg|cmd|attr|attrs|desc|hdr|stmt|sig|ext|mgr|svc|srv|calc|perm|perms|lang|loc|qty|ws)(_|$)|^(ctx|tx|cfg|conf|config|err|ex|exc|req|res|resp|db|idx|buf|msg|conn|repo|env|tmp|temp|val|arg|args|param|params|info|util|utils|str|num|cnt|ptr|obj|arr|el|elem|acc|cb|func|fn|opt|opts|addr|pwd|auth|src|dst|dest|prev|cur|curr|btn|evt|ev|img|dir|pkg|cmd|attr|attrs|desc|hdr|stmt|sig|ext|mgr|svc|srv|calc|perm|perms|lang|loc|qty|ws)[A-Z0-9]|[a-z0-9](Ctx|Tx|Cfg|Conf|Config|Err|Ex|Exc|Req|Res|Resp|Db|Idx|Buf|Msg|Conn|Repo|Env|Tmp|Temp|Val|Arg|Args|Param|Params|Info|Util|Utils|Str|Num|Cnt|Ptr|Obj|Arr|El|Elem|Acc|Cb|Func|Fn|Opt|Opts|Addr|Pwd|Auth|Src|Dst|Dest|Prev|Cur|Curr|Btn|Evt|Ev|Img|Dir|Pkg|Cmd|Attr|Attrs|Desc|Hdr|Stmt|Sig|Ext|Mgr|Svc|Srv|Calc|Perm|Perms|Lang|Loc|Qty|Ws)([A-Z0-9_]|$)|^(Ctx|Tx|Cfg|Conf|Config|Err|Ex|Exc|Req|Res|Resp|Db|Idx|Buf|Msg|Conn|Repo|Env|Tmp|Temp|Val|Arg|Args|Param|Params|Info|Util|Utils|Str|Num|Cnt|Ptr|Obj|Arr|El|Elem|Acc|Cb|Func|Fn|Opt|Opts|Addr|Pwd|Auth|Src|Dst|Dest|Prev|Cur|Curr|Btn|Evt|Ev|Img|Dir|Pkg|Cmd|Attr|Attrs|Desc|Hdr|Stmt|Sig|Ext|Mgr|Svc|Srv|Calc|Perm|Perms|Lang|Loc|Qty|Ws)([A-Z0-9_]|$)'
+    not:
+      regex: '^(as|to|into|from)_str$'

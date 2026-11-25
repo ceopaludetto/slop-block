@@ -1,0 +1,27 @@
+id: no-unknown-parameters-typescript
+valid:
+  - |
+    function save(user: User) {}
+  - |
+    function isUser(value: unknown): value is User {
+    	return UserSchema.safeParse(value).success;
+    }
+  - |
+    function assertUser(value: unknown): asserts value is User {}
+  - |
+    class ApplicationError extends Error {
+    	constructor(message: string, cause: unknown) {
+    		super(message, { cause });
+    	}
+    }
+  - |
+    function parse(values: Array<unknown>) {}
+invalid:
+  - |
+    function handle(input: unknown) {}
+  - |
+    const handle = (input: unknown | string) => input;
+  - |
+    class Store {
+    	public set(key: string, value?: unknown) {}
+    }

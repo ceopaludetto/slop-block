@@ -1,0 +1,15 @@
+id: blank-line-between-top-level-declarations-java
+valid:
+  - |
+    class First {
+      void run() {}
+    }
+    
+    class Second {}
+invalid:
+  - |
+    class First {
+      void run() {}
+    }
+    class Second {}
+    

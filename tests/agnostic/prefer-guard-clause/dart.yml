@@ -1,0 +1,19 @@
+id: prefer-guard-clause-dart
+valid:
+  - |
+    void save(User user) {
+      if (!user.active) {
+        return;
+      }
+    
+      validate(user);
+      store(user);
+    }
+invalid:
+  - |
+    void save(User user) {
+      if (user.active) {
+        validate(user);
+        store(user);
+      }
+    }

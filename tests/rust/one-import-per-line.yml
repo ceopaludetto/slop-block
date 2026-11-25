@@ -1,0 +1,10 @@
+id: one-import-per-line
+valid:
+  - |
+    use async_graphql::Context;
+    use async_graphql::Object;
+invalid:
+  - |
+    use async_graphql::{Context, Object};
+  - |
+    use std::{fs, io::{Read, Write}};

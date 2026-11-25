@@ -1,0 +1,11 @@
+id: no-reflect-calls
+valid:
+  - |
+    const value = owner[key];
+  - |
+    Reflect.ownKeys(owner);
+invalid:
+  - |
+    const value = Reflect.get(owner, key);
+  - |
+    const result = Reflect.apply(operation, owner, args);

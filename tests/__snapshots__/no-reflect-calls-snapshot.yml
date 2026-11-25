@@ -1,0 +1,22 @@
+id: no-reflect-calls
+snapshots:
+  "const result = Reflect.apply(operation, owner, args);\n":
+    labels:
+    - source: Reflect.apply(operation, owner, args)
+      style: primary
+      start: 15
+      end: 52
+    - source: Reflect.apply
+      style: secondary
+      start: 15
+      end: 28
+  "const value = Reflect.get(owner, key);\n":
+    labels:
+    - source: Reflect.get(owner, key)
+      style: primary
+      start: 14
+      end: 37
+    - source: Reflect.get
+      style: secondary
+      start: 14
+      end: 25

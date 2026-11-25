@@ -1,0 +1,20 @@
+id: no-unknown-parameters-typescript
+snapshots:
+  "class Store {\n\tpublic set(key: string, value?: unknown) {}\n}\n":
+    labels:
+    - source: unknown
+      style: primary
+      start: 47
+      end: 54
+  "const handle = (input: unknown | string) => input;\n":
+    labels:
+    - source: unknown
+      style: primary
+      start: 23
+      end: 30
+  "function handle(input: unknown) {}\n":
+    labels:
+    - source: unknown
+      style: primary
+      start: 23
+      end: 30

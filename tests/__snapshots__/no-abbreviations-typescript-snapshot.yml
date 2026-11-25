@@ -1,0 +1,62 @@
+id: no-abbreviations-typescript
+snapshots:
+  "class UserCtx {}\n":
+    labels:
+    - source: UserCtx
+      style: primary
+      start: 6
+      end: 13
+    - source: class UserCtx {}
+      style: secondary
+      start: 0
+      end: 16
+  "const res = await fetch(url);\n":
+    labels:
+    - source: res
+      style: primary
+      start: 6
+      end: 9
+    - source: res = await fetch(url)
+      style: secondary
+      start: 6
+      end: 28
+  "function handle(req: Request) {}\n":
+    labels:
+    - source: req
+      style: primary
+      start: 16
+      end: 19
+    - source: "req: Request"
+      style: secondary
+      start: 16
+      end: 28
+  "function parseCfg(value: string) {}\n":
+    labels:
+    - source: parseCfg
+      style: primary
+      start: 9
+      end: 17
+    - source: "function parseCfg(value: string) {}"
+      style: secondary
+      start: 0
+      end: 35
+  "items.map(el => el.name);\n":
+    labels:
+    - source: el
+      style: primary
+      start: 10
+      end: 12
+    - source: el => el.name
+      style: secondary
+      start: 10
+      end: 23
+  "try { run(); } catch (e) { report(e); }\n":
+    labels:
+    - source: e
+      style: primary
+      start: 22
+      end: 23
+    - source: catch (e) { report(e); }
+      style: secondary
+      start: 15
+      end: 39

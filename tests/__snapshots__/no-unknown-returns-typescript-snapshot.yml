@@ -1,0 +1,38 @@
+id: no-unknown-returns-typescript
+snapshots:
+  "async function loadUser(): Promise<unknown> {\n\treturn fetchUser();\n}\n":
+    labels:
+    - source: ": Promise<unknown>"
+      style: primary
+      start: 25
+      end: 43
+    - source: |-
+        async function loadUser(): Promise<unknown> {
+        	return fetchUser();
+        }
+      style: secondary
+      start: 0
+      end: 68
+  "const loadUser = (): PromiseLike<unknown> => fetchUser();\n":
+    labels:
+    - source: ": PromiseLike<unknown>"
+      style: primary
+      start: 19
+      end: 41
+    - source: "(): PromiseLike<unknown> => fetchUser()"
+      style: secondary
+      start: 17
+      end: 56
+  "function loadUser(): unknown {\n\treturn input;\n}\n":
+    labels:
+    - source: ": unknown"
+      style: primary
+      start: 19
+      end: 28
+    - source: |-
+        function loadUser(): unknown {
+        	return input;
+        }
+      style: secondary
+      start: 0
+      end: 47

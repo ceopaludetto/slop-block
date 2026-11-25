@@ -1,0 +1,22 @@
+id: no-debug-output-java
+valid:
+  - |
+    class A {
+      void run() {
+        logger.info("ready");
+      }
+    }
+invalid:
+  - |
+    class A {
+      void run() {
+        System.out.println("ready");
+      }
+    }
+  - |
+    class A {
+      void run() {
+        try {} catch (Exception error) { error.printStackTrace(); }
+      }
+    }
+    

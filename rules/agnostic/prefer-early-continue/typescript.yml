@@ -1,0 +1,25 @@
+id: prefer-early-continue-typescript
+language: tsx
+severity: warning
+message: 'The whole loop body sits inside one if'
+note: |
+  Invert the condition and `continue`, then write the rest of the body one level up.
+metadata:
+  concept: prefer-early-continue
+ignores:
+  - "**/*.d.ts"
+rule:
+  kind: if_statement
+  not:
+    has:
+      field: alternative
+      kind: else_clause
+  has:
+    field: consequence
+    has:
+      nthChild: 2
+  all:
+    - nthChild: 1
+    - nthChild: { position: 1, reverse: true }
+  inside:
+    matches: typescript-loop-body

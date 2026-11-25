@@ -1,0 +1,15 @@
+id: no-commented-out-code-typescript
+valid:
+  - |
+    // Keep the newest page information
+    const a = 1;
+  - |
+    // eslint-disable-next-line no-console -- startup banner
+    console.warn("ready");
+invalid:
+  - |
+    // const value = compute();
+    const a = 1;
+  - |
+    // render(width);
+    const a = 1;

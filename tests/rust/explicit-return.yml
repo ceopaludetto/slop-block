@@ -1,0 +1,62 @@
+id: explicit-return
+valid:
+  - |
+    fn port() -> u16 {
+    	return 3000;
+    }
+  - |
+    fn init() {
+    	setup();
+    }
+  - |
+    fn status(code: u16) -> &'static str {
+    	return match code {
+    		200 => "ok",
+    		_ => {
+    			log(code);
+    			"error"
+    		}
+    	};
+    }
+  - |
+    fn names(users: &[User]) -> Vec<String> {
+    	return users.iter().map(|user| user.name.clone()).collect();
+    }
+  - |
+    fn build() -> Vec<Edge> {
+    	let edges = posts.map(|post| {
+    		let id = post.id;
+    
+    		return Edge::new(id, post);
+    	});
+    
+    	return edges;
+    }
+invalid:
+  - |
+    fn port() -> u16 {
+    	3000
+    }
+  - |
+    fn find(id: &UserID) -> Result<User> {
+    	let user = load(id)?;
+    	Ok(user)
+    }
+  - |
+    fn status(code: u16) -> &'static str {
+    	match code {
+    		200 => "ok",
+    		_ => "error",
+    	}
+    }
+  - |
+    fn empty() -> Vec<u8> {
+    	vec![]
+    }
+  - |
+    fn run() {
+    	connection.transaction(async |transaction| {
+    		save(transaction).await?;
+    		Ok(())
+    	});
+    }

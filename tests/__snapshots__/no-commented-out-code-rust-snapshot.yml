@@ -1,0 +1,26 @@
+id: no-commented-out-code-rust
+snapshots:
+  "// #[derive(SimpleObject)]\nstruct Video;\n":
+    labels:
+    - source: "// #[derive(SimpleObject)]"
+      style: primary
+      start: 0
+      end: 26
+  "// struct Video {}\nfn run() {}\n":
+    labels:
+    - source: // struct Video {}
+      style: primary
+      start: 0
+      end: 18
+  "enum File {\n\t// Video(Video),\n\tImage,\n}\n":
+    labels:
+    - source: // Video(Video),
+      style: primary
+      start: 13
+      end: 29
+  "fn run() {\n\t// let value = compute();\n}\n":
+    labels:
+    - source: // let value = compute();
+      style: primary
+      start: 12
+      end: 37

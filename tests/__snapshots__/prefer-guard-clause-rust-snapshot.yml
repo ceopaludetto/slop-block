@@ -1,0 +1,74 @@
+id: prefer-guard-clause-rust
+snapshots:
+  "fn save(user: &User) {\n\tif user.active {\n\t\tvalidate(user);\n\t\tstore(user);\n\t}\n}\n":
+    labels:
+    - source: |-
+        if user.active {
+        		validate(user);
+        		store(user);
+        	}
+      style: primary
+      start: 24
+      end: 76
+    - source: |-
+        {
+        	if user.active {
+        		validate(user);
+        		store(user);
+        	}
+        }
+      style: secondary
+      start: 21
+      end: 78
+    - source: |-
+        if user.active {
+        		validate(user);
+        		store(user);
+        	}
+      style: secondary
+      start: 24
+      end: 76
+    - source: store(user);
+      style: secondary
+      start: 61
+      end: 73
+    - source: store(user);
+      style: secondary
+      start: 61
+      end: 73
+  "fn save(user: Option<User>) {\n\tif let Some(user) = user {\n\t\tvalidate(&user);\n\t\tstore(&user);\n\t}\n}\n":
+    labels:
+    - source: |-
+        if let Some(user) = user {
+        		validate(&user);
+        		store(&user);
+        	}
+      style: primary
+      start: 31
+      end: 95
+    - source: |-
+        {
+        	if let Some(user) = user {
+        		validate(&user);
+        		store(&user);
+        	}
+        }
+      style: secondary
+      start: 28
+      end: 97
+    - source: |-
+        if let Some(user) = user {
+        		validate(&user);
+        		store(&user);
+        	}
+      style: secondary
+      start: 31
+      end: 95
+    - source: store(&user);
+      style: secondary
+      start: 79
+      end: 92
+    - source: store(&user);
+      style: secondary
+      start: 79
+      end: 92

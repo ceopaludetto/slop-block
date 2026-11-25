@@ -1,0 +1,9 @@
+id: no-unknown-type-aliases-dart
+valid:
+  - |
+    typedef Json = Map<String, String>;
+invalid:
+  - |
+    typedef Json = dynamic;
+  - |
+    typedef Payload = Object?;

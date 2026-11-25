@@ -1,0 +1,26 @@
+id: prefer-guard-clause-typescript
+valid:
+  - |
+    function save(user: User) {
+    	if (!user.active) {
+    		return;
+    	}
+    
+    	validate(user);
+    	store(user);
+    }
+invalid:
+  - |
+    function save(user: User) {
+    	if (user.active) {
+    		validate(user);
+    		store(user);
+    	}
+    }
+  - |
+    const save = (user: User) => {
+    	if (user.active) {
+    		validate(user);
+    		store(user);
+    	}
+    };

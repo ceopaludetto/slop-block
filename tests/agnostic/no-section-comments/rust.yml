@@ -1,0 +1,18 @@
+id: no-section-comments-rust
+valid:
+  - |
+    // Only send email if not in noop mode
+    fn run() {}
+  - |
+    /// Creates a related guard
+    fn related() {}
+invalid:
+  - |
+    // ─── Helpers ───
+    fn run() {}
+  - |
+    // ----------
+    fn run() {}
+  - |
+    // #region Queries
+    fn run() {}

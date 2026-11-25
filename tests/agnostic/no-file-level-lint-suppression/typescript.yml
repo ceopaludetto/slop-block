@@ -1,0 +1,12 @@
+id: no-file-level-lint-suppression-typescript
+valid:
+  - |
+    // eslint-disable-next-line no-console -- startup banner
+    console.warn("ready");
+invalid:
+  - |
+    /* eslint-disable */
+    const a = 1;
+  - |
+    // @ts-nocheck
+    const a = 1;

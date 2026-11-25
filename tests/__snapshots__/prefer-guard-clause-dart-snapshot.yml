@@ -1,0 +1,30 @@
+id: prefer-guard-clause-dart
+snapshots:
+  "void save(User user) {\n  if (user.active) {\n    validate(user);\n    store(user);\n  }\n}\n":
+    labels:
+    - source: |-
+        if (user.active) {
+            validate(user);
+            store(user);
+          }
+      style: primary
+      start: 25
+      end: 84
+    - source: |-
+        {
+          if (user.active) {
+            validate(user);
+            store(user);
+          }
+        }
+      style: secondary
+      start: 21
+      end: 86
+    - source: store(user);
+      style: secondary
+      start: 68
+      end: 80
+    - source: store(user);
+      style: secondary
+      start: 68
+      end: 80

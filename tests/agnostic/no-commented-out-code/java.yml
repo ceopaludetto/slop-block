@@ -1,0 +1,13 @@
+id: no-commented-out-code-java
+valid:
+  - |
+    // Validate the request before saving
+    class A {}
+invalid:
+  - |
+    // return new User(id);
+    class A {}
+  - |
+    // if (ready) process();
+    class A {}
+    

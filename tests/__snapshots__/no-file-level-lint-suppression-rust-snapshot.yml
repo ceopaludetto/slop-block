@@ -1,0 +1,8 @@
+id: no-file-level-lint-suppression-rust
+snapshots:
+  "#![allow(clippy::useless_let_if_seq)]\nfn run() {}\n":
+    labels:
+    - source: "#![allow(clippy::useless_let_if_seq)]"
+      style: primary
+      start: 0
+      end: 37

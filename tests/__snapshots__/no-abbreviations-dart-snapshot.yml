@@ -1,0 +1,42 @@
+id: no-abbreviations-dart
+snapshots:
+  "void run() {\n  final res = call();\n}\n":
+    labels:
+    - source: res
+      style: primary
+      start: 21
+      end: 24
+    - source: final res = call()
+      style: secondary
+      start: 15
+      end: 33
+  "void run() {\n  items.map((el) => el.name);\n}\n":
+    labels:
+    - source: el
+      style: primary
+      start: 26
+      end: 28
+    - source: el
+      style: secondary
+      start: 26
+      end: 28
+  "void run() {\n  try { call(); } catch (e) { report(e); }\n}\n":
+    labels:
+    - source: e
+      style: primary
+      start: 38
+      end: 39
+    - source: catch (e)
+      style: secondary
+      start: 31
+      end: 40
+  "void run(int idx) {}\n":
+    labels:
+    - source: idx
+      style: primary
+      start: 13
+      end: 16
+    - source: int idx
+      style: secondary
+      start: 9
+      end: 16

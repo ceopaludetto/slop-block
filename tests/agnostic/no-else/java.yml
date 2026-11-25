@@ -1,0 +1,25 @@
+id: no-else-java
+valid:
+  - |
+    class A {
+      int sign(int value) {
+        if (value < 0) return -1;
+        return 1;
+      }
+    }
+invalid:
+  - |
+    class A {
+      int sign(int value) {
+        if (value < 0) return -1; else return 1;
+      }
+    }
+  - |
+    class A {
+      int sign(int value) {
+        if (value < 0) return -1;
+        else if (value == 0) return 0;
+        return 1;
+      }
+    }
+    

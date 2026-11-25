@@ -1,0 +1,27 @@
+id: no-commented-out-code-rust
+valid:
+  - |
+    // Try access token first, fall back to refresh token
+    fn run() {}
+  - |
+    /// let value = 1;
+    fn run() {}
+  - |
+    // SAFETY: the pointer is valid for the lifetime of the buffer
+    fn run() {}
+invalid:
+  - |
+    // #[derive(SimpleObject)]
+    struct Video;
+  - |
+    fn run() {
+    	// let value = compute();
+    }
+  - |
+    enum File {
+    	// Video(Video),
+    	Image,
+    }
+  - |
+    // struct Video {}
+    fn run() {}

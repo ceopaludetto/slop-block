@@ -1,0 +1,12 @@
+id: no-debug-output-typescript
+valid:
+  - |
+    logger.info("ready");
+    console.error("failed");
+invalid:
+  - |
+    console.log("ready");
+  - |
+    function run() {
+    	debugger;
+    }

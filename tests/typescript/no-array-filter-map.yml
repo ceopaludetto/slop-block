@@ -1,0 +1,14 @@
+id: no-array-filter-map
+valid:
+  - |
+    const emails = users.values()
+    	.filter((user) => user.active)
+    	.map((user) => user.email)
+    	.toArray();
+  - |
+    const emails = users.flatMap((user) => user.active ? [user.email] : []);
+invalid:
+  - |
+    const emails = users.filter((user) => user.active).map((user) => user.email);
+  - |
+    const found = users.map(lookup).filter((value) => value !== undefined);

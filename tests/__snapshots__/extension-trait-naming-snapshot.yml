@@ -1,0 +1,44 @@
+id: extension-trait-naming
+snapshots:
+  "impl PoolHelpers for PgPool {}\n":
+    labels:
+    - source: impl PoolHelpers for PgPool {}
+      style: primary
+      start: 0
+      end: 30
+    - source: PgPool
+      style: secondary
+      start: 21
+      end: 27
+    - source: PoolHelpers
+      style: secondary
+      start: 5
+      end: 16
+  "impl Slug for String {}\n":
+    labels:
+    - source: impl Slug for String {}
+      style: primary
+      start: 0
+      end: 23
+    - source: String
+      style: secondary
+      start: 14
+      end: 20
+    - source: Slug
+      style: secondary
+      start: 5
+      end: 9
+  "impl<'c> ContextGetter<'c> for Context<'c> {}\n":
+    labels:
+    - source: impl<'c> ContextGetter<'c> for Context<'c> {}
+      style: primary
+      start: 0
+      end: 45
+    - source: Context<'c>
+      style: secondary
+      start: 31
+      end: 42
+    - source: ContextGetter<'c>
+      style: secondary
+      start: 9
+      end: 26

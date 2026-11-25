@@ -1,0 +1,44 @@
+id: no-reduce-accumulator-copy
+language: tsx
+severity: warning
+message: 'This reducer copies its accumulator on every iteration'
+note: |
+  Copying a growing accumulator makes the reduce quadratic. Mutate the accumulator the reducer owns (`accumulator.push(item)`, `Object.assign(accumulator, item)`) and return it.
+ignores:
+  - "**/*.d.ts"
+utils:
+  reducer-with-accumulator:
+    any:
+      - kind: arrow_function
+      - kind: function_expression
+    has:
+      field: parameters
+      has:
+        nthChild: 1
+        pattern: $ACCUMULATOR
+    inside:
+      kind: arguments
+      inside:
+        kind: call_expression
+        has:
+          field: function
+          regex: '\.reduce(Right)?$'
+rule:
+  any:
+    - pattern: '{ ...$ACCUMULATOR, $$$ }'
+    - pattern: '[...$ACCUMULATOR, $$$]'
+    - pattern: Object.assign({}, $ACCUMULATOR, $$$)
+    - pattern: Array.from($ACCUMULATOR)
+    - pattern: $ACCUMULATOR.concat($$$)
+    - pattern: $ACCUMULATOR.slice()
+    - pattern: $ACCUMULATOR.toSorted($$$)
+    - pattern: $ACCUMULATOR.toReversed()
+    - pattern: $ACCUMULATOR.toSpliced($$$)
+    - pattern: $ACCUMULATOR.with($$$)
+  inside:
+    stopBy:
+      any:
+        - kind: arrow_function
+        - kind: function_expression
+        - kind: function_declaration
+    matches: reducer-with-accumulator

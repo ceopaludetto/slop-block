@@ -1,0 +1,15 @@
+id: no-debug-output-dart
+valid:
+  - |
+    void run() {
+      logger.info("ready");
+    }
+invalid:
+  - |
+    void run() {
+      print("ready");
+    }
+  - |
+    void run() {
+      debugPrint("ready");
+    }

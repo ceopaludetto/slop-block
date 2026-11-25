@@ -1,0 +1,25 @@
+id: no-unknown-returns-typescript
+language: tsx
+severity: error
+message: 'Do not declare unknown as a return type'
+note: |
+  Return the type the function produces. When the value comes from outside the program, parse it before returning.
+metadata:
+  concept: no-unknown-returns
+ignores:
+  - "**/*.d.ts"
+rule:
+  kind: type_annotation
+  regex: '^:\s*(unknown|Promise<\s*unknown\s*>|PromiseLike<\s*unknown\s*>)$'
+  inside:
+    field: return_type
+    any:
+      - kind: function_declaration
+      - kind: generator_function_declaration
+      - kind: function_expression
+      - kind: generator_function
+      - kind: arrow_function
+      - kind: method_definition
+      - kind: method_signature
+      - kind: abstract_method_signature
+      - kind: function_signature

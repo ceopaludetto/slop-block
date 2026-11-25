@@ -1,0 +1,11 @@
+id: no-shape-in-names-dart
+valid:
+  - |
+    class User {}
+invalid:
+  - |
+    class UserShape {}
+  - |
+    void run() {
+      final shape = load();
+    }

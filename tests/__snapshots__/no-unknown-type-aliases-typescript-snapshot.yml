@@ -1,0 +1,12 @@
+id: no-unknown-type-aliases-typescript
+snapshots:
+  "type ExternalValue = unknown;\n":
+    labels:
+    - source: type ExternalValue = unknown;
+      style: primary
+      start: 0
+      end: 29
+    - source: unknown
+      style: secondary
+      start: 21
+      end: 28

@@ -1,0 +1,73 @@
+id: blank-line-after-multiline-statement-rust
+snapshots:
+  "fn run(connection: &PgPool) -> Result<User> {\n\tlet user = User::find_by_id(connection, &id)\n\t\t.await?\n\t\t.ok_or_else(|| ApplicationError::NotFound(\"User\"))?;\n\treturn Ok(user);\n}\n":
+    labels:
+    - source: |-
+        let user = User::find_by_id(connection, &id)
+        		.await?
+        		.ok_or_else(|| ApplicationError::NotFound("User"))?;
+      style: primary
+      start: 47
+      end: 156
+    - source: |-
+        {
+        	let user = User::find_by_id(connection, &id)
+        		.await?
+        		.ok_or_else(|| ApplicationError::NotFound("User"))?;
+        	return Ok(user);
+        }
+      style: secondary
+      start: 44
+      end: 176
+    - source: return Ok(user);
+      style: secondary
+      start: 158
+      end: 174
+  "fn run(value: Option<u8>) -> u8 {\n\tlet Some(value) = value else {\n\t\treturn 0;\n\t};\n\treturn value;\n}\n":
+    labels:
+    - source: |-
+        let Some(value) = value else {
+        		return 0;
+        	};
+      style: primary
+      start: 35
+      end: 81
+    - source: |-
+        {
+        	let Some(value) = value else {
+        		return 0;
+        	};
+        	return value;
+        }
+      style: secondary
+      start: 32
+      end: 98
+    - source: return value;
+      style: secondary
+      start: 83
+      end: 96
+  "fn run(value: u8) -> u8 {\n\tif value > 10 {\n\t\treturn 10;\n\t}\n\tlet doubled = value * 2;\n\n\treturn doubled;\n}\n":
+    labels:
+    - source: |-
+        if value > 10 {
+        		return 10;
+        	}
+      style: primary
+      start: 27
+      end: 58
+    - source: |-
+        {
+        	if value > 10 {
+        		return 10;
+        	}
+        	let doubled = value * 2;
+
+        	return doubled;
+        }
+      style: secondary
+      start: 24
+      end: 104
+    - source: let doubled = value * 2;
+      style: secondary
+      start: 60
+      end: 84

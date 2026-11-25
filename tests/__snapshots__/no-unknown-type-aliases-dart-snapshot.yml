@@ -1,0 +1,14 @@
+id: no-unknown-type-aliases-dart
+snapshots:
+  "typedef Json = dynamic;\n":
+    labels:
+    - source: typedef Json = dynamic;
+      style: primary
+      start: 0
+      end: 23
+  "typedef Payload = Object?;\n":
+    labels:
+    - source: typedef Payload = Object?;
+      style: primary
+      start: 0
+      end: 26

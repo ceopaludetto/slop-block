@@ -1,0 +1,18 @@
+id: blank-line-after-multiline-statement-rust
+language: rust
+severity: warning
+message: 'Leave a blank line after this multi-line statement'
+note: |
+  An `if`, loop, `match`, let-else, multi-line literal or method chain ends a group of statements, so the next statement starts after an empty line.
+  The syntax tree has no blank lines, so the check reads the text of the enclosing block. When that block is missing more than one blank line, the report can land on a neighboring statement.
+metadata:
+  concept: blank-line-after-multiline-statement
+rule:
+  matches: rust-statement
+  # The last line closes a block (`}`, `};`) or ends a continuation line with `;`, such as `.await?;` or `);`.
+  regex: '\n[ \t]*(\};?|[)\]}][^\n]*;|\.[^\n]*;)$'
+  precedes:
+    matches: rust-statement
+  inside:
+    kind: block
+    regex: '\n[ \t]*(\};?|[)\]}][^\n]*;|\.[^\n]*;)\n[ \t]*[A-Za-z_$(*&\[]([^=\n]|=[^>\n])*=?\n'

@@ -1,0 +1,8 @@
+id: no-commented-out-code-dart
+snapshots:
+  "void run() {\n  // final value = compute();\n}\n":
+    labels:
+    - source: // final value = compute();
+      style: primary
+      start: 15
+      end: 42

@@ -1,0 +1,8 @@
+id: no-file-level-lint-suppression-dart
+snapshots:
+  "// ignore_for_file: avoid_print\nvoid run() {}\n":
+    labels:
+    - source: "// ignore_for_file: avoid_print"
+      style: primary
+      start: 0
+      end: 31

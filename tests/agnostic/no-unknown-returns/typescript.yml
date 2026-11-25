@@ -1,0 +1,21 @@
+id: no-unknown-returns-typescript
+valid:
+  - |
+    function loadUser(): User {
+    	return parse(input);
+    }
+  - |
+    async function loadUser(): Promise<User> {
+    	return parse(await fetchUser());
+    }
+invalid:
+  - |
+    function loadUser(): unknown {
+    	return input;
+    }
+  - |
+    async function loadUser(): Promise<unknown> {
+    	return fetchUser();
+    }
+  - |
+    const loadUser = (): PromiseLike<unknown> => fetchUser();

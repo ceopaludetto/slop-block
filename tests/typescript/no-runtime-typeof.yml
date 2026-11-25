@@ -1,0 +1,16 @@
+id: no-runtime-typeof
+valid:
+  - |
+    if (typeof document === "undefined")
+    	return;
+  - |
+    const parsed = UserSchema.parse(input);
+invalid:
+  - |
+    if (typeof input === "string")
+    	useName(input);
+  - |
+    switch (typeof value) {
+    	case "number":
+    		break;
+    }

@@ -1,0 +1,10 @@
+id: rust-loop-body
+language: rust
+rule:
+  kind: block
+  inside:
+    field: body
+    any:
+      - kind: for_expression
+      - kind: while_expression
+      - kind: loop_expression

@@ -1,0 +1,9 @@
+id: no-file-level-lint-suppression-dart
+valid:
+  - |
+    // ignore: deprecated_member_use
+    void run() {}
+invalid:
+  - |
+    // ignore_for_file: avoid_print
+    void run() {}

@@ -1,0 +1,18 @@
+id: blank-line-before-return-rust
+language: rust
+severity: hint
+message: 'Leave a blank line before the final return'
+note: |
+  The rule checks function bodies with three or more statements. In shorter bodies the return can stay next to the statement it belongs to.
+metadata:
+  concept: blank-line-before-return
+rule:
+  kind: expression_statement
+  has:
+    kind: return_expression
+  nthChild: { position: 1, reverse: true }
+  inside:
+    matches: rust-function-body
+    regex: '[;}][ \t]*\n[ \t]*return\b[^;]*;\s*\}$'
+    has:
+      nthChild: 3

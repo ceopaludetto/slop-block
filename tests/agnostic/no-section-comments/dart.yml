@@ -1,0 +1,9 @@
+id: no-section-comments-dart
+valid:
+  - |
+    // Combines two connection queries
+    void run() {}
+invalid:
+  - |
+    // ===== Widgets =====
+    void run() {}

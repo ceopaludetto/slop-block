@@ -1,0 +1,32 @@
+id: prefer-guard-clause-rust
+valid:
+  - |
+    fn save(user: &User) {
+    	if !user.active {
+    		return;
+    	}
+    
+    	validate(user);
+    	store(user);
+    }
+  - |
+    fn notify(user: &User) {
+    	if user.active {
+    		send(user);
+    	}
+    }
+invalid:
+  - |
+    fn save(user: &User) {
+    	if user.active {
+    		validate(user);
+    		store(user);
+    	}
+    }
+  - |
+    fn save(user: Option<User>) {
+    	if let Some(user) = user {
+    		validate(&user);
+    		store(&user);
+    	}
+    }

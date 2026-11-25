@@ -1,0 +1,17 @@
+id: no-debug-output-dart
+language: dart
+severity: warning
+message: 'Remove this debug output'
+metadata:
+  concept: no-debug-output
+ignores:
+  - "**/*.g.dart"
+  - "**/*.gr.dart"
+  - "**/*.freezed.dart"
+  - "**/__generated__/**"
+rule:
+  kind: call_expression
+  has:
+    field: function
+    kind: identifier
+    regex: '^(print|debugPrint)$'

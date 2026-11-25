@@ -1,0 +1,32 @@
+id: no-unknown-parameters-dart
+snapshots:
+  "void handle(Object? input) {}\n":
+    labels:
+    - source: Object?
+      style: primary
+      start: 12
+      end: 19
+    - source: Object? input
+      style: secondary
+      start: 12
+      end: 25
+  "void handle(dynamic input) {}\n":
+    labels:
+    - source: dynamic
+      style: primary
+      start: 12
+      end: 19
+    - source: dynamic input
+      style: secondary
+      start: 12
+      end: 25
+  "void handle({required Object input}) {}\n":
+    labels:
+    - source: Object
+      style: primary
+      start: 22
+      end: 28
+    - source: Object input
+      style: secondary
+      start: 22
+      end: 34

@@ -1,0 +1,25 @@
+id: no-shape-in-names-rust
+snapshots:
+  "fn run() {\n\tlet response_shape = load();\n}\n":
+    labels:
+    - source: response_shape
+      style: primary
+      start: 16
+      end: 30
+    - source: let response_shape = load();
+      style: secondary
+      start: 12
+      end: 40
+  "struct UserShape {\n\tname: String,\n}\n":
+    labels:
+    - source: UserShape
+      style: primary
+      start: 7
+      end: 16
+    - source: |-
+        struct UserShape {
+        	name: String,
+        }
+      style: secondary
+      start: 0
+      end: 35

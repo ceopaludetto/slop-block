@@ -1,0 +1,42 @@
+id: blank-line-after-multiline-statement-java
+valid:
+  - |
+    class A {
+      void run() {
+        if (ready) {
+          process();
+        }
+    
+        save();
+      }
+    }
+  - |
+    class A {
+      void run() {
+        client.fetch()
+          .thenApply(this::map)
+          .join();
+    
+        save();
+      }
+    }
+invalid:
+  - |
+    class A {
+      void run() {
+        if (ready) {
+          process();
+        }
+        save();
+      }
+    }
+  - |
+    class A {
+      void run() {
+        client.fetch()
+          .thenApply(this::map)
+          .join();
+        save();
+      }
+    }
+    

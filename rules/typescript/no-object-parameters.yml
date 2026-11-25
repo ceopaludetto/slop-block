@@ -1,0 +1,12 @@
+id: no-object-parameters
+language: tsx
+severity: error
+message: 'Do not type a parameter as object'
+note: |
+  `object` accepts any non-primitive and says nothing about its fields. Use the real type, or parse the input first.
+ignores:
+  - "**/*.d.ts"
+rule:
+  kind: predefined_type
+  regex: '^object$'
+  matches: typescript-parameter-type
