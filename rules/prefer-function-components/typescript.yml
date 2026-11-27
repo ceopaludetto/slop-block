@@ -1,13 +1,14 @@
 id: prefer-function-components-typescript
 language: tsx
 severity: warning
-message: 'Declare the $NAME component with function instead of an arrow function'
+message: 'Replace the arrow function for $NAME with a function declaration'
 note: |
   Write `function $NAME(props: Props) { ... }` or `export function $NAME(...)`.
   Wrappers such as `memo(function $NAME() { ... })` are allowed.
 metadata:
   rule: prefer-function-components
   category: idioms
+  description: 'Declare React components with `function`, not as arrow functions assigned to a `const`.'
 ignores:
   - "**/*.d.ts"
 rule:

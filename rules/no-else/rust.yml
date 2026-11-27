@@ -7,5 +7,6 @@ note: |
 metadata:
   rule: no-else
   category: control-flow
+  description: 'Avoid `else` and `else if`. Return, continue or break early, or use `match`/`switch`. Rust''s let-else is allowed.'
 rule:
   kind: else_clause

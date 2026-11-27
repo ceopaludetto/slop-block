@@ -1,12 +1,13 @@
 id: require-lint-suppression-reason-dart
 language: dart
 severity: warning
-message: 'This lint suppression has no reason'
+message: 'Document the reason for this lint suppression'
 note: |
   Write the reason in a comment on the line above `// ignore:`.
 metadata:
   rule: require-lint-suppression-reason
   category: comments
+  description: 'Give a reason for each suppression: `#[allow]`, `eslint-disable-next-line`, `@ts-expect-error` or `// ignore:`.'
 ignores:
   - "**/*.g.dart"
   - "**/*.gr.dart"

@@ -7,6 +7,7 @@ note: |
 metadata:
   rule: no-async-fn-in-traits
   category: idioms
+  description: 'Trait methods return `impl Future<Output = T>`. Implementations may use `async fn`.'
 rule:
   kind: function_signature_item
   has:

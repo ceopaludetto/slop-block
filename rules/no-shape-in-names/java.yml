@@ -3,10 +3,11 @@ language: java
 severity: warning
 message: '$NAME contains the word shape'
 note: |
-  Name the thing after what it is, such as `User` or `UserInput`.
+  Use a specific name such as `User` or `UserInput`.
 metadata:
   rule: no-shape-in-names
   category: naming
+  description: 'Do not use `shape` in declared names.'
 rule:
   pattern: $NAME
   kind: identifier

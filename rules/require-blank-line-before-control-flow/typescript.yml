@@ -3,11 +3,12 @@ language: tsx
 severity: warning
 message: 'Leave a blank line before this block'
 note: |
-  A multi-line `if`, `for`, `while`, `do`, `switch`, `try` starts a new group, so it is separated from the statement above it, even when it checks the value declared on that line.
-  The syntax tree has no blank lines, so the check reads the text of the enclosing block. When that block has more than one such case, the report can land on a neighboring node.
+  A multi-line `if`, `for`, `while`, `do`, `switch` or `try` starts a new group even when it checks the value declared on the line above.
+  The check reads the enclosing block's text because the syntax tree omits blank lines. If the block has several violations of this rule, the report can land on a neighboring node.
 metadata:
   rule: require-blank-line-before-control-flow
   category: spacing
+  description: 'Leave a blank line before a multi-line `if`, loop, `match`, `switch` or `try`, even when it checks the value declared on the line above. The rule skips one-line guards in Dart and Java.'
 ignores:
   - "**/*.d.ts"
 rule:

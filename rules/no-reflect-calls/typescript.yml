@@ -1,12 +1,13 @@
 id: no-reflect-calls-typescript
 language: tsx
 severity: error
-message: 'Call the function or read the property directly instead of using Reflect'
+message: 'Replace this Reflect call with a direct call or property access'
 note: |
   `Reflect.apply` and `Reflect.get` skip type checking. Use a typed call or property access, or parse the value at the boundary.
 metadata:
   rule: no-reflect-calls
   category: types
+  description: 'Avoid `Reflect.apply` and `Reflect.get`.'
 ignores:
   - "**/*.d.ts"
 rule:

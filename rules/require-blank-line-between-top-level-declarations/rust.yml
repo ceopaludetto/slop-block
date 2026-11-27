@@ -3,11 +3,12 @@ language: rust
 severity: warning
 message: 'Leave a blank line after this multi-line declaration'
 note: |
-  Top-level declarations that span several lines are separated from the next one by an empty line. Groups of single-line declarations and imports may stay together.
-  The syntax tree has no blank lines, so the check reads the text of the file. When a file is missing more than one blank line, the report can land on a neighboring declaration.
+  Separate a multi-line top-level declaration from the next one with a blank line. Groups of single-line declarations and imports can stay together.
+  The check reads the file's text because the syntax tree omits blank lines. If the file is missing more than one blank line, the report can land on a neighboring declaration.
 metadata:
   rule: require-blank-line-between-top-level-declarations
   category: spacing
+  description: 'Separate multi-line top-level declarations with a blank line. Single-line declarations and imports can stay grouped.'
 rule:
   any:
     - kind: function_item

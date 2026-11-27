@@ -5,6 +5,7 @@ message: 'Move this use declaration above the mod declarations'
 metadata:
   rule: require-imports-before-modules
   category: organization
+  description: 'Put private `use` declarations before `mod` declarations.'
 rule:
   kind: use_declaration
   not:

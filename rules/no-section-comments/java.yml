@@ -7,6 +7,7 @@ note: |
 metadata:
   rule: no-section-comments
   category: comments
+  description: 'Remove separator comments such as `// ─── Section ───` or `// #region`.'
 rule:
   any:
     - kind: line_comment

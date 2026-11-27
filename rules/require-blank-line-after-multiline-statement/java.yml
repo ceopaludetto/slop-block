@@ -3,11 +3,12 @@ language: java
 severity: warning
 message: 'Leave a blank line after this multi-line statement'
 note: |
-  An if, loop, switch, try, multi-line literal or method chain ends a group of statements, so the next statement starts after an empty line.
-  The syntax tree has no blank lines, so the check reads the text of the enclosing block. When that block is missing more than one blank line, the report can land on a neighboring statement.
+  A multi-line if, loop, switch, try, literal or method chain ends a group of statements.
+  The check reads the enclosing block's text because the syntax tree omits blank lines. If the block is missing more than one blank line, the report can land on a neighboring statement.
 metadata:
   rule: require-blank-line-after-multiline-statement
   category: spacing
+  description: 'Leave a blank line after a multi-line statement, such as a control-flow block, an `if` or loop without braces, a method chain or a multi-line literal.'
 rule:
   matches: java-statement
   regex: '\n[ \t]*(\};?|[)\]}][^\n]*;|\.[^\n]*;)$'

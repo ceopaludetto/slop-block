@@ -7,6 +7,7 @@ note: |
 metadata:
   rule: no-debug-output
   category: logging
+  description: 'Remove debug output: `println!`/`dbg!`, `console.log`/`debugger`, `print`/`debugPrint`, or `System.out`/`printStackTrace`.'
 ignores:
   - "**/*.d.ts"
 rule:

@@ -7,6 +7,7 @@ note: |
 metadata:
   rule: no-unwrap
   category: error-handling
+  description: 'Propagate errors with `?`. Code under `#[cfg(test)]` and in `tests/` may unwrap.'
 ignores:
   - "**/tests/**"
   - "**/benches/**"

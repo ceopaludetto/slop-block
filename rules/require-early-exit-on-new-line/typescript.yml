@@ -4,10 +4,11 @@ severity: warning
 message: 'Put this return or throw on the line after the if condition'
 note: |
   Write the condition on one line and the early exit on the next, even when the if has no braces.
-  The fixer leaves this to the formatter so it can preserve the surrounding indentation.
+  This rule has no fix. Let the formatter handle the surrounding indentation.
 metadata:
   rule: require-early-exit-on-new-line
   category: control-flow
+  description: 'Put a single-statement `return` or `throw` on the line after the `if` condition, with or without braces.'
 ignores:
   - "**/*.d.ts"
 rule:

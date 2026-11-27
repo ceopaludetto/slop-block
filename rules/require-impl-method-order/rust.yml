@@ -3,10 +3,11 @@ language: rust
 severity: hint
 message: 'Order the methods of this impl: new first, then public methods, then private ones'
 note: |
-  In an inherent `impl` block, `new` is the first method and every `pub` method comes before the private ones. Trait impls are skipped because their methods have no visibility.
+  In an inherent `impl` block, `new` is the first method and every `pub` method comes before the private ones. The rule skips trait impls because their methods have no visibility.
 metadata:
   rule: require-impl-method-order
   category: organization
+  description: 'In an inherent `impl`, put `new` first and public methods before private ones.'
 rule:
   all:
     - kind: function_item

@@ -7,6 +7,7 @@ note: |
 metadata:
   rule: no-abbreviations
   category: naming
+  description: 'Use full words in bindings, parameters, functions, fields and type names. `id` is the only allowed abbreviation.'
 rule:
   pattern: $NAME
   any:

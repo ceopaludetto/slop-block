@@ -3,11 +3,12 @@ language: java
 severity: warning
 message: 'Leave a blank line after this guard'
 note: |
-  A one-line guard such as `if (index < 0) return;` ends a group, so the next statement starts after an empty line.
-  The syntax tree has no blank lines, so the check reads the text of the enclosing block. When that block has more than one such case, the report can land on a neighboring node.
+  A one-line guard such as `if (index < 0) return;` ends a group of statements.
+  The check reads the enclosing block's text because the syntax tree omits blank lines. If the block has several violations of this rule, the report can land on a neighboring node.
 metadata:
   rule: require-blank-line-after-guard
   category: spacing
+  description: 'Leave a blank line after a one-line guard such as `if (index < 0) return;`.'
 rule:
   all:
     - kind: if_statement

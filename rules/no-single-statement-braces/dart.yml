@@ -3,11 +3,12 @@ language: dart
 severity: warning
 message: 'Remove the braces around this single statement'
 note: |
-  Write an if that has one single-line statement and no else on one line without braces, as in `if (index < 0) return;`.
+  When an `if` has no `else` and its only statement is on a single line, drop the braces and put the statement on the same line, as in `if (index < 0) return;`.
   Keep the braces when the statement spans several lines, the block has a comment, or the joined line would pass 120 columns.
 metadata:
   rule: no-single-statement-braces
   category: control-flow
+  description: 'Drop braces around a single-line statement when the `if` has no `else`. TypeScript puts the statement on the next line; Dart and Java keep it on the same line. Has a fix.'
 ignores:
   - "**/*.g.dart"
   - "**/*.gr.dart"

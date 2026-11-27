@@ -1,12 +1,13 @@
 id: require-uppercase-acronyms-java
 language: java
 severity: warning
-message: 'Write the acronym in $NAME in capitals'
+message: 'Use capitals for the acronym in $NAME'
 note: |
   Use names such as `UserID`, `ParseURL` and `GraphQL`.
 metadata:
   rule: require-uppercase-acronyms
   category: naming
+  description: 'Use all capitals for acronyms in type, variant and method names, as in `UserID` and `ParseURL`.'
 rule:
   pattern: $NAME
   kind: identifier

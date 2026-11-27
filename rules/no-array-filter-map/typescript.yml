@@ -4,10 +4,11 @@ severity: hint
 message: 'filter and map in sequence build an intermediate array'
 note: |
   Use iterator helpers (`array.values().filter(...).map(...).toArray()`), a single `flatMap`, or a loop that pushes into one array.
-  This rule has no type information, so it also reports objects that only look like arrays.
+  The rule does not check types, so it also reports objects with similar methods.
 metadata:
   rule: no-array-filter-map
   category: performance
+  description: 'Avoid `.filter().map()` and `.map().filter()` on arrays. Without type information, objects with similar methods also match.'
 ignores:
   - "**/*.d.ts"
 rule:

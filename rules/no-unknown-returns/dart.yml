@@ -3,10 +3,11 @@ language: dart
 severity: error
 message: 'Do not declare dynamic or Object as a return type'
 note: |
-  Return the type the function produces. When the value comes from outside the program, parse it before returning.
+  Declare the actual return type. Parse values from outside the program before returning them.
 metadata:
   rule: no-unknown-returns
   category: types
+  description: 'Declare a concrete return type, not `unknown`, `dynamic`, `Object` or their `Promise`/`Future` forms.'
 ignores:
   - "**/*.g.dart"
   - "**/*.gr.dart"

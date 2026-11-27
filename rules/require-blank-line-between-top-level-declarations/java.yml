@@ -3,11 +3,12 @@ language: java
 severity: warning
 message: 'Leave a blank line after this multi-line declaration'
 note: |
-  Separate top-level declarations that span multiple lines with an empty line. Groups of imports and single-line declarations may stay together.
-  The syntax tree has no blank lines, so the check reads the text of the file. Comments or annotations before the next declaration can affect where a report lands.
+  Separate top-level declarations that span multiple lines with an empty line. Groups of imports and single-line declarations can stay together.
+  The check reads the file's text because the syntax tree omits blank lines. Comments or annotations before the next declaration can affect where a report lands.
 metadata:
   rule: require-blank-line-between-top-level-declarations
   category: spacing
+  description: 'Separate multi-line top-level declarations with a blank line. Single-line declarations and imports can stay grouped.'
 rule:
   any:
     - kind: class_declaration

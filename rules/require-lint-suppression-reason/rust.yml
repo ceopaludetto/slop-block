@@ -1,12 +1,13 @@
 id: require-lint-suppression-reason-rust
 language: rust
 severity: warning
-message: 'This lint suppression has no reason'
+message: 'Document the reason for this lint suppression'
 note: |
   Add `reason = "..."` to the attribute, or write the reason in a comment on the line above. Put it on the smallest item that needs it.
 metadata:
   rule: require-lint-suppression-reason
   category: comments
+  description: 'Give a reason for each suppression: `#[allow]`, `eslint-disable-next-line`, `@ts-expect-error` or `// ignore:`.'
 rule:
   kind: attribute_item
   regex: '^#\[(allow|expect)\('
