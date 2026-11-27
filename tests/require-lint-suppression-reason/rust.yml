@@ -1,0 +1,16 @@
+id: require-lint-suppression-reason-rust
+valid:
+  - |
+    #[allow(clippy::cast_possible_wrap, reason = "limit is capped at 100")]
+    fn run() {}
+  - |
+    // The limit is validated by GraphQL and never exceeds 100
+    #[allow(clippy::cast_possible_wrap)]
+    fn run() {}
+invalid:
+  - |
+    #[allow(clippy::cast_possible_wrap)]
+    fn run() {}
+  - |
+    #[expect(unused_variables)]
+    fn run() {}

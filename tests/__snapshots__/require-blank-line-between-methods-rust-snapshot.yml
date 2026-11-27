@@ -1,0 +1,30 @@
+id: require-blank-line-between-methods-rust
+snapshots:
+  "impl User {\n\tpub fn new() -> Self {\n\t\treturn Self;\n\t}\n\tfn name(&self) -> &str {\n\t\treturn &self.name;\n\t}\n}\n":
+    labels:
+    - source: |-
+        {
+        	pub fn new() -> Self {
+        		return Self;
+        	}
+        	fn name(&self) -> &str {
+        		return &self.name;
+        	}
+        }
+      style: primary
+      start: 10
+      end: 105
+  "mod tests {\n\t#[test]\n\tfn signs() {\n\t\tassert!(true);\n\t}\n\t#[test]\n\tfn verifies() {}\n}\n":
+    labels:
+    - source: |-
+        {
+        	#[test]
+        	fn signs() {
+        		assert!(true);
+        	}
+        	#[test]
+        	fn verifies() {}
+        }
+      style: primary
+      start: 10
+      end: 83

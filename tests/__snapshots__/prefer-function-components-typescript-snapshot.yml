@@ -1,0 +1,44 @@
+id: prefer-function-components-typescript
+snapshots:
+  "const Header = () => <header />;\n":
+    labels:
+    - source: Header = () => <header />
+      style: primary
+      start: 6
+      end: 31
+    - source: <header />
+      style: secondary
+      start: 21
+      end: 31
+    - source: () => <header />
+      style: secondary
+      start: 15
+      end: 31
+    - source: Header
+      style: secondary
+      start: 6
+      end: 12
+  "export const Card = (props: CardProps) => {\n\treturn <div {...props} />;\n};\n":
+    labels:
+    - source: |-
+        Card = (props: CardProps) => {
+        	return <div {...props} />;
+        }
+      style: primary
+      start: 13
+      end: 73
+    - source: <div {...props} />
+      style: secondary
+      start: 52
+      end: 70
+    - source: |-
+        (props: CardProps) => {
+        	return <div {...props} />;
+        }
+      style: secondary
+      start: 20
+      end: 73
+    - source: Card
+      style: secondary
+      start: 13
+      end: 17

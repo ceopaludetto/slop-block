@@ -1,0 +1,42 @@
+id: no-shape-in-names-typescript
+language: tsx
+severity: warning
+message: '$NAME contains the word shape'
+note: |
+  Name the thing after what it is, as in `User` or `UserInput`. Members owned by a library, such as Zod's `schema.shape`, are not checked.
+metadata:
+  rule: no-shape-in-names
+  category: naming
+ignores:
+  - "**/*.d.ts"
+rule:
+  pattern: $NAME
+  any:
+    - kind: identifier
+      any:
+        - inside: { kind: variable_declarator, field: name }
+        - inside: { kind: pair_pattern, field: value }
+        - inside: { kind: array_pattern }
+        - inside: { kind: required_parameter, field: pattern }
+        - inside: { kind: optional_parameter, field: pattern }
+        - inside: { kind: arrow_function, field: parameter }
+        - inside: { kind: catch_clause, field: parameter }
+        - inside: { kind: for_in_statement, field: left }
+        - inside: { kind: function_declaration, field: name }
+        - inside: { kind: generator_function_declaration, field: name }
+        - inside: { kind: enum_declaration, field: name }
+    - kind: property_identifier
+      any:
+        - inside: { kind: method_definition, field: name }
+        - inside: { kind: public_field_definition, field: name }
+    - kind: type_identifier
+      inside:
+        field: name
+        any:
+          - kind: class_declaration
+          - kind: abstract_class_declaration
+          - kind: interface_declaration
+          - kind: type_alias_declaration
+constraints:
+  NAME:
+    regex: '(?i)shape'

@@ -1,0 +1,16 @@
+id: no-commented-out-code-typescript
+language: tsx
+severity: warning
+message: 'Delete this commented-out code'
+note: |
+  Git keeps the old version if you need it back.
+metadata:
+  rule: no-commented-out-code
+  category: comments
+ignores:
+  - "**/*.d.ts"
+rule:
+  kind: comment
+  regex: '^//[^/!]\s*(#!?\[.*|@[A-Za-z]\w*(\(.*\))?|.*[;{]|\}[;,)]*|.*\{\s*\}|[A-Za-z_][\w:.<>]*\(.*\)[;,]?|[A-Za-z_]\w*\s*[:=]\s*.+[,;])\s*$'
+  not:
+    regex: '^//\s*(ignore|ignore_for_file|eslint-|@ts-|biome-ignore|prettier-ignore|TODO|FIXME|SAFETY|NOTE)'

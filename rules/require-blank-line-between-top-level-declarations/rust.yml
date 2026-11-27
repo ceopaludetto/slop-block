@@ -1,0 +1,34 @@
+id: require-blank-line-between-top-level-declarations-rust
+language: rust
+severity: warning
+message: 'Leave a blank line after this multi-line declaration'
+note: |
+  Top-level declarations that span several lines are separated from the next one by an empty line. Groups of single-line declarations and imports may stay together.
+  The syntax tree has no blank lines, so the check reads the text of the file. When a file is missing more than one blank line, the report can land on a neighboring declaration.
+metadata:
+  rule: require-blank-line-between-top-level-declarations
+  category: spacing
+rule:
+  any:
+    - kind: function_item
+    - kind: impl_item
+    - kind: struct_item
+    - kind: enum_item
+    - kind: union_item
+    - kind: trait_item
+    - kind: mod_item
+    - kind: const_item
+    - kind: static_item
+    - kind: type_item
+    - kind: macro_definition
+    - kind: macro_invocation
+    - kind: expression_statement
+  # The declaration ends with a closing line at column 0, such as `}`, `};` or `});`. Attribute endings like `)]` do not count.
+  regex: '\n([)}]+;?|\];)$'
+  inside:
+    kind: source_file
+    regex: '\n([)}]+;?|\];)\n[A-Za-z_#]'
+  precedes:
+    regex: '.'
+    not:
+      kind: line_comment

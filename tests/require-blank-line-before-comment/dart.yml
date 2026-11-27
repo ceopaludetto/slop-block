@@ -1,0 +1,32 @@
+id: require-blank-line-before-comment-dart
+valid:
+  - |
+    void run() {
+      final count = children.length;
+    
+      // If there's only one item
+      layout(count);
+    }
+  - |
+    void run() {
+      final router = load();
+
+      // Scroll to top using the current [PrimaryScrollController]
+      // Reads without triggering rebuilds
+      router.scrollToTop();
+    }
+  - |
+    void main() async {
+      await Hive.initFlutter();
+
+      // Commented block ending with a semicolon;
+      // runApp(const Application());
+      start();
+    }
+invalid:
+  - |
+    void run() {
+      final count = children.length;
+      // If there's only one item
+      layout(count);
+    }

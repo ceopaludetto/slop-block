@@ -1,0 +1,43 @@
+id: no-unknown-parameters-typescript
+language: tsx
+severity: error
+message: 'Do not accept unknown as a parameter type'
+note: |
+  Parse the input where it enters the program and pass the parsed type along.
+  Two cases are allowed: a parameter named `cause`, and parameters of a type predicate (`value is User`) or assertion function.
+metadata:
+  rule: no-unknown-parameters
+  category: types
+ignores:
+  - "**/*.d.ts"
+rule:
+  kind: predefined_type
+  regex: '^unknown$'
+  matches: typescript-parameter-type
+  not:
+    any:
+      - inside:
+          stopBy: end
+          any:
+            - kind: required_parameter
+            - kind: optional_parameter
+          has:
+            field: pattern
+            regex: '^cause$'
+      - inside:
+          stopBy: end
+          kind: formal_parameters
+          inside:
+            any:
+              - kind: function_declaration
+              - kind: generator_function_declaration
+              - kind: function_expression
+              - kind: generator_function
+              - kind: arrow_function
+              - kind: method_definition
+              - kind: method_signature
+              - kind: abstract_method_signature
+              - kind: function_signature
+            has:
+              field: return_type
+              regex: '^:\s*(asserts\s+)?[A-Za-z_$][\w$]*\s+is\s'

@@ -1,0 +1,24 @@
+id: require-blank-line-between-methods-typescript
+valid:
+  - |
+    class Store {
+    	private value = 1;
+    	private other = 2;
+    
+    	public load() {
+    		if (ready) {
+    			prepare();
+    		}
+    		return this.value;
+    	}
+    
+    	public save() {}
+    }
+invalid:
+  - |
+    class Store {
+    	public load() {
+    		return this.value;
+    	}
+    	public save() {}
+    }

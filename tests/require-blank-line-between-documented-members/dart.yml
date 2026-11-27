@@ -1,0 +1,18 @@
+id: require-blank-line-between-documented-members-dart
+valid:
+  - |
+    class Options {
+      /// Page width
+      final int width;
+    
+      /// Page height
+      final int height;
+    }
+invalid:
+  - |
+    class Options {
+      /// Page width
+      final int width;
+      /// Page height
+      final int height;
+    }

@@ -1,0 +1,26 @@
+id: no-reduce-accumulator-copy-typescript
+valid:
+  - |
+    items.reduce((accumulator, item) => {
+    	accumulator.push(item);
+    	return accumulator;
+    }, []);
+  - |
+    items.reduce((accumulator, item) => Object.assign(accumulator, item), {});
+  - |
+    items.reduce((accumulator, item) => [...item.children, accumulator.length], []);
+invalid:
+  - |
+    items.reduce((accumulator, item) => [...accumulator, item], []);
+  - |
+    items.reduce((accumulator, item) => ({ ...accumulator, [item.id]: item }), {});
+  - |
+    items.reduce((accumulator, item) => Object.assign({}, accumulator, { [item.id]: item }), {});
+  - |
+    items.reduce((accumulator, item) => accumulator.concat([item]), []);
+  - |
+    items.reduce((accumulator, item) => {
+    	const next = accumulator.slice();
+    	next.push(item);
+    	return next;
+    }, []);

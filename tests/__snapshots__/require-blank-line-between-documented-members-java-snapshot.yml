@@ -1,0 +1,14 @@
+id: require-blank-line-between-documented-members-java
+snapshots:
+  "class Options {\n    /** Page width */\n    int width;\n    /** Page height */\n    int height;\n}\n":
+    labels:
+    - source: |-
+        {
+            /** Page width */
+            int width;
+            /** Page height */
+            int height;
+        }
+      style: primary
+      start: 14
+      end: 93

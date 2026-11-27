@@ -1,0 +1,13 @@
+id: no-conditional-empty-object-spread-typescript
+valid:
+  - |
+    const options = { ...defaults, timeout };
+  - |
+    const options = { ...(override ?? defaults) };
+invalid:
+  - |
+    const options = {
+    	...(timeout !== undefined ? { timeout } : {}),
+    };
+  - |
+    const options = { ...(enabled ? {} : { disabled: true }) };

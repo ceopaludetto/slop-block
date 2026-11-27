@@ -1,0 +1,18 @@
+id: require-blank-line-after-multiline-statement-java
+language: java
+severity: warning
+message: 'Leave a blank line after this multi-line statement'
+note: |
+  An if, loop, switch, try, multi-line literal or method chain ends a group of statements, so the next statement starts after an empty line.
+  The syntax tree has no blank lines, so the check reads the text of the enclosing block. When that block is missing more than one blank line, the report can land on a neighboring statement.
+metadata:
+  rule: require-blank-line-after-multiline-statement
+  category: spacing
+rule:
+  matches: java-statement
+  regex: '\n[ \t]*(\};?|[)\]}][^\n]*;|\.[^\n]*;)$'
+  precedes:
+    matches: java-statement
+  inside:
+    kind: block
+    regex: '\n[ \t]*(\};?|[)\]}][^\n]*;|\.[^\n]*;)\n[ \t]*[A-Za-z_$(*&\[]([^=\n]|=[^>\n])*=?\n'

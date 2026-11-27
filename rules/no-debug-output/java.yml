@@ -1,0 +1,16 @@
+id: no-debug-output-java
+language: java
+severity: warning
+message: 'Remove this debug output'
+note: |
+  Use the project's logger for diagnostic messages.
+metadata:
+  rule: no-debug-output
+  category: logging
+rule:
+  any:
+    - pattern: System.out.println($$$ARGS)
+    - pattern: System.out.print($$$ARGS)
+    - pattern: System.err.println($$$ARGS)
+    - pattern: System.err.print($$$ARGS)
+    - pattern: $RECEIVER.printStackTrace()

@@ -1,0 +1,27 @@
+id: require-blank-line-before-control-flow-typescript
+valid:
+  - |
+    function parse(output: string) {
+    	const parsed: unknown = JSON.parse(output);
+    
+    	if (!Array.isArray(parsed))
+    		throw new Error("Unexpected output");
+    
+    	return parsed;
+    }
+invalid:
+  - |
+    function parse(output: string) {
+    	const parsed: unknown = JSON.parse(output);
+    	if (!Array.isArray(parsed))
+    		throw new Error("Unexpected output");
+    
+    	return parsed;
+    }
+  - |
+    function run(items: Item[]) {
+    	const total = items.length;
+    	for (const item of items) {
+    		process(item, total);
+    	}
+    }

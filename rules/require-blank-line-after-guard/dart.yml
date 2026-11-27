@@ -1,0 +1,26 @@
+id: require-blank-line-after-guard-dart
+language: dart
+severity: warning
+message: 'Leave a blank line after this guard'
+note: |
+  A one-line guard such as `if (index < 0) return;` ends a group, so the next statement starts after an empty line.
+  The syntax tree has no blank lines, so the check reads the text of the enclosing block. When that block has more than one such case, the report can land on a neighboring node.
+metadata:
+  rule: require-blank-line-after-guard
+  category: spacing
+ignores:
+  - "**/*.g.dart"
+  - "**/*.gr.dart"
+  - "**/*.freezed.dart"
+  - "**/__generated__/**"
+rule:
+  all:
+    - kind: if_statement
+    - regex: '^[^\n]*\b(return|throw|continue|break)\b[^\n]*;$'
+    - not:
+        regex: '\belse\b'
+    - precedes:
+        matches: dart-statement
+    - inside:
+        kind: block
+        regex: '\n[ \t]*if\b[^\n]*\b(return|throw|continue|break)\b[^\n]*;[ \t]*\n[ \t]*[A-Za-z_$(\[]'

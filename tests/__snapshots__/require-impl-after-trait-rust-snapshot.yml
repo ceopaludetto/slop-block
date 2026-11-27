@@ -1,0 +1,30 @@
+id: require-impl-after-trait-rust
+snapshots:
+  "pub trait ConnectionExtension<D> {\n\tfn transaction(&self);\n}\n\npub struct Other;\n\nimpl<D> ConnectionExtension<D> for Pool<D> {\n\tfn transaction(&self) {}\n}\n":
+    labels:
+    - source: |-
+        pub trait ConnectionExtension<D> {
+        	fn transaction(&self);
+        }
+      style: primary
+      start: 0
+      end: 60
+    - source: ConnectionExtension
+      style: secondary
+      start: 10
+      end: 29
+    - source: ConnectionExtension
+      style: secondary
+      start: 89
+      end: 108
+    - source: ConnectionExtension
+      style: secondary
+      start: 89
+      end: 108
+    - source: |-
+        impl<D> ConnectionExtension<D> for Pool<D> {
+        	fn transaction(&self) {}
+        }
+      style: secondary
+      start: 81
+      end: 153

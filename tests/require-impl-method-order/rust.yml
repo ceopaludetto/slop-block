@@ -1,0 +1,41 @@
+id: require-impl-method-order-rust
+valid:
+  - |
+    impl AuthenticationGuard {
+    	pub fn new() -> Self {
+    		return Self;
+    	}
+    
+    	pub fn related(role: Role) -> Self {
+    		return Self { role };
+    	}
+    
+    	fn verify(&self) {}
+    }
+  - |
+    impl Guard for AuthenticationGuard {
+    	fn check(&self) {}
+    
+    	fn new() -> Self {
+    		return Self;
+    	}
+    }
+invalid:
+  - |
+    impl AuthenticationGuard {
+    	pub fn related(role: Role) -> Self {
+    		return Self { role };
+    	}
+    
+    	pub fn new() -> Self {
+    		return Self;
+    	}
+    }
+  - |
+    impl AuthenticationGuard {
+    	fn verify(&self) {}
+    
+    	pub fn related(role: Role) -> Self {
+    		return Self { role };
+    	}
+    }

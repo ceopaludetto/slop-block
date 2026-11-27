@@ -1,0 +1,14 @@
+id: no-grouped-imports-rust
+language: rust
+severity: error
+message: 'Split this import into one use declaration per item'
+note: |
+  Write `use a::B;` and `use a::C;` on separate lines. rustfmt does the same with `imports_granularity = "Item"` on nightly.
+metadata:
+  rule: no-grouped-imports
+  category: organization
+rule:
+  kind: use_list
+  inside:
+    kind: use_declaration
+    stopBy: end

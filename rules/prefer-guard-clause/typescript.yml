@@ -1,0 +1,26 @@
+id: prefer-guard-clause-typescript
+language: tsx
+severity: warning
+message: 'The whole function body sits inside one if'
+note: |
+  Invert the condition and return early, then write the rest of the body one level up.
+metadata:
+  rule: prefer-guard-clause
+  category: control-flow
+ignores:
+  - "**/*.d.ts"
+rule:
+  kind: if_statement
+  not:
+    has:
+      field: alternative
+      kind: else_clause
+  has:
+    field: consequence
+    has:
+      nthChild: 2
+  all:
+    - nthChild: 1
+    - nthChild: { position: 1, reverse: true }
+  inside:
+    matches: typescript-function-body

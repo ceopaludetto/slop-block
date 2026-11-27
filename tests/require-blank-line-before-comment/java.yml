@@ -1,0 +1,20 @@
+id: require-blank-line-before-comment-java
+valid:
+  - |
+    class A {
+      void run() {
+        int count = load();
+    
+        // Store the count
+        save(count);
+      }
+    }
+invalid:
+  - |
+    class A {
+      void run() {
+        int count = load();
+        // Store the count
+        save(count);
+      }
+    }

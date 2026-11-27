@@ -1,0 +1,14 @@
+id: require-blank-line-between-documented-members-dart
+snapshots:
+  "class Options {\n  /// Page width\n  final int width;\n  /// Page height\n  final int height;\n}\n":
+    labels:
+    - source: |-
+        {
+          /// Page width
+          final int width;
+          /// Page height
+          final int height;
+        }
+      style: primary
+      start: 14
+      end: 91

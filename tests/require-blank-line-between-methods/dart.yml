@@ -1,0 +1,22 @@
+id: require-blank-line-between-methods-dart
+valid:
+  - |
+    class Store {
+      Store(this.value);
+    
+      final int value;
+    
+      int load() {
+        return value;
+      }
+    
+      void save() {}
+    }
+invalid:
+  - |
+    class Store {
+      int load() {
+        return value;
+      }
+      void save() {}
+    }

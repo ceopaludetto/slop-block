@@ -1,0 +1,58 @@
+id: no-known-value-widening-typescript
+snapshots:
+  "const handlers: Record<string, Handler> = {\n\tstart: startHandler,\n};\n":
+    labels:
+    - source: |-
+        handlers: Record<string, Handler> = {
+        	start: startHandler,
+        }
+      style: primary
+      start: 6
+      end: 67
+    - source: ": Record<string, Handler>"
+      style: secondary
+      start: 14
+      end: 39
+    - source: "start: startHandler"
+      style: secondary
+      start: 45
+      end: 64
+    - source: |-
+        {
+        	start: startHandler,
+        }
+      style: secondary
+      start: 42
+      end: 67
+  "const payload: unknown = \"ready\";\n":
+    labels:
+    - source: "payload: unknown = \"ready\""
+      style: primary
+      start: 6
+      end: 32
+    - source: ": unknown"
+      style: secondary
+      start: 13
+      end: 22
+    - source: "\"ready\""
+      style: secondary
+      start: 25
+      end: 32
+  "const tokens: { [key: string]: string } = { primary: \"#fff\" };\n":
+    labels:
+    - source: "tokens: { [key: string]: string } = { primary: \"#fff\" }"
+      style: primary
+      start: 6
+      end: 61
+    - source: ": { [key: string]: string }"
+      style: secondary
+      start: 12
+      end: 39
+    - source: "primary: \"#fff\""
+      style: secondary
+      start: 44
+      end: 59
+    - source: "{ primary: \"#fff\" }"
+      style: secondary
+      start: 42
+      end: 61

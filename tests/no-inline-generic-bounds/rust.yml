@@ -1,0 +1,22 @@
+id: no-inline-generic-bounds-rust
+valid:
+  - |
+    fn new<T>(issuer: T) -> Self
+    where
+    	T: Into<String>,
+    {
+    	return Self { issuer: issuer.into() };
+    }
+  - |
+    impl<'a, D> QueryBuilderExtension<'a, D> for QueryBuilder<'a, D>
+    where
+    	D: Database,
+    {
+    }
+invalid:
+  - |
+    fn new<T: Into<String>>(issuer: T) -> Self {
+    	return Self { issuer: issuer.into() };
+    }
+  - |
+    impl<E: std::error::Error> From<SdkError<E>> for ApplicationError {}

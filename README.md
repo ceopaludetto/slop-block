@@ -18,7 +18,7 @@ Apply available fixes with:
 ast-grep scan -c ~/Developer/AST/sgconfig.yml --update-all
 ```
 
-Only `explicit-return` and `single-statement-if-without-braces` have fixes. Review the diff after applying them.
+Only `require-explicit-return` and `no-single-statement-braces` have fixes. Review the diff after applying them.
 
 To check one concept or disable a rule for a project:
 
@@ -30,97 +30,86 @@ ast-grep scan -c ~/Developer/AST/sgconfig.yml --off=no-debug-output-rust
 A single finding can be suppressed with a comment on the line above it:
 
 ```rust
-// ast-grep-ignore: no-unwrap
+// ast-grep-ignore: no-unwrap-rust
 ```
 
 ## Layout
 
 ```
 sgconfig.yml
-rules/
-  agnostic/<concept>/{rust,typescript,dart,java}.yml
-  rust/
-utilities/{rust,typescript,dart,java}/
-tests/
+rules/<rule>/<language>.yml
+utilities/<language>/
+tests/<rule>/<language>.yml
 ```
 
-ast-grep uses a separate rule file for each language. Variants of the same concept share a `metadata.concept` value and use ids in the form `<concept>-<language>`. The `utilities/` files hold AST patterns reused by each language's rules, such as function bodies and loop bodies.
+Each rule has a folder. A rule that exists for several languages has one file per language, and a rule for a single language has only that file, such as `rules/require-explicit-return/rust.yml`. Rule ids follow `<rule>-<language>`, as in `no-else-rust`; use that id with `--filter`, `--off` and `ast-grep-ignore`. Every rule file sets `metadata.rule` and `metadata.category`. The `utilities/` files hold AST patterns reused by each language's rules, such as function bodies and loop bodies. Tests mirror the rule layout.
 
 ## Rules
 
-### Shared concepts
+Rule names start with one of three prefixes:
 
-A concept has rules only for languages where its syntax or conventions apply. For example, Java has no `explicit-return` rule because Java methods do not use Rust-style explicit returns.
+- `no-` forbids a construct, as in `no-else`.
+- `require-` asks for something that is missing, as in `require-blank-line-before-return`.
+- `prefer-` replaces a construct with an equivalent one, as in `prefer-guard-clause`.
 
-| Concept | Severity | Checks |
-|---|---|---|
-| `no-else` | error | Avoid `else` and `else if`. Return, continue or break early, or use `match`/`switch`. Rust let-else is allowed. |
-| `prefer-guard-clause` | warning | A function whose body only contains an `if` with several statements should invert the condition and return early. |
-| `prefer-early-continue` | warning | Apply the same guard-clause style inside loops, using `continue`. |
-| `single-statement-if-without-braces` | warning | Drop braces around a single-line statement when the `if` has no `else`. TypeScript puts the statement on the next line; Dart and Java keep it on the same line. The fix preserves the source line breaks. |
-| `blank-line-after-multiline-statement` | warning | Leave a blank line after a multi-line statement such as a control-flow block, method chain or multi-line literal. |
-| `blank-line-between-top-level-declarations` | warning | Separate multi-line top-level declarations with a blank line. Single-line declarations and imports can stay grouped. |
-| `blank-line-before-return` | hint | Separate the final `return` from earlier statements in function bodies with at least three statements. |
-| `no-abbreviations` | warning | Use full words in bindings, parameters, functions, fields and type names. `id` is the only allowed abbreviation. |
-| `no-section-comments` | warning | Remove separator comments such as `// ─── Section ───` and `// #region`. |
-| `no-commented-out-code` | warning | Remove code left in comments. |
-| `lint-suppression-needs-reason` | warning | Explain why a lint is suppressed, for example with `#[allow]`, `eslint-disable-next-line`, `@ts-expect-error` or Dart's `// ignore:`. |
-| `no-file-level-lint-suppression` | warning | Keep lint suppressions local instead of using `#![allow]`, `/* eslint-disable */`, `@ts-nocheck` or `ignore_for_file`. |
-| `no-shape-in-names` | warning | Do not use `shape` in declared names. |
-| `uppercase-acronyms` | warning | Write acronyms in Rust and Java type and method names in capitals, as in `UserID` and `ParseURL`. |
-| `no-debug-output` | warning | Remove debug output such as `println!`/`dbg!`, `console.log`/`debugger`, Dart `print`/`debugPrint` and Java `System.out`/`printStackTrace`. |
+The category groups rules by what they check: `control-flow`, `error-handling`, `spacing`, `organization`, `naming`, `types`, `idioms`, `comments`, `logging` and `performance`.
 
-The following checks apply only to TypeScript and Dart:
-
-| Concept | Severity | Checks |
-|---|---|---|
-| `no-unknown-parameters` | error | Type parameters explicitly instead of using TypeScript `unknown` or Dart `dynamic`/`Object`. TypeScript allows `cause` and type-predicate parameters; Dart allows `operator ==`. |
-| `no-unknown-returns` | error | Declare a concrete return type instead of TypeScript `unknown` or Dart `dynamic`/`Object`. |
-| `no-unknown-type-aliases` | error | Do not alias TypeScript `unknown` or Dart `dynamic`. |
-| `no-unsafe-dictionary-type` | error | Give dictionary values a concrete type instead of TypeScript `unknown`/`any` or Dart `dynamic`. Generic constraints are allowed. |
-
-### Java
-
-Java uses the shared rules that fit its syntax, including the control-flow, spacing, naming, comment and debug-output checks. Its language-specific rules also allow single-statement `if` blocks to omit braces and require uppercase acronyms.
-
-### TypeScript
-
-| Rule | Severity | Checks |
-|---|---|---|
-| `no-chained-type-assertions` | error | Reject chains such as `x as unknown as User`. |
-| `no-conditional-empty-object-spread` | warning | Reject `...(condition ? { value } : {})`. |
-| `no-runtime-typeof` | warning | Avoid `typeof` for type narrowing, except comparisons with `"undefined"`. |
-| `no-object-parameters` | error | Do not type parameters as `object`. |
-| `no-reflect-calls` | error | Avoid `Reflect.apply` and `Reflect.get`. |
-| `no-known-value-widening` | warning | Preserve inferred keys and values instead of annotating literals as `unknown`, `object` or `Record<string, T>`; use `satisfies`. |
-| `no-array-filter-map` | hint | Avoid eager `.filter().map()` and `.map().filter()` chains. Without type information, objects with similarly named methods can also match. |
-| `no-reduce-accumulator-copy` | warning | Do not copy a growing reducer accumulator with `[...accumulator]`, `{ ...accumulator }`, `concat` or `slice`. |
-
-These checks inspect the written types and do not follow aliases declared in the same file.
-
-### Rust
-
-| Rule | Severity | Checks |
-|---|---|---|
-| `explicit-return` | error | Functions and block closures end with `return value;`. Has a fix. |
-| `one-import-per-line` | error | Write `use a::B;` and `use a::C;` rather than `use a::{B, C};`. |
-| `imports-before-modules` | warning | Put private `use` declarations before `mod` declarations. |
-| `no-unwrap` | error | Do not call `.unwrap()` outside `#[cfg(test)]` modules and `tests/`. |
-| `uppercase-acronyms` | warning | Write acronyms in type and variant names in capitals, as in `UserID` and `ParseURL`. |
-| `tracing-macros-by-path` | warning | Call macros as `tracing::debug!(...)` instead of importing them. |
-| `bounds-in-where-clause` | warning | Put generic bounds in a `where` clause. |
-| `query-in-repository` | error | Keep `sqlx` queries inside an `impl XRepository for Entity`. |
-| `trait-returns-impl-future` | warning | Trait methods return `impl Future<Output = T>`. Implementations may use `async fn`. |
-| `extension-trait-naming` | warning | A local trait implemented for a foreign type such as `PgPool`, `SchemaBuilder` or `Context` ends in `Extension`. |
-| `prefer-extension-trait` | hint | Consider a trait method when a free function takes `&PgPool`, `&Context` or a similar type first. |
-
-rustfmt groups imports with `group_imports = "StdExternalCrate"` on nightly. It places standard-library, external-crate and local-crate imports in separate groups.
+| Rule | Category | Languages | Severity | Checks |
+|---|---|---|---|---|
+| `no-else` | control-flow | Rust, TypeScript, Dart, Java | error | Avoid `else` and `else if`. Return, continue or break early, or use `match`/`switch`. Rust's let-else is allowed. |
+| `no-single-statement-braces` | control-flow | TypeScript, Dart, Java | warning | Drop braces around a single-line statement when the `if` has no `else`. TypeScript puts the statement on the next line; Dart and Java keep it on the same line. Has a fix. |
+| `prefer-early-continue` | control-flow | Rust, TypeScript, Dart, Java | warning | Invert a loop body that is one `if` and `continue` early. |
+| `prefer-guard-clause` | control-flow | Rust, TypeScript, Dart, Java | warning | Invert a function body that is one `if` and return early. |
+| `require-early-exit-on-new-line` | control-flow | TypeScript | warning | Put a single-statement `return` or `throw` on the line after the `if` condition, with or without braces. |
+| `require-explicit-return` | control-flow | Rust | error | End functions and block closures with `return value;`. Has a fix. |
+| `no-unwrap` | error-handling | Rust | error | Propagate errors with `?`. Code under `#[cfg(test)]` and in `tests/` may unwrap. |
+| `require-blank-line-after-guard` | spacing | Dart, Java | warning | Leave a blank line after a one-line guard such as `if (index < 0) return;`. |
+| `require-blank-line-after-multiline-statement` | spacing | Rust, TypeScript, Dart, Java | warning | Leave a blank line after a multi-line statement, such as a control-flow block, an `if` or loop without braces, a method chain or a multi-line literal. |
+| `require-blank-line-before-comment` | spacing | Rust, TypeScript, Dart, Java | warning | Leave a blank line before a comment inside a body, unless it is the first line of the block or continues another comment. |
+| `require-blank-line-before-control-flow` | spacing | Rust, TypeScript, Dart, Java | warning | Leave a blank line before a multi-line `if`, loop, `match`, `switch` or `try`, even when it checks the value declared on the line above. One-line guards in Dart and Java are skipped. |
+| `require-blank-line-before-return` | spacing | Rust, TypeScript, Dart, Java | warning | Separate the final `return` of a function or closure body from the statements above it, even when the body has two statements. `if` bodies and match arms are skipped. |
+| `require-blank-line-between-documented-members` | spacing | Rust, Dart, Java | warning | Separate struct fields, enum variants and class fields that have doc comments with blank lines. |
+| `require-blank-line-between-methods` | spacing | Rust, TypeScript, Dart, Java | warning | Leave a blank line after each multi-line member of an `impl`, `trait`, `mod` or class body. |
+| `require-blank-line-between-top-level-declarations` | spacing | Rust, TypeScript, Dart, Java | warning | Separate multi-line top-level declarations with a blank line. Single-line declarations and imports can stay grouped. |
+| `no-default-exports` | organization | TypeScript | warning | Use named exports. Config files and Expo Router routes are skipped; other framework entry points need an `ast-grep-ignore` comment. |
+| `no-grouped-imports` | organization | Rust | error | Write `use a::B;` and `use a::C;` on separate lines instead of `use a::{B, C};`. |
+| `require-impl-after-trait` | organization | Rust | warning | When a file declares and implements a trait, the first `impl` comes right after the trait. |
+| `require-impl-method-order` | organization | Rust | hint | In an inherent `impl`, put `new` first and public methods before private ones. |
+| `require-imports-before-modules` | organization | Rust | warning | Put private `use` declarations before `mod` declarations. |
+| `no-abbreviations` | naming | Rust, TypeScript, Dart, Java | warning | Use full words in bindings, parameters, functions, fields and type names. `id` is the only allowed abbreviation. |
+| `no-shape-in-names` | naming | Rust, TypeScript, Dart, Java | warning | Do not use `shape` in declared names. |
+| `require-extension-trait-suffix` | naming | Rust | warning | A local trait implemented for a foreign type, such as `PgPool`, `SchemaBuilder` or `Context`, ends in `Extension`. |
+| `require-uppercase-acronyms` | naming | Rust, Java | warning | Write acronyms in type, variant and method names in capitals, as in `UserID` and `ParseURL`. |
+| `no-chained-type-assertions` | types | TypeScript | error | Reject chained assertions such as `x as unknown as User`. |
+| `no-inline-generic-bounds` | types | Rust | warning | Put generic bounds in a `where` clause. |
+| `no-known-value-widening` | types | TypeScript | warning | Do not annotate literals as `unknown`, `object` or `Record<string, T>`. Use `satisfies` to keep the inferred keys. |
+| `no-object-parameters` | types | TypeScript | error | Do not type a parameter as `object`. |
+| `no-reflect-calls` | types | TypeScript | error | Avoid `Reflect.apply` and `Reflect.get`. |
+| `no-runtime-typeof` | types | TypeScript | warning | Avoid `typeof` narrowing, except comparisons with `"undefined"`. |
+| `no-unknown-parameters` | types | TypeScript, Dart | error | Type parameters concretely, not as `unknown`, `dynamic` or `Object`. TypeScript allows `cause` and type-predicate parameters; Dart allows `operator ==`. |
+| `no-unknown-returns` | types | TypeScript, Dart | error | Declare a concrete return type, not `unknown`, `dynamic`, `Object` or their `Promise`/`Future` forms. |
+| `no-unknown-type-aliases` | types | TypeScript, Dart | error | Do not alias `unknown` (TypeScript) or `dynamic` (Dart). |
+| `no-unsafe-dictionary-type` | types | TypeScript, Dart | error | Give dictionary values a concrete type. Generic constraints such as `T extends Record<string, unknown>` are allowed. |
+| `prefer-type-alias` | types | TypeScript | warning | Declare object types with `type`. `interface` is allowed only inside `declare module` and `declare global`. |
+| `no-async-fn-in-traits` | idioms | Rust | warning | Trait methods return `impl Future<Output = T>`. Implementations may use `async fn`. |
+| `no-conditional-empty-object-spread` | idioms | TypeScript | warning | Reject `...(condition ? { value } : {})`. |
+| `prefer-extension-trait` | idioms | Rust | hint | Consider a trait method when a free function takes `&PgPool`, `&Context` or a similar type first. |
+| `prefer-function-components` | idioms | TypeScript | warning | Declare React components with `function`, not as arrow functions assigned to a `const`. |
+| `no-commented-out-code` | comments | Rust, TypeScript, Dart, Java | warning | Delete code left in comments. |
+| `no-file-level-lint-suppression` | comments | Rust, TypeScript, Dart | warning | Keep suppressions local: no `#![allow]`, `/* eslint-disable */`, `@ts-nocheck` or `ignore_for_file`. |
+| `no-section-comments` | comments | Rust, TypeScript, Dart, Java | warning | Remove separator comments such as `// ─── Section ───` or `// #region`. |
+| `require-lint-suppression-reason` | comments | Rust, TypeScript, Dart | warning | Give a reason for each suppression: `#[allow]`, `eslint-disable-next-line`, `@ts-expect-error` or `// ignore:`. |
+| `no-debug-output` | logging | Rust, TypeScript, Dart, Java | warning | Remove debug output: `println!`/`dbg!`, `console.log`/`debugger`, `print`/`debugPrint`, or `System.out`/`printStackTrace`. |
+| `no-tracing-macro-imports` | logging | Rust | warning | Call tracing macros by path, as in `tracing::debug!(...)`, instead of importing them. |
+| `no-array-filter-map` | performance | TypeScript | hint | Avoid `.filter().map()` and `.map().filter()` on arrays. Without type information, objects with similar methods also match. |
+| `no-reduce-accumulator-copy` | performance | TypeScript | warning | Do not copy a growing reducer accumulator with spreads, `concat` or `slice`. |
 
 ## Limits
 
-- Blank lines are not represented in the syntax tree. The spacing rules inspect the enclosing block's text, so a missing blank line can be reported beside the statement that needs it when a block has several such cases.
+- Blank lines are not represented in the syntax tree. The spacing rules inspect the enclosing block's text, so a missing blank line can be reported beside the statement that needs it when a block has several such cases. `require-blank-line-between-methods` and `require-blank-line-between-documented-members` report the whole block instead of a single member.
 - The abbreviation checks use a word list. Keep the language-specific lists in sync when adding a term.
 - The commented-out-code check recognizes common code shapes, such as comments ending in `;` or `{`, calls, attributes and assignments.
+- TypeScript rules read the types written in the file. They do not follow aliases declared elsewhere in the same file.
 - Dart rules skip generated files (`*.g.dart`, `*.gr.dart`, `*.freezed.dart`, `__generated__/`). TypeScript rules skip `*.d.ts`.
 
 ## Development

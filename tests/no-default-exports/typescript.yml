@@ -1,0 +1,18 @@
+id: no-default-exports-typescript
+valid:
+  - |
+    export function Header() {}
+  - |
+    export const client = new ApolloClient({});
+  - |
+    export { client, cache };
+  - |
+    export * from "./atoms";
+invalid:
+  - |
+    export default function Header() {}
+  - |
+    const client = new ApolloClient({});
+    export default client;
+  - |
+    export { client as default };

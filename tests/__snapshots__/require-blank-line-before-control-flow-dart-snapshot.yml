@@ -1,0 +1,25 @@
+id: require-blank-line-before-control-flow-dart
+snapshots:
+  "void run() {\n  final count = children.length;\n  if (count == 1) {\n    layout(count);\n  }\n}\n":
+    labels:
+    - source: |-
+        if (count == 1) {
+            layout(count);
+          }
+      style: primary
+      start: 48
+      end: 88
+    - source: final count = children.length;
+      style: secondary
+      start: 15
+      end: 45
+    - source: |-
+        {
+          final count = children.length;
+          if (count == 1) {
+            layout(count);
+          }
+        }
+      style: secondary
+      start: 11
+      end: 90

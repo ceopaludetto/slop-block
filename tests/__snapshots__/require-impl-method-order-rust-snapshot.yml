@@ -1,0 +1,87 @@
+id: require-impl-method-order-rust
+snapshots:
+  "impl AuthenticationGuard {\n\tfn verify(&self) {}\n\n\tpub fn related(role: Role) -> Self {\n\t\treturn Self { role };\n\t}\n}\n":
+    labels:
+    - source: |-
+        pub fn related(role: Role) -> Self {
+        		return Self { role };
+        	}
+      style: primary
+      start: 50
+      end: 113
+    - source: |-
+        impl AuthenticationGuard {
+        	fn verify(&self) {}
+
+        	pub fn related(role: Role) -> Self {
+        		return Self { role };
+        	}
+        }
+      style: secondary
+      start: 0
+      end: 115
+    - source: |-
+        {
+        	fn verify(&self) {}
+
+        	pub fn related(role: Role) -> Self {
+        		return Self { role };
+        	}
+        }
+      style: secondary
+      start: 25
+      end: 115
+    - source: pub
+      style: secondary
+      start: 50
+      end: 53
+    - source: fn verify(&self) {}
+      style: secondary
+      start: 28
+      end: 47
+  "impl AuthenticationGuard {\n\tpub fn related(role: Role) -> Self {\n\t\treturn Self { role };\n\t}\n\n\tpub fn new() -> Self {\n\t\treturn Self;\n\t}\n}\n":
+    labels:
+    - source: |-
+        pub fn new() -> Self {
+        		return Self;
+        	}
+      style: primary
+      start: 94
+      end: 134
+    - source: |-
+        impl AuthenticationGuard {
+        	pub fn related(role: Role) -> Self {
+        		return Self { role };
+        	}
+
+        	pub fn new() -> Self {
+        		return Self;
+        	}
+        }
+      style: secondary
+      start: 0
+      end: 136
+    - source: |-
+        {
+        	pub fn related(role: Role) -> Self {
+        		return Self { role };
+        	}
+
+        	pub fn new() -> Self {
+        		return Self;
+        	}
+        }
+      style: secondary
+      start: 25
+      end: 136
+    - source: new
+      style: secondary
+      start: 101
+      end: 104
+    - source: |-
+        pub fn related(role: Role) -> Self {
+        		return Self { role };
+        	}
+      style: secondary
+      start: 28
+      end: 91

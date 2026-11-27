@@ -1,0 +1,14 @@
+id: require-blank-line-before-return-dart
+valid:
+  - |
+    Settings build() {
+      final host = getHost();
+    
+      return Settings(host);
+    }
+invalid:
+  - |
+    Settings build() {
+      final host = getHost();
+      return Settings(host);
+    }

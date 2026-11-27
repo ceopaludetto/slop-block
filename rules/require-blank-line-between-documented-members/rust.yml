@@ -1,0 +1,15 @@
+id: require-blank-line-between-documented-members-rust
+language: rust
+severity: warning
+message: 'Separate documented members with blank lines'
+note: |
+  In struct fields and enum variants, a member with a doc comment is separated from the member above it by a blank line. Undocumented members can stay together.
+  The report points at the containing block because the syntax tree has no blank lines.
+metadata:
+  rule: require-blank-line-between-documented-members
+  category: spacing
+rule:
+  any:
+    - kind: field_declaration_list
+    - kind: enum_variant_list
+  regex: ',[ \t]*\n[ \t]*///'

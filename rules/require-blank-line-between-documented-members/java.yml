@@ -1,0 +1,14 @@
+id: require-blank-line-between-documented-members-java
+language: java
+severity: warning
+message: 'Separate documented members with blank lines'
+note: |
+  In class fields, a member with a doc comment is separated from the member above it by a blank line. Undocumented members can stay together.
+  The report points at the containing block because the syntax tree has no blank lines.
+metadata:
+  rule: require-blank-line-between-documented-members
+  category: spacing
+rule:
+  any:
+    - kind: class_body
+  regex: ';[ \t]*\n[ \t]*/\*\*'

@@ -1,0 +1,25 @@
+id: require-blank-line-before-control-flow-dart
+valid:
+  - |
+    void run(int index) {
+      final value = load();
+      if (value == null) return;
+    
+      save(value);
+    }
+  - |
+    void run() {
+      final count = children.length;
+    
+      if (count == 1) {
+        layout(count);
+      }
+    }
+invalid:
+  - |
+    void run() {
+      final count = children.length;
+      if (count == 1) {
+        layout(count);
+      }
+    }

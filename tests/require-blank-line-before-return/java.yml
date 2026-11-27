@@ -1,0 +1,18 @@
+id: require-blank-line-before-return-java
+valid:
+  - |
+    class A {
+      int run() {
+        int first = 1;
+    
+        return first;
+      }
+    }
+invalid:
+  - |
+    class A {
+      int run() {
+        int first = 1;
+        return first;
+      }
+    }

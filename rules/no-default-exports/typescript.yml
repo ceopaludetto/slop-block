@@ -1,0 +1,28 @@
+id: no-default-exports-typescript
+language: tsx
+severity: warning
+message: 'Use a named export instead of a default export'
+note: |
+  Write `export function Name()` or `export const name = ...`.
+  Config files and Expo Router routes are skipped because their tools require a default export. For another file that a framework loads by its default export, add `// ast-grep-ignore: no-default-exports-typescript` on the line above with the reason.
+metadata:
+  rule: no-default-exports
+  category: organization
+ignores:
+  - "**/*.d.ts"
+  - "**/*.config.ts"
+  - "**/*.config.mts"
+  - "**/*.config.cts"
+  - "**/*.config.tsx"
+  - "**/routes/**"
+rule:
+  kind: export_statement
+  any:
+    - regex: '^export\s+default\b'
+    - has:
+        kind: export_clause
+        has:
+          kind: export_specifier
+          has:
+            field: alias
+            regex: '^default$'

@@ -1,0 +1,14 @@
+id: no-object-parameters-typescript
+snapshots:
+  "const save = (value: object | null) => value;\n":
+    labels:
+    - source: object
+      style: primary
+      start: 21
+      end: 27
+  "function save(value: object) {}\n":
+    labels:
+    - source: object
+      style: primary
+      start: 21
+      end: 27

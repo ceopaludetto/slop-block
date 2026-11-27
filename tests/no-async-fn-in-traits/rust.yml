@@ -1,0 +1,24 @@
+id: no-async-fn-in-traits-rust
+valid:
+  - |
+    pub trait UserRepository<'a, D, E>
+    where
+    	D: Database,
+    	E: Executor<'a, Database = D>,
+    {
+    	fn find_by_id(executor: E, id: &UserID) -> impl Future<Output = Result<Option<User>>>;
+    }
+  - |
+    impl<'a, E> UserRepository<'a, Postgres, E> for User
+    where
+    	E: Executor<'a, Database = Postgres>,
+    {
+    	async fn find_by_id(executor: E, id: &UserID) -> Result<Option<Self>> {
+    		return Ok(None);
+    	}
+    }
+invalid:
+  - |
+    pub trait UserRepository {
+    	async fn find_by_id(executor: E, id: &UserID) -> Result<Option<Self>>;
+    }

@@ -1,0 +1,27 @@
+id: prefer-type-alias-typescript
+valid:
+  - |
+    type User = {
+    	id: string;
+    };
+  - |
+    declare module "uniwind" {
+    	export interface UniwindConfig {
+    		themes: readonly ["light", "dark"];
+    	}
+    }
+  - |
+    declare global {
+    	interface Window {
+    		analytics: Analytics;
+    	}
+    }
+invalid:
+  - |
+    interface User {
+    	id: string;
+    }
+  - |
+    export interface ButtonProps extends HTMLProps {
+    	variant: "primary" | "secondary";
+    }

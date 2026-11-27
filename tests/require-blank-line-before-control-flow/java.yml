@@ -1,0 +1,22 @@
+id: require-blank-line-before-control-flow-java
+valid:
+  - |
+    class A {
+      void run() {
+        int count = load();
+    
+        if (count == 1) {
+          layout(count);
+        }
+      }
+    }
+invalid:
+  - |
+    class A {
+      void run() {
+        int count = load();
+        if (count == 1) {
+          layout(count);
+        }
+      }
+    }

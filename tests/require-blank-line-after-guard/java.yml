@@ -1,0 +1,18 @@
+id: require-blank-line-after-guard-java
+valid:
+  - |
+    class A {
+      void run(int index) {
+        if (index < 0) return;
+    
+        save(index);
+      }
+    }
+invalid:
+  - |
+    class A {
+      void run(int index) {
+        if (index < 0) return;
+        save(index);
+      }
+    }

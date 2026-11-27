@@ -1,8 +1,0 @@
-id: lint-suppression-needs-reason-dart
-snapshots:
-  "void run() {\n  // ignore: deprecated_member_use\n  call();\n}\n":
-    labels:
-    - source: "// ignore: deprecated_member_use"
-      style: primary
-      start: 15
-      end: 47

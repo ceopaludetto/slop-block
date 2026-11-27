@@ -1,0 +1,14 @@
+id: require-blank-line-between-methods-typescript
+snapshots:
+  "class Store {\n\tpublic load() {\n\t\treturn this.value;\n\t}\n\tpublic save() {}\n}\n":
+    labels:
+    - source: |-
+        {
+        	public load() {
+        		return this.value;
+        	}
+        	public save() {}
+        }
+      style: primary
+      start: 12
+      end: 74

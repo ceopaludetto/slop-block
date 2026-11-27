@@ -1,0 +1,26 @@
+id: require-blank-line-before-control-flow-rust
+language: rust
+severity: warning
+message: 'Leave a blank line before this block'
+note: |
+  A multi-line `if`, `match`, `for`, `while`, `loop` starts a new group, so it is separated from the statement above it, even when it checks the value declared on that line.
+  The syntax tree has no blank lines, so the check reads the text of the enclosing block. When that block has more than one such case, the report can land on a neighboring node.
+metadata:
+  rule: require-blank-line-before-control-flow
+  category: spacing
+rule:
+  all:
+    - any:
+        - kind: expression_statement
+        - kind: if_expression
+        - kind: match_expression
+        - kind: for_expression
+        - kind: while_expression
+        - kind: loop_expression
+    - regex: '^(if|match|for|while|loop)\b'
+    - regex: '\n'
+    - follows:
+        matches: rust-statement
+    - inside:
+        kind: block
+        regex: ';[ \t]*\n[ \t]*(if|match|for|while|loop)\b[^\n]*\{[ \t]*\n'

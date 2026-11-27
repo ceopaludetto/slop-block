@@ -1,0 +1,14 @@
+id: require-blank-line-between-methods-dart
+snapshots:
+  "class Store {\n  int load() {\n    return value;\n  }\n  void save() {}\n}\n":
+    labels:
+    - source: |-
+        {
+          int load() {
+            return value;
+          }
+          void save() {}
+        }
+      style: primary
+      start: 12
+      end: 69

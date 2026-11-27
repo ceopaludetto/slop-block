@@ -1,0 +1,48 @@
+id: require-blank-line-before-control-flow-typescript
+snapshots:
+  "function parse(output: string) {\n\tconst parsed: unknown = JSON.parse(output);\n\tif (!Array.isArray(parsed))\n\t\tthrow new Error(\"Unexpected output\");\n\n\treturn parsed;\n}\n":
+    labels:
+    - source: |-
+        if (!Array.isArray(parsed))
+        		throw new Error("Unexpected output");
+      style: primary
+      start: 79
+      end: 146
+    - source: "const parsed: unknown = JSON.parse(output);"
+      style: secondary
+      start: 34
+      end: 77
+    - source: |-
+        {
+        	const parsed: unknown = JSON.parse(output);
+        	if (!Array.isArray(parsed))
+        		throw new Error("Unexpected output");
+
+        	return parsed;
+        }
+      style: secondary
+      start: 31
+      end: 165
+  "function run(items: Item[]) {\n\tconst total = items.length;\n\tfor (const item of items) {\n\t\tprocess(item, total);\n\t}\n}\n":
+    labels:
+    - source: |-
+        for (const item of items) {
+        		process(item, total);
+        	}
+      style: primary
+      start: 60
+      end: 114
+    - source: const total = items.length;
+      style: secondary
+      start: 31
+      end: 58
+    - source: |-
+        {
+        	const total = items.length;
+        	for (const item of items) {
+        		process(item, total);
+        	}
+        }
+      style: secondary
+      start: 28
+      end: 116

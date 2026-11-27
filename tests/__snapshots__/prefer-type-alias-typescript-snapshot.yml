@@ -1,0 +1,28 @@
+id: prefer-type-alias-typescript
+snapshots:
+  "export interface ButtonProps extends HTMLProps {\n\tvariant: \"primary\" | \"secondary\";\n}\n":
+    labels:
+    - source: |-
+        interface ButtonProps extends HTMLProps {
+        	variant: "primary" | "secondary";
+        }
+      style: primary
+      start: 7
+      end: 85
+    - source: ButtonProps
+      style: secondary
+      start: 17
+      end: 28
+  "interface User {\n\tid: string;\n}\n":
+    labels:
+    - source: |-
+        interface User {
+        	id: string;
+        }
+      style: primary
+      start: 0
+      end: 31
+    - source: User
+      style: secondary
+      start: 10
+      end: 14

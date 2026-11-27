@@ -1,0 +1,44 @@
+id: require-blank-line-between-methods-rust
+valid:
+  - |
+    impl User {
+    	pub fn new() -> Self {
+    		if ready {
+    			prepare();
+    		}
+    		return Self;
+    	}
+    
+    	fn name(&self) -> &str {
+    		return &self.name;
+    	}
+    }
+  - |
+    mod tests {
+    	use super::*;
+    
+    	#[test]
+    	fn signs() {}
+    
+    	#[test]
+    	fn verifies() {}
+    }
+invalid:
+  - |
+    impl User {
+    	pub fn new() -> Self {
+    		return Self;
+    	}
+    	fn name(&self) -> &str {
+    		return &self.name;
+    	}
+    }
+  - |
+    mod tests {
+    	#[test]
+    	fn signs() {
+    		assert!(true);
+    	}
+    	#[test]
+    	fn verifies() {}
+    }

@@ -1,0 +1,50 @@
+id: require-blank-line-before-control-flow-rust
+snapshots:
+  "fn run() -> Result<()> {\n\tlet relation = find()?;\n\tif relation.is_some() {\n\t\treturn Err(Error::BadRequest);\n\t}\n\n\treturn Ok(());\n}\n":
+    labels:
+    - source: |-
+        if relation.is_some() {
+        		return Err(Error::BadRequest);
+        	}
+      style: primary
+      start: 51
+      end: 110
+    - source: let relation = find()?;
+      style: secondary
+      start: 26
+      end: 49
+    - source: |-
+        {
+        	let relation = find()?;
+        	if relation.is_some() {
+        		return Err(Error::BadRequest);
+        	}
+
+        	return Ok(());
+        }
+      style: secondary
+      start: 23
+      end: 129
+  "fn run(items: &[Item]) {\n\tlet total = items.len();\n\tfor item in items {\n\t\tprocess(item, total);\n\t}\n}\n":
+    labels:
+    - source: |-
+        for item in items {
+        		process(item, total);
+        	}
+      style: primary
+      start: 52
+      end: 98
+    - source: let total = items.len();
+      style: secondary
+      start: 26
+      end: 50
+    - source: |-
+        {
+        	let total = items.len();
+        	for item in items {
+        		process(item, total);
+        	}
+        }
+      style: secondary
+      start: 23
+      end: 100

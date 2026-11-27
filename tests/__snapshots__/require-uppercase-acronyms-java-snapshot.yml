@@ -1,0 +1,32 @@
+id: require-uppercase-acronyms-java
+snapshots:
+  "class HttpClient {}\n":
+    labels:
+    - source: HttpClient
+      style: primary
+      start: 6
+      end: 16
+    - source: class HttpClient {}
+      style: secondary
+      start: 0
+      end: 19
+  "class User {\n  String parseUrl() { return \"\"; }\n}\n":
+    labels:
+    - source: parseUrl
+      style: primary
+      start: 22
+      end: 30
+    - source: String parseUrl() { return ""; }
+      style: secondary
+      start: 15
+      end: 47
+  "class UserId {}\n":
+    labels:
+    - source: UserId
+      style: primary
+      start: 6
+      end: 12
+    - source: class UserId {}
+      style: secondary
+      start: 0
+      end: 15

@@ -1,0 +1,63 @@
+id: require-explicit-return-rust
+language: rust
+severity: error
+message: 'Return this value with an explicit return'
+note: |
+  Every function and block closure ends with `return value;`.
+metadata:
+  rule: require-explicit-return
+  category: control-flow
+utils:
+  value-expression:
+    any:
+      - kind: call_expression
+      - kind: identifier
+      - kind: scoped_identifier
+      - kind: field_expression
+      - kind: struct_expression
+      - kind: try_expression
+      - kind: await_expression
+      - kind: binary_expression
+      - kind: unary_expression
+      - kind: reference_expression
+      - kind: tuple_expression
+      - kind: array_expression
+      - kind: index_expression
+      - kind: type_cast_expression
+      - kind: parenthesized_expression
+      - kind: unit_expression
+      - kind: self
+      - kind: integer_literal
+      - kind: float_literal
+      - kind: string_literal
+      - kind: raw_string_literal
+      - kind: boolean_literal
+      - kind: char_literal
+      - kind: generic_function
+      - kind: range_expression
+      - kind: closure_expression
+  returns-value:
+    kind: block
+    inside:
+      kind: function_item
+      regex: '^[^{]*\)\s*->'
+rule:
+  pattern: $EXPRESSION
+  nthChild: { position: 1, reverse: true }
+  inside:
+    matches: rust-function-body
+  any:
+    - matches: value-expression
+    - kind: macro_invocation
+      inside:
+        matches: returns-value
+    - kind: expression_statement
+      not:
+        regex: ';$'
+      has:
+        any:
+          - kind: match_expression
+          - kind: if_expression
+      inside:
+        matches: returns-value
+fix: return $EXPRESSION;

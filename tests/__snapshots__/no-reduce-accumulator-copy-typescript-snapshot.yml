@@ -1,0 +1,167 @@
+id: no-reduce-accumulator-copy-typescript
+snapshots:
+  "items.reduce((accumulator, item) => ({ ...accumulator, [item.id]: item }), {});\n":
+    labels:
+    - source: "{ ...accumulator, [item.id]: item }"
+      style: primary
+      start: 37
+      end: 72
+    - source: items.reduce
+      style: secondary
+      start: 0
+      end: 12
+    - source: "items.reduce((accumulator, item) => ({ ...accumulator, [item.id]: item }), {})"
+      style: secondary
+      start: 0
+      end: 78
+    - source: "((accumulator, item) => ({ ...accumulator, [item.id]: item }), {})"
+      style: secondary
+      start: 12
+      end: 78
+    - source: accumulator
+      style: secondary
+      start: 14
+      end: 25
+    - source: accumulator
+      style: secondary
+      start: 14
+      end: 25
+    - source: "(accumulator, item) => ({ ...accumulator, [item.id]: item })"
+      style: secondary
+      start: 13
+      end: 73
+  "items.reduce((accumulator, item) => Object.assign({}, accumulator, { [item.id]: item }), {});\n":
+    labels:
+    - source: "Object.assign({}, accumulator, { [item.id]: item })"
+      style: primary
+      start: 36
+      end: 87
+    - source: items.reduce
+      style: secondary
+      start: 0
+      end: 12
+    - source: "items.reduce((accumulator, item) => Object.assign({}, accumulator, { [item.id]: item }), {})"
+      style: secondary
+      start: 0
+      end: 92
+    - source: "((accumulator, item) => Object.assign({}, accumulator, { [item.id]: item }), {})"
+      style: secondary
+      start: 12
+      end: 92
+    - source: accumulator
+      style: secondary
+      start: 14
+      end: 25
+    - source: accumulator
+      style: secondary
+      start: 14
+      end: 25
+    - source: "(accumulator, item) => Object.assign({}, accumulator, { [item.id]: item })"
+      style: secondary
+      start: 13
+      end: 87
+  "items.reduce((accumulator, item) => [...accumulator, item], []);\n":
+    labels:
+    - source: "[...accumulator, item]"
+      style: primary
+      start: 36
+      end: 58
+    - source: items.reduce
+      style: secondary
+      start: 0
+      end: 12
+    - source: items.reduce((accumulator, item) => [...accumulator, item], [])
+      style: secondary
+      start: 0
+      end: 63
+    - source: ((accumulator, item) => [...accumulator, item], [])
+      style: secondary
+      start: 12
+      end: 63
+    - source: accumulator
+      style: secondary
+      start: 14
+      end: 25
+    - source: accumulator
+      style: secondary
+      start: 14
+      end: 25
+    - source: (accumulator, item) => [...accumulator, item]
+      style: secondary
+      start: 13
+      end: 58
+  "items.reduce((accumulator, item) => accumulator.concat([item]), []);\n":
+    labels:
+    - source: accumulator.concat([item])
+      style: primary
+      start: 36
+      end: 62
+    - source: items.reduce
+      style: secondary
+      start: 0
+      end: 12
+    - source: items.reduce((accumulator, item) => accumulator.concat([item]), [])
+      style: secondary
+      start: 0
+      end: 67
+    - source: ((accumulator, item) => accumulator.concat([item]), [])
+      style: secondary
+      start: 12
+      end: 67
+    - source: accumulator
+      style: secondary
+      start: 14
+      end: 25
+    - source: accumulator
+      style: secondary
+      start: 14
+      end: 25
+    - source: (accumulator, item) => accumulator.concat([item])
+      style: secondary
+      start: 13
+      end: 62
+  "items.reduce((accumulator, item) => {\n\tconst next = accumulator.slice();\n\tnext.push(item);\n\treturn next;\n}, []);\n":
+    labels:
+    - source: accumulator.slice()
+      style: primary
+      start: 52
+      end: 71
+    - source: items.reduce
+      style: secondary
+      start: 0
+      end: 12
+    - source: |-
+        items.reduce((accumulator, item) => {
+        	const next = accumulator.slice();
+        	next.push(item);
+        	return next;
+        }, [])
+      style: secondary
+      start: 0
+      end: 111
+    - source: |-
+        ((accumulator, item) => {
+        	const next = accumulator.slice();
+        	next.push(item);
+        	return next;
+        }, [])
+      style: secondary
+      start: 12
+      end: 111
+    - source: accumulator
+      style: secondary
+      start: 14
+      end: 25
+    - source: accumulator
+      style: secondary
+      start: 14
+      end: 25
+    - source: |-
+        (accumulator, item) => {
+        	const next = accumulator.slice();
+        	next.push(item);
+        	return next;
+        }
+      style: secondary
+      start: 13
+      end: 106

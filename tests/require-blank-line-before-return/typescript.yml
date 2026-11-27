@@ -1,0 +1,23 @@
+id: require-blank-line-before-return-typescript
+valid:
+  - |
+    function build() {
+    	const host = getHost();
+    
+    	return { host };
+    }
+  - |
+    function run(ready: boolean) {
+    	if (ready) {
+    		prepare();
+    		return true;
+    	}
+    
+    	return false;
+    }
+invalid:
+  - |
+    function build() {
+    	const host = getHost();
+    	return { host };
+    }

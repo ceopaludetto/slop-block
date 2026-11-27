@@ -1,0 +1,19 @@
+id: require-blank-line-between-documented-members-dart
+language: dart
+severity: warning
+message: 'Separate documented members with blank lines'
+note: |
+  In class fields, a member with a doc comment is separated from the member above it by a blank line. Undocumented members can stay together.
+  The report points at the containing block because the syntax tree has no blank lines.
+metadata:
+  rule: require-blank-line-between-documented-members
+  category: spacing
+ignores:
+  - "**/*.g.dart"
+  - "**/*.gr.dart"
+  - "**/*.freezed.dart"
+  - "**/__generated__/**"
+rule:
+  any:
+    - kind: class_body
+  regex: ';[ \t]*\n[ \t]*///'

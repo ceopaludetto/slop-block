@@ -1,0 +1,20 @@
+id: require-blank-line-before-return-dart
+snapshots:
+  "Settings build() {\n  final host = getHost();\n  return Settings(host);\n}\n":
+    labels:
+    - source: return Settings(host);
+      style: primary
+      start: 47
+      end: 69
+    - source: return Settings(host);
+      style: secondary
+      start: 47
+      end: 69
+    - source: |-
+        {
+          final host = getHost();
+          return Settings(host);
+        }
+      style: secondary
+      start: 17
+      end: 71

@@ -1,0 +1,16 @@
+id: no-inline-generic-bounds-rust
+language: rust
+severity: warning
+message: 'Move the bounds of $PARAMETER to a where clause'
+metadata:
+  rule: no-inline-generic-bounds
+  category: types
+rule:
+  kind: type_parameter
+  has:
+    field: name
+    pattern: $PARAMETER
+  all:
+    - has:
+        field: bounds
+        kind: trait_bounds

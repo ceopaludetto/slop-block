@@ -1,0 +1,21 @@
+id: require-blank-line-before-comment-rust
+snapshots:
+  "fn run() {\n\tlet user = load();\n\t// Only send email if not in noop mode\n\tsend(user);\n}\n":
+    labels:
+    - source: // Only send email if not in noop mode
+      style: primary
+      start: 32
+      end: 70
+    - source: let user = load();
+      style: secondary
+      start: 12
+      end: 30
+    - source: |-
+        {
+        	let user = load();
+        	// Only send email if not in noop mode
+        	send(user);
+        }
+      style: secondary
+      start: 9
+      end: 85
