@@ -3,10 +3,11 @@ language: tsx
 severity: error
 message: 'Do not alias unknown'
 note: |
-  A name for `unknown` hides that the value was never checked. Parse the value and name the parsed type.
+  An alias for `unknown` hides that the value is unchecked. Parse the value and name the parsed type.
 metadata:
   rule: no-unknown-type-aliases
   category: types
+  description: 'Do not alias `unknown` (TypeScript) or `dynamic` (Dart).'
 ignores:
   - "**/*.d.ts"
 rule:

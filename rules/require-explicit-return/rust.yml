@@ -1,12 +1,13 @@
 id: require-explicit-return-rust
 language: rust
 severity: error
-message: 'Return this value with an explicit return'
+message: 'Use an explicit return for this value'
 note: |
   Every function and block closure ends with `return value;`.
 metadata:
   rule: require-explicit-return
   category: control-flow
+  description: 'End functions and block closures with `return value;`. Has a fix.'
 utils:
   value-expression:
     any:

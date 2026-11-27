@@ -8,6 +8,7 @@ note: |
 metadata:
   rule: no-known-value-widening
   category: types
+  description: 'Do not annotate literals as `unknown`, `object` or `Record<string, T>`. Use `satisfies` to keep the inferred keys.'
 ignores:
   - "**/*.d.ts"
 rule:

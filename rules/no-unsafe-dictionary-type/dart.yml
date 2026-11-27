@@ -1,12 +1,13 @@
 id: no-unsafe-dictionary-type-dart
 language: dart
 severity: error
-message: 'Give map values a real type instead of dynamic or Object'
+message: 'Give map values a concrete type instead of dynamic or Object'
 note: |
   Parse JSON into a class at the boundary. Bounds such as `T extends Map<String, dynamic>` are allowed.
 metadata:
   rule: no-unsafe-dictionary-type
   category: types
+  description: 'Give dictionary values a concrete type. Generic constraints such as `T extends Record<string, unknown>` are allowed.'
 ignores:
   - "**/*.g.dart"
   - "**/*.gr.dart"

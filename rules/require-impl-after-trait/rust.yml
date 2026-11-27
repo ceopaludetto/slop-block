@@ -1,12 +1,13 @@
 id: require-impl-after-trait-rust
 language: rust
 severity: warning
-message: 'Place the impl of $NAME right after the trait'
+message: 'Place the first impl of $NAME right after the trait'
 note: |
-  When a file declares a trait and implements it, the first impl comes directly after the trait declaration, before any other item.
+  When a file declares and implements a trait, put the first impl before any other item that follows the declaration.
 metadata:
   rule: require-impl-after-trait
   category: organization
+  description: 'When a file declares and implements a trait, the first `impl` comes right after the trait.'
 rule:
   all:
     - kind: trait_item

@@ -7,6 +7,7 @@ note: |
 metadata:
   rule: no-grouped-imports
   category: organization
+  description: 'Split `use a::{B, C};` into `use a::B;` and `use a::C;` on separate lines.'
 rule:
   kind: use_list
   inside:

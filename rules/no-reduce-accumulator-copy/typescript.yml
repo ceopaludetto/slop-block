@@ -3,10 +3,11 @@ language: tsx
 severity: warning
 message: 'This reducer copies its accumulator on every iteration'
 note: |
-  Copying a growing accumulator makes the reduce quadratic. Mutate the accumulator the reducer owns (`accumulator.push(item)`, `Object.assign(accumulator, item)`) and return it.
+  Copying a growing accumulator makes the reduction take quadratic time. Mutate the accumulator the reducer owns (`accumulator.push(item)`, `Object.assign(accumulator, item)`) and return it.
 metadata:
   rule: no-reduce-accumulator-copy
   category: performance
+  description: 'Do not copy a growing reducer accumulator with spreads, `concat` or `slice`.'
 ignores:
   - "**/*.d.ts"
 utils:

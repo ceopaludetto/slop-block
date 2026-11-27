@@ -7,6 +7,7 @@ note: |
 metadata:
   rule: no-tracing-macro-imports
   category: logging
+  description: 'Call tracing macros by path, as in `tracing::debug!(...)`, instead of importing them.'
 rule:
   kind: use_declaration
   regex: '^(pub\s+)?use\s+tracing::(\{|(trace|debug|info|warn|error|instrument|event|span|trace_span|debug_span|info_span|warn_span|error_span)\b)'

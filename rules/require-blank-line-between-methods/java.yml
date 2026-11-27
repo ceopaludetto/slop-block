@@ -3,11 +3,12 @@ language: java
 severity: warning
 message: 'Separate the methods in this block with blank lines'
 note: |
-  In class bodies, a multi-line member such as a method is followed by a blank line before the next member.
-  The report points at the block because the syntax tree has no blank lines; the check compares the indentation of each member with the block's closing brace.
+  In a class body, leave a blank line between a multi-line member such as a method and the next member.
+  The report points at the block because the syntax tree has no blank lines. The check compares each member's indentation with the block's closing brace.
 metadata:
   rule: require-blank-line-between-methods
   category: spacing
+  description: 'Leave a blank line after each multi-line member of an `impl`, `trait`, `mod` or class body.'
 rule:
   any:
     - kind: class_body

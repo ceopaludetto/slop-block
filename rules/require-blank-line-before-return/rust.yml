@@ -3,10 +3,11 @@ language: rust
 severity: warning
 message: 'Leave a blank line before the final return'
 note: |
-  The final return of a function or closure body is separated from the statements above it, even when the body has only two statements. Nested blocks such as `if` bodies and match arms may keep the return next to the statement it belongs to.
+  Even a two-statement function or closure body needs a blank line before its final return. In nested blocks such as `if` bodies and match arms, the return can stay next to the statement it belongs to.
 metadata:
   rule: require-blank-line-before-return
   category: spacing
+  description: 'Separate the final `return` of a function or closure body from the statements above it, even when the body has two statements. `if` bodies and match arms are skipped.'
 rule:
   kind: expression_statement
   has:

@@ -3,10 +3,11 @@ language: tsx
 severity: error
 message: 'Do not chain type assertions'
 note: |
-  `x as unknown as User` tells the compiler a type that nothing checked. Parse the value at the boundary, or fix the type at its source.
+  The compiler trusts `x as unknown as User` without checking the value. Parse the value at the boundary, or fix the type at its source.
 metadata:
   rule: no-chained-type-assertions
   category: types
+  description: 'Do not chain type assertions such as `x as unknown as User`.'
 ignores:
   - "**/*.d.ts"
 rule:

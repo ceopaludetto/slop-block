@@ -7,6 +7,7 @@ note: |
 metadata:
   rule: no-unknown-parameters
   category: types
+  description: 'Use concrete parameter types. Avoid `unknown`, `dynamic` and `Object`. TypeScript allows `cause` and type-predicate parameters; Dart allows `operator ==`.'
 ignores:
   - "**/*.g.dart"
   - "**/*.gr.dart"

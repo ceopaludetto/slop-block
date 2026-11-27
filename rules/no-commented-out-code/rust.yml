@@ -7,6 +7,7 @@ note: |
 metadata:
   rule: no-commented-out-code
   category: comments
+  description: 'Delete code left in comments.'
 rule:
   kind: line_comment
   regex: '^//[^/!]\s*(#!?\[.*|@[A-Za-z]\w*(\(.*\))?|.*[;{]|\}[;,)]*|.*\{\s*\}|[A-Za-z_][\w:.<>]*\(.*\)[;,]?|[A-Za-z_]\w*\s*[:=]\s*.+[,;])\s*$'

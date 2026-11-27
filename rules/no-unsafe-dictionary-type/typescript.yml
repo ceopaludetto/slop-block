@@ -1,12 +1,13 @@
 id: no-unsafe-dictionary-type-typescript
 language: tsx
 severity: error
-message: 'Give dictionary values a real type instead of unknown, any, object or {}'
+message: 'Give dictionary values a concrete type instead of unknown, any, object or {}'
 note: |
   Generic constraints such as `T extends Record<string, unknown>` are allowed.
 metadata:
   rule: no-unsafe-dictionary-type
   category: types
+  description: 'Give dictionary values a concrete type. Generic constraints such as `T extends Record<string, unknown>` are allowed.'
 ignores:
   - "**/*.d.ts"
 rule:

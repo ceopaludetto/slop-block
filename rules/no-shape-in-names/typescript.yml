@@ -3,10 +3,11 @@ language: tsx
 severity: warning
 message: '$NAME contains the word shape'
 note: |
-  Name the thing after what it is, as in `User` or `UserInput`. Members owned by a library, such as Zod's `schema.shape`, are not checked.
+  Use a specific name such as `User` or `UserInput`. The rule skips members owned by a library, such as Zod's `schema.shape`.
 metadata:
   rule: no-shape-in-names
   category: naming
+  description: 'Do not use `shape` in declared names.'
 ignores:
   - "**/*.d.ts"
 rule:

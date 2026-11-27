@@ -5,6 +5,7 @@ message: 'Move the bounds of $PARAMETER to a where clause'
 metadata:
   rule: no-inline-generic-bounds
   category: types
+  description: 'Put generic bounds in a `where` clause.'
 rule:
   kind: type_parameter
   has:

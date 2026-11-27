@@ -7,6 +7,7 @@ note: |
 metadata:
   rule: prefer-early-continue
   category: control-flow
+  description: 'When a loop body is a single `if`, invert the condition and `continue` early.'
 rule:
   kind: if_expression
   not:

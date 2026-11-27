@@ -7,6 +7,7 @@ note: |
 metadata:
   rule: prefer-guard-clause
   category: control-flow
+  description: 'When a function body is a single `if`, invert the condition and return early.'
 ignores:
   - "**/*.g.dart"
   - "**/*.gr.dart"
