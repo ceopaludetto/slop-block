@@ -1,8 +1,0 @@
-id: no-unwrap
-snapshots:
-  "fn run() {\n\tlet value = load().unwrap();\n}\n":
-    labels:
-    - source: load().unwrap()
-      style: primary
-      start: 24
-      end: 39

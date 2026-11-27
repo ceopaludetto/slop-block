@@ -1,0 +1,14 @@
+id: no-debug-output-rust
+language: rust
+severity: warning
+message: 'Replace this print with a tracing macro'
+note: |
+  `tracing::debug!` and the other levels respect the subscriber's filters.
+metadata:
+  rule: no-debug-output
+  category: logging
+rule:
+  kind: macro_invocation
+  has:
+    field: macro
+    regex: '(^|::)(println|eprintln|print|eprint|dbg)$'

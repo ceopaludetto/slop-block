@@ -1,0 +1,14 @@
+id: require-blank-line-between-documented-members-rust
+snapshots:
+  "pub struct Environment {\n\t/// Database URL\n\tpub database_url: String,\n\t/// Port\n\tpub port: u16,\n}\n":
+    labels:
+    - source: |-
+        {
+        	/// Database URL
+        	pub database_url: String,
+        	/// Port
+        	pub port: u16,
+        }
+      style: primary
+      start: 23
+      end: 97

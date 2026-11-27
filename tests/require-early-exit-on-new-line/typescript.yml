@@ -1,0 +1,21 @@
+id: require-early-exit-on-new-line-typescript
+valid:
+  - |
+    if (ready)
+      return;
+  - |
+    if (ready)
+      throw new Error("not ready");
+  - |
+    if (ready) {
+      return;
+    }
+  - |
+    if (ready) {
+      throw new Error("not ready");
+    }
+invalid:
+  - |
+    if (ready) return;
+  - |
+    if (ready) throw new Error("not ready");

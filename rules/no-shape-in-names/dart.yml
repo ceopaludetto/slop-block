@@ -1,0 +1,33 @@
+id: no-shape-in-names-dart
+language: dart
+severity: warning
+message: '$NAME contains the word shape'
+note: |
+  Name the thing after what it is, as in `User` or `UserInput`. Members owned by a library, such as Zod's `schema.shape`, are not checked.
+metadata:
+  rule: no-shape-in-names
+  category: naming
+ignores:
+  - "**/*.g.dart"
+  - "**/*.gr.dart"
+  - "**/*.freezed.dart"
+  - "**/__generated__/**"
+rule:
+  pattern: $NAME
+  kind: identifier
+  any:
+    - inside: { kind: initialized_variable_declaration, field: name }
+    - inside: { kind: initialized_identifier, field: name }
+    - inside: { kind: static_final_declaration, field: name }
+    - inside: { kind: formal_parameter }
+    - inside: { kind: catch_clause }
+    - inside: { kind: for_statement, field: name }
+    - inside: { kind: function_signature, field: name }
+    - inside: { kind: getter_signature, field: name }
+    - inside: { kind: setter_signature, field: name }
+    - inside: { kind: class_declaration, field: name }
+    - inside: { kind: enum_declaration, field: name }
+    - inside: { kind: mixin_declaration }
+constraints:
+  NAME:
+    regex: '(?i)shape'

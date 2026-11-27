@@ -1,0 +1,28 @@
+id: prefer-extension-trait-rust
+language: rust
+severity: hint
+message: 'This free function takes $TYPE as its first parameter'
+note: |
+  Move it to an extension trait on that type, or to a repository trait when it runs queries.
+metadata:
+  rule: prefer-extension-trait
+  category: idioms
+rule:
+  kind: function_item
+  not:
+    inside:
+      stopBy: end
+      any:
+        - kind: impl_item
+        - kind: trait_item
+  has:
+    field: parameters
+    has:
+      nthChild: 1
+      kind: parameter
+      has:
+        field: type
+        pattern: $TYPE
+constraints:
+  TYPE:
+    regex: '^&?(mut )?(PgPool|Pool<|PgConnection|Transaction<|Context<|SchemaBuilder<|HeaderValue|QueryBuilder<)'

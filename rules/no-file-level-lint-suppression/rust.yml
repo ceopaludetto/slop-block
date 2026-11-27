@@ -1,0 +1,12 @@
+id: no-file-level-lint-suppression-rust
+language: rust
+severity: warning
+message: 'This #![allow] silences the lint for the whole module'
+note: |
+  Move it to the item that needs it and give a reason.
+metadata:
+  rule: no-file-level-lint-suppression
+  category: comments
+rule:
+  kind: inner_attribute_item
+  regex: '^#!\[(allow|expect)\('

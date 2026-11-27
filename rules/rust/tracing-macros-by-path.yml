@@ -1,9 +1,0 @@
-id: tracing-macros-by-path
-language: rust
-severity: warning
-message: 'Call tracing macros by path'
-note: |
-  Write `tracing::debug!(...)` and leave the macro out of the imports.
-rule:
-  kind: use_declaration
-  regex: '^(pub\s+)?use\s+tracing::(\{|(trace|debug|info|warn|error|instrument|event|span|trace_span|debug_span|info_span|warn_span|error_span)\b)'

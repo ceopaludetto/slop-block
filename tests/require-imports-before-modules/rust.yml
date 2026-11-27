@@ -1,0 +1,19 @@
+id: require-imports-before-modules-rust
+valid:
+  - |
+    use crate::configuration::Environment;
+    
+    pub mod data;
+  - |
+    pub mod configuration;
+    
+    pub use configuration::Result;
+  - |
+    mod tests {
+    	use super::*;
+    }
+invalid:
+  - |
+    mod loader;
+    
+    use proc_macro::TokenStream;

@@ -1,0 +1,21 @@
+id: prefer-extension-trait-rust
+valid:
+  - |
+    impl PgPoolExtension for PgPool {
+    	fn create(connection: &PgPool) -> Result<Self> {
+    		return Ok(connection.clone());
+    	}
+    }
+  - |
+    fn parse_user_identity(identity: &str) -> Option<UserID> {
+    	return None;
+    }
+invalid:
+  - |
+    async fn process_transcript(connection: &PgPool, body: &Body) -> Result<()> {
+    	return Ok(());
+    }
+  - |
+    fn get_user<'c>(context: &Context<'c>) -> Result<&'c User> {
+    	return context.get::<User>();
+    }

@@ -1,0 +1,20 @@
+id: prefer-type-alias-typescript
+language: tsx
+severity: warning
+message: 'Declare $NAME with type instead of interface'
+note: |
+  Write `type $NAME = { ... }`. Interfaces are allowed only inside `declare module` and `declare global`, where declaration merging needs them to augment existing types.
+metadata:
+  rule: prefer-type-alias
+  category: types
+ignores:
+  - "**/*.d.ts"
+rule:
+  kind: interface_declaration
+  has:
+    field: name
+    pattern: $NAME
+  not:
+    inside:
+      stopBy: end
+      kind: ambient_declaration

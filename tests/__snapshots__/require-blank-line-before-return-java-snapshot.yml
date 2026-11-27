@@ -1,0 +1,20 @@
+id: require-blank-line-before-return-java
+snapshots:
+  "class A {\n  int run() {\n    int first = 1;\n    return first;\n  }\n}\n":
+    labels:
+    - source: return first;
+      style: primary
+      start: 47
+      end: 60
+    - source: return first;
+      style: secondary
+      start: 47
+      end: 60
+    - source: |-
+        {
+            int first = 1;
+            return first;
+          }
+      style: secondary
+      start: 22
+      end: 64

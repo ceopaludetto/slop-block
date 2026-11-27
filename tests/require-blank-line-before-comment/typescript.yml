@@ -1,0 +1,17 @@
+id: require-blank-line-before-comment-typescript
+valid:
+  - |
+    function run() {
+    	// Load the user first
+    	const user = load();
+    
+    	// Keep the newest page
+    	save(user);
+    }
+invalid:
+  - |
+    function run() {
+    	const user = load();
+    	// Keep the newest page
+    	save(user);
+    }

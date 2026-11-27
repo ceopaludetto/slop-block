@@ -1,0 +1,36 @@
+id: require-impl-after-trait-rust
+valid:
+  - |
+    pub trait PgPoolExtension {
+    	fn create() -> Self;
+    }
+    
+    impl PgPoolExtension for PgPool {
+    	fn create() -> Self {
+    		return x;
+    	}
+    }
+  - |
+    pub trait ConnectionExtension<D> {
+    	fn transaction(&self);
+    }
+    
+    #[allow(clippy::unused_async, reason = "the trait requires async")]
+    impl<D> ConnectionExtension<D> for Pool<D> {
+    	fn transaction(&self) {}
+    }
+  - |
+    pub trait Connector {
+    	fn name(&self) -> &str;
+    }
+invalid:
+  - |
+    pub trait ConnectionExtension<D> {
+    	fn transaction(&self);
+    }
+    
+    pub struct Other;
+    
+    impl<D> ConnectionExtension<D> for Pool<D> {
+    	fn transaction(&self) {}
+    }

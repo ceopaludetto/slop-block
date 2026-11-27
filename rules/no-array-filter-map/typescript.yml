@@ -1,0 +1,20 @@
+id: no-array-filter-map-typescript
+language: tsx
+severity: hint
+message: 'filter and map in sequence build an intermediate array'
+note: |
+  Use iterator helpers (`array.values().filter(...).map(...).toArray()`), a single `flatMap`, or a loop that pushes into one array.
+  This rule has no type information, so it also reports objects that only look like arrays.
+metadata:
+  rule: no-array-filter-map
+  category: performance
+ignores:
+  - "**/*.d.ts"
+rule:
+  any:
+    - pattern: $RECEIVER.filter($$$).map($$$)
+    - pattern: $RECEIVER.map($$$).filter($$$)
+constraints:
+  RECEIVER:
+    not:
+      regex: '(\.(values|keys|entries)\(\)|^Iterator\.from\(.*\))$'

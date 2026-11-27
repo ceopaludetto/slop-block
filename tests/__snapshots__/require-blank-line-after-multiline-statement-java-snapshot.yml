@@ -1,0 +1,48 @@
+id: require-blank-line-after-multiline-statement-java
+snapshots:
+  "class A {\n  void run() {\n    client.fetch()\n      .thenApply(this::map)\n      .join();\n    save();\n  }\n}\n":
+    labels:
+    - source: |-
+        client.fetch()
+              .thenApply(this::map)
+              .join();
+      style: primary
+      start: 29
+      end: 86
+    - source: |-
+        {
+            client.fetch()
+              .thenApply(this::map)
+              .join();
+            save();
+          }
+      style: secondary
+      start: 23
+      end: 102
+    - source: save();
+      style: secondary
+      start: 91
+      end: 98
+  "class A {\n  void run() {\n    if (ready) {\n      process();\n    }\n    save();\n  }\n}\n":
+    labels:
+    - source: |-
+        if (ready) {
+              process();
+            }
+      style: primary
+      start: 29
+      end: 64
+    - source: |-
+        {
+            if (ready) {
+              process();
+            }
+            save();
+          }
+      style: secondary
+      start: 23
+      end: 80
+    - source: save();
+      style: secondary
+      start: 69
+      end: 76

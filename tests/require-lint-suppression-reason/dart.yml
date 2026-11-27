@@ -1,0 +1,14 @@
+id: require-lint-suppression-reason-dart
+valid:
+  - |
+    void run() {
+      // The replacement API is not available on the current Flutter version
+      // ignore: deprecated_member_use
+      call();
+    }
+invalid:
+  - |
+    void run() {
+      // ignore: deprecated_member_use
+      call();
+    }

@@ -1,0 +1,19 @@
+id: require-extension-trait-suffix-rust
+valid:
+  - |
+    impl PgPoolExtension for PgPool {}
+  - |
+    impl<Query, Mutation, Subscription> SchemaBuilderExtension for SchemaBuilder<Query, Mutation, Subscription> {}
+  - |
+    impl From<ApplicationError> for Error {}
+  - |
+    impl Guard for AuthenticationGuard {}
+  - |
+    impl<'a, E> UserRepository<'a, Postgres, E> for User {}
+invalid:
+  - |
+    impl PoolHelpers for PgPool {}
+  - |
+    impl<'c> ContextGetter<'c> for Context<'c> {}
+  - |
+    impl Slug for String {}

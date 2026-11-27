@@ -1,0 +1,13 @@
+id: no-tracing-macro-imports-rust
+valid:
+  - |
+    use tracing::Instrument;
+  - |
+    use tracing::level_filters::LevelFilter;
+invalid:
+  - |
+    use tracing::debug;
+  - |
+    use tracing::{info, warn};
+  - |
+    use tracing::instrument;

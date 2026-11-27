@@ -1,0 +1,18 @@
+id: require-imports-before-modules-rust
+language: rust
+severity: warning
+message: 'Move this use declaration above the mod declarations'
+metadata:
+  rule: require-imports-before-modules
+  category: organization
+rule:
+  kind: use_declaration
+  not:
+    has:
+      kind: visibility_modifier
+  follows:
+    stopBy: end
+    kind: mod_item
+    not:
+      has:
+        kind: declaration_list

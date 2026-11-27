@@ -1,0 +1,45 @@
+id: require-blank-line-between-top-level-declarations-rust
+snapshots:
+  "fn first() {\n\trun();\n}\nfn second() {}\n":
+    labels:
+    - source: |-
+        fn first() {
+        	run();
+        }
+      style: primary
+      start: 0
+      end: 22
+    - source: |
+        fn first() {
+        	run();
+        }
+        fn second() {}
+      style: secondary
+      start: 0
+      end: 38
+    - source: fn second() {}
+      style: secondary
+      start: 23
+      end: 37
+  "impl AuthenticationQuery {\n\tfn run() {}\n}\n#[derive(Default)]\npub struct AuthenticationMutation;\n":
+    labels:
+    - source: |-
+        impl AuthenticationQuery {
+        	fn run() {}
+        }
+      style: primary
+      start: 0
+      end: 41
+    - source: |
+        impl AuthenticationQuery {
+        	fn run() {}
+        }
+        #[derive(Default)]
+        pub struct AuthenticationMutation;
+      style: secondary
+      start: 0
+      end: 96
+    - source: "#[derive(Default)]"
+      style: secondary
+      start: 42
+      end: 60

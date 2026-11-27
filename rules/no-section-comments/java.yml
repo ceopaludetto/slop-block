@@ -1,0 +1,14 @@
+id: no-section-comments-java
+language: java
+severity: warning
+message: 'Remove this section separator comment'
+note: |
+  If a file needs sections, split it into functions or classes.
+metadata:
+  rule: no-section-comments
+  category: comments
+rule:
+  any:
+    - kind: line_comment
+    - kind: block_comment
+  regex: '^(/+|/\*+)\s*([-=─━═*#~_+]{3,}|.*[-=─━═*#~_+]{3,}\s*(\*/)?$|#?(end)?region\b|MARK:)'

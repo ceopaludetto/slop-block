@@ -1,0 +1,20 @@
+id: require-blank-line-before-return-typescript
+snapshots:
+  "function build() {\n\tconst host = getHost();\n\treturn { host };\n}\n":
+    labels:
+    - source: return { host };
+      style: primary
+      start: 45
+      end: 61
+    - source: return { host };
+      style: secondary
+      start: 45
+      end: 61
+    - source: |-
+        {
+        	const host = getHost();
+        	return { host };
+        }
+      style: secondary
+      start: 17
+      end: 63

@@ -1,0 +1,22 @@
+id: require-early-exit-on-new-line-typescript
+snapshots:
+  "if (ready) return;\n":
+    labels:
+    - source: if (ready) return;
+      style: primary
+      start: 0
+      end: 18
+    - source: return;
+      style: secondary
+      start: 11
+      end: 18
+  "if (ready) throw new Error(\"not ready\");\n":
+    labels:
+    - source: if (ready) throw new Error("not ready");
+      style: primary
+      start: 0
+      end: 40
+    - source: throw new Error("not ready");
+      style: secondary
+      start: 11
+      end: 40

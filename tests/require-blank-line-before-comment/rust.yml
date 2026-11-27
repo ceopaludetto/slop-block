@@ -1,0 +1,28 @@
+id: require-blank-line-before-comment-rust
+valid:
+  - |
+    fn run() {
+    	// Load the user before anything else
+    	let user = load();
+    
+    	// Only send email if not in noop mode
+    	send(user);
+    }
+  - |
+    fn run() {
+    	let user = load();
+    
+    	// The first comment explains the group
+    	// and this one continues it
+    	send(user);
+    }
+  - |
+    /// Documentation stays attached to the item
+    fn run() {}
+invalid:
+  - |
+    fn run() {
+    	let user = load();
+    	// Only send email if not in noop mode
+    	send(user);
+    }

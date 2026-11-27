@@ -1,0 +1,20 @@
+id: no-unwrap-rust
+valid:
+  - |
+    fn run() -> Result<()> {
+    	let value = load()?;
+    
+    	return Ok(());
+    }
+  - |
+    #[cfg(test)]
+    mod tests {
+    	fn test() {
+    		load().unwrap();
+    	}
+    }
+invalid:
+  - |
+    fn run() {
+    	let value = load().unwrap();
+    }

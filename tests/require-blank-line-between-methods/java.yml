@@ -1,0 +1,18 @@
+id: require-blank-line-between-methods-java
+valid:
+  - |
+    class Store {
+        int load() {
+            return value;
+        }
+    
+        void save() {}
+    }
+invalid:
+  - |
+    class Store {
+        int load() {
+            return value;
+        }
+        void save() {}
+    }

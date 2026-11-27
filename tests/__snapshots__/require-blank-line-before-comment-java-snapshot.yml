@@ -1,0 +1,21 @@
+id: require-blank-line-before-comment-java
+snapshots:
+  "class A {\n  void run() {\n    int count = load();\n    // Store the count\n    save(count);\n  }\n}\n":
+    labels:
+    - source: // Store the count
+      style: primary
+      start: 53
+      end: 71
+    - source: int count = load();
+      style: secondary
+      start: 29
+      end: 48
+    - source: |-
+        {
+            int count = load();
+            // Store the count
+            save(count);
+          }
+      style: secondary
+      start: 23
+      end: 92

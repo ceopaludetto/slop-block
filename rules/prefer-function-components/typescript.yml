@@ -1,0 +1,29 @@
+id: prefer-function-components-typescript
+language: tsx
+severity: warning
+message: 'Declare the $NAME component with function instead of an arrow function'
+note: |
+  Write `function $NAME(props: Props) { ... }` or `export function $NAME(...)`.
+  Wrappers such as `memo(function $NAME() { ... })` are allowed.
+metadata:
+  rule: prefer-function-components
+  category: idioms
+ignores:
+  - "**/*.d.ts"
+rule:
+  kind: variable_declarator
+  has:
+    field: name
+    pattern: $NAME
+  all:
+    - has:
+        field: value
+        kind: arrow_function
+        has:
+          stopBy: end
+          any:
+            - kind: jsx_element
+            - kind: jsx_self_closing_element
+constraints:
+  NAME:
+    regex: '^[A-Z]'

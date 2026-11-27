@@ -1,0 +1,96 @@
+id: require-blank-line-after-multiline-statement-typescript
+snapshots:
+  "function parse(output: string) {\n  const parsed: unknown = JSON.parse(output);\n  if (!Array.isArray(parsed))\n    throw new Error(\"Unexpected output\");\n  return parsed;\n}\n":
+    labels:
+    - source: |-
+        if (!Array.isArray(parsed))
+            throw new Error("Unexpected output");
+      style: primary
+      start: 81
+      end: 150
+    - source: |-
+        {
+          const parsed: unknown = JSON.parse(output);
+          if (!Array.isArray(parsed))
+            throw new Error("Unexpected output");
+          return parsed;
+        }
+      style: secondary
+      start: 31
+      end: 169
+    - source: return parsed;
+      style: secondary
+      start: 153
+      end: 167
+  "function run() {\n\tregister({\n\t\tname: \"core\",\n\t});\n\tregister({\n\t\tname: \"theme\",\n\t});\n}\n":
+    labels:
+    - source: |-
+        register({
+        		name: "core",
+        	});
+      style: primary
+      start: 18
+      end: 49
+    - source: |-
+        {
+        	register({
+        		name: "core",
+        	});
+        	register({
+        		name: "theme",
+        	});
+        }
+      style: secondary
+      start: 15
+      end: 85
+    - source: |-
+        register({
+        		name: "theme",
+        	});
+      style: secondary
+      start: 51
+      end: 83
+  "function run(items: Item[]) {\n  for (const item of items)\n    process(item);\n  save();\n}\n":
+    labels:
+    - source: |-
+        for (const item of items)
+            process(item);
+      style: primary
+      start: 32
+      end: 76
+    - source: |-
+        {
+          for (const item of items)
+            process(item);
+          save();
+        }
+      style: secondary
+      start: 28
+      end: 88
+    - source: save();
+      style: secondary
+      start: 79
+      end: 86
+  "function run(value: number) {\n\tfor (const item of items) {\n\t\tprocess(item);\n\t}\n\treturn value;\n}\n":
+    labels:
+    - source: |-
+        for (const item of items) {
+        		process(item);
+        	}
+      style: primary
+      start: 31
+      end: 78
+    - source: |-
+        {
+        	for (const item of items) {
+        		process(item);
+        	}
+        	return value;
+        }
+      style: secondary
+      start: 28
+      end: 95
+    - source: return value;
+      style: secondary
+      start: 80
+      end: 93

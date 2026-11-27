@@ -1,0 +1,21 @@
+id: require-blank-line-before-comment-typescript
+snapshots:
+  "function run() {\n\tconst user = load();\n\t// Keep the newest page\n\tsave(user);\n}\n":
+    labels:
+    - source: // Keep the newest page
+      style: primary
+      start: 40
+      end: 63
+    - source: const user = load();
+      style: secondary
+      start: 18
+      end: 38
+    - source: |-
+        {
+        	const user = load();
+        	// Keep the newest page
+        	save(user);
+        }
+      style: secondary
+      start: 15
+      end: 78

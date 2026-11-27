@@ -1,0 +1,57 @@
+id: require-blank-line-after-multiline-statement-rust
+valid:
+  - |
+    fn run(value: Option<u8>) -> u8 {
+    	let Some(value) = value else {
+    		return 0;
+    	};
+    
+    	if value > 10 {
+    		return 10;
+    	}
+    
+    	return value;
+    }
+  - |
+    fn status(result: Result<(), Error>) -> u16 {
+    	return match result {
+    		Ok(()) => 204,
+    		Err(Error::NotFound) => {
+    			log();
+    			404
+    		}
+    		Err(_) => 500,
+    	};
+    }
+  - |
+    fn run(connection: &PgPool) -> Result<User> {
+    	let user = User::find_by_id(connection, &id)
+    		.await?
+    		.ok_or_else(|| ApplicationError::NotFound("User"))?;
+    
+    	return Ok(user);
+    }
+invalid:
+  - |
+    fn run(value: u8) -> u8 {
+    	if value > 10 {
+    		return 10;
+    	}
+    	let doubled = value * 2;
+    
+    	return doubled;
+    }
+  - |
+    fn run(value: Option<u8>) -> u8 {
+    	let Some(value) = value else {
+    		return 0;
+    	};
+    	return value;
+    }
+  - |
+    fn run(connection: &PgPool) -> Result<User> {
+    	let user = User::find_by_id(connection, &id)
+    		.await?
+    		.ok_or_else(|| ApplicationError::NotFound("User"))?;
+    	return Ok(user);
+    }

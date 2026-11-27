@@ -1,0 +1,18 @@
+id: require-blank-line-between-documented-members-java
+valid:
+  - |
+    class Options {
+        /** Page width */
+        int width;
+    
+        /** Page height */
+        int height;
+    }
+invalid:
+  - |
+    class Options {
+        /** Page width */
+        int width;
+        /** Page height */
+        int height;
+    }

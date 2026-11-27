@@ -1,0 +1,27 @@
+id: prefer-early-continue-java
+language: java
+severity: warning
+message: 'The whole loop body sits inside one if'
+note: |
+  Invert the condition and continue, then write the rest of the loop body one level up.
+metadata:
+  rule: prefer-early-continue
+  category: control-flow
+rule:
+  kind: if_statement
+  not:
+    has:
+      field: alternative
+      any:
+        - kind: block
+        - kind: if_statement
+  has:
+    field: consequence
+    kind: block
+    has:
+      nthChild: 2
+  all:
+    - nthChild: 1
+    - nthChild: { position: 1, reverse: true }
+  inside:
+    matches: java-loop-body

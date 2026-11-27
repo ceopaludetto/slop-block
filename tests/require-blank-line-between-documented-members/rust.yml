@@ -1,0 +1,25 @@
+id: require-blank-line-between-documented-members-rust
+valid:
+  - |
+    pub struct Environment {
+    	/// Database URL
+    	pub database_url: String,
+    
+    	/// Port
+    	pub port: u16,
+    }
+  - |
+    pub struct Post {
+    	pub id: PostID,
+    	pub content: String,
+    	#[sqlx(rename = "authorID")]
+    	pub author_id: UserID,
+    }
+invalid:
+  - |
+    pub struct Environment {
+    	/// Database URL
+    	pub database_url: String,
+    	/// Port
+    	pub port: u16,
+    }

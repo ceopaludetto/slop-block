@@ -1,0 +1,38 @@
+id: require-blank-line-after-guard-dart
+snapshots:
+  "void run(Response response) {\n  if (response.parsedData == null) throw Exception(\"Failed to sign in\");\n  final user = response.parsedData!.signIn;\n}\n":
+    labels:
+    - source: if (response.parsedData == null) throw Exception("Failed to sign in");
+      style: primary
+      start: 32
+      end: 102
+    - source: final user = response.parsedData!.signIn;
+      style: secondary
+      start: 105
+      end: 146
+    - source: |-
+        {
+          if (response.parsedData == null) throw Exception("Failed to sign in");
+          final user = response.parsedData!.signIn;
+        }
+      style: secondary
+      start: 28
+      end: 148
+  "void run(int index) {\n  if (index < 0) return;\n  save(index);\n}\n":
+    labels:
+    - source: if (index < 0) return;
+      style: primary
+      start: 24
+      end: 46
+    - source: save(index);
+      style: secondary
+      start: 49
+      end: 61
+    - source: |-
+        {
+          if (index < 0) return;
+          save(index);
+        }
+      style: secondary
+      start: 20
+      end: 63

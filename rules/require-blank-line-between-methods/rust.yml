@@ -1,0 +1,14 @@
+id: require-blank-line-between-methods-rust
+language: rust
+severity: warning
+message: 'Separate the methods in this block with blank lines'
+note: |
+  In `impl`, `trait` and `mod` blocks, a multi-line member such as a method is followed by a blank line before the next member.
+  The report points at the block because the syntax tree has no blank lines; the check compares the indentation of each member with the block's closing brace.
+metadata:
+  rule: require-blank-line-between-methods
+  category: spacing
+rule:
+  any:
+    - kind: declaration_list
+  regex: '^\{[\s\S]*\n\t[)\]}]+;?[ \t]*\n\t[^\s)\]}][\s\S]*\n\}$|^\{[\s\S]*\n\t\t[)\]}]+;?[ \t]*\n\t\t[^\s)\]}][\s\S]*\n\t\}$|^\{[\s\S]*\n\t\t\t[)\]}]+;?[ \t]*\n\t\t\t[^\s)\]}][\s\S]*\n\t\t\}$|^\{[\s\S]*\n\t\t\t\t[)\]}]+;?[ \t]*\n\t\t\t\t[^\s)\]}][\s\S]*\n\t\t\t\}$|^\{[\s\S]*\n    [)\]}]+;?[ \t]*\n    [^\s)\]}][\s\S]*\n\}$|^\{[\s\S]*\n        [)\]}]+;?[ \t]*\n        [^\s)\]}][\s\S]*\n    \}$|^\{[\s\S]*\n            [)\]}]+;?[ \t]*\n            [^\s)\]}][\s\S]*\n        \}$|^\{[\s\S]*\n                [)\]}]+;?[ \t]*\n                [^\s)\]}][\s\S]*\n            \}$'

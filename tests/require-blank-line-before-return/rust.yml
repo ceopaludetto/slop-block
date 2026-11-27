@@ -1,0 +1,37 @@
+id: require-blank-line-before-return-rust
+valid:
+  - |
+    fn build() -> Settings {
+    	let host = host();
+    	let port = port();
+    
+    	return Settings { host, port };
+    }
+  - |
+    fn query(request: Request) -> Response {
+    	let query = request.into_inner();
+    
+    	return execute(query);
+    }
+  - |
+    fn status(result: Result<User, Error>) -> Result<User, Error> {
+    	return match result {
+    		Ok(user) => {
+    			notify(&user);
+    			return Ok(user);
+    		}
+    		Err(error) => Err(error),
+    	};
+    }
+invalid:
+  - |
+    fn build() -> Settings {
+    	let host = host();
+    	let port = port();
+    	return Settings { host, port };
+    }
+  - |
+    fn query(request: Request) -> Response {
+    	let query = request.into_inner();
+    	return execute(query);
+    }

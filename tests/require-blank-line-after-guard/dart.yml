@@ -1,0 +1,20 @@
+id: require-blank-line-after-guard-dart
+valid:
+  - |
+    void run(int index) {
+      final value = load();
+      if (index < 0) return;
+    
+      save(value);
+    }
+invalid:
+  - |
+    void run(int index) {
+      if (index < 0) return;
+      save(index);
+    }
+  - |
+    void run(Response response) {
+      if (response.parsedData == null) throw Exception("Failed to sign in");
+      final user = response.parsedData!.signIn;
+    }

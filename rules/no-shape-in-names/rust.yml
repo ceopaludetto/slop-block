@@ -1,0 +1,46 @@
+id: no-shape-in-names-rust
+language: rust
+severity: warning
+message: '$NAME contains the word shape'
+note: |
+  Name the thing after what it is, as in `User` or `UserInput`. Members owned by a library, such as Zod's `schema.shape`, are not checked.
+metadata:
+  rule: no-shape-in-names
+  category: naming
+rule:
+  pattern: $NAME
+  not:
+    inside:
+      kind: tuple_struct_pattern
+      field: type
+  any:
+    - kind: identifier
+      any:
+        - inside: { kind: let_declaration, field: pattern }
+        - inside: { kind: parameter, field: pattern }
+        - inside: { kind: closure_parameters }
+        - inside: { kind: for_expression, field: pattern }
+        - inside: { kind: let_condition, field: pattern }
+        - inside: { kind: match_pattern }
+        - inside: { kind: tuple_pattern }
+        - inside: { kind: tuple_struct_pattern }
+        - inside: { kind: field_pattern }
+        - inside: { kind: ref_pattern }
+        - inside: { kind: mut_pattern }
+        - inside: { kind: function_item, field: name }
+        - inside: { kind: function_signature_item, field: name }
+        - inside: { kind: enum_variant, field: name }
+    - kind: field_identifier
+      inside: { kind: field_declaration, field: name }
+    - kind: type_identifier
+      inside:
+        field: name
+        any:
+          - kind: struct_item
+          - kind: enum_item
+          - kind: trait_item
+          - kind: type_item
+          - kind: union_item
+constraints:
+  NAME:
+    regex: '(?i)shape'

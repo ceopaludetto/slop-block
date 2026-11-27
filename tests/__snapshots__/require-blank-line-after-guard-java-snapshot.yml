@@ -1,0 +1,20 @@
+id: require-blank-line-after-guard-java
+snapshots:
+  "class A {\n  void run(int index) {\n    if (index < 0) return;\n    save(index);\n  }\n}\n":
+    labels:
+    - source: if (index < 0) return;
+      style: primary
+      start: 38
+      end: 60
+    - source: save(index);
+      style: secondary
+      start: 65
+      end: 77
+    - source: |-
+        {
+            if (index < 0) return;
+            save(index);
+          }
+      style: secondary
+      start: 32
+      end: 81

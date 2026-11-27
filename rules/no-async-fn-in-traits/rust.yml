@@ -1,0 +1,17 @@
+id: no-async-fn-in-traits-rust
+language: rust
+severity: warning
+message: 'Declare this trait method as fn ... -> impl Future<Output = T>'
+note: |
+  Add `+ Send` when callers need it. Implementations can still use `async fn`.
+metadata:
+  rule: no-async-fn-in-traits
+  category: idioms
+rule:
+  kind: function_signature_item
+  has:
+    kind: function_modifiers
+    regex: '\basync\b'
+  inside:
+    kind: trait_item
+    stopBy: end

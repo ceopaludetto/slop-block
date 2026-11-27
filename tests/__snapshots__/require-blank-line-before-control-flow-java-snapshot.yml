@@ -1,0 +1,25 @@
+id: require-blank-line-before-control-flow-java
+snapshots:
+  "class A {\n  void run() {\n    int count = load();\n    if (count == 1) {\n      layout(count);\n    }\n  }\n}\n":
+    labels:
+    - source: |-
+        if (count == 1) {
+              layout(count);
+            }
+      style: primary
+      start: 53
+      end: 97
+    - source: int count = load();
+      style: secondary
+      start: 29
+      end: 48
+    - source: |-
+        {
+            int count = load();
+            if (count == 1) {
+              layout(count);
+            }
+          }
+      style: secondary
+      start: 23
+      end: 101

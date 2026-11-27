@@ -1,0 +1,21 @@
+id: require-blank-line-before-comment-dart
+snapshots:
+  "void run() {\n  final count = children.length;\n  // If there's only one item\n  layout(count);\n}\n":
+    labels:
+    - source: // If there's only one item
+      style: primary
+      start: 48
+      end: 75
+    - source: final count = children.length;
+      style: secondary
+      start: 15
+      end: 45
+    - source: |-
+        {
+          final count = children.length;
+          // If there's only one item
+          layout(count);
+        }
+      style: secondary
+      start: 11
+      end: 94

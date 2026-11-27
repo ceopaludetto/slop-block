@@ -1,0 +1,32 @@
+id: no-default-exports-typescript
+snapshots:
+  "const client = new ApolloClient({});\nexport default client;\n":
+    labels:
+    - source: export default client;
+      style: primary
+      start: 37
+      end: 59
+  "export default function Header() {}\n":
+    labels:
+    - source: export default function Header() {}
+      style: primary
+      start: 0
+      end: 35
+  "export { client as default };\n":
+    labels:
+    - source: export { client as default };
+      style: primary
+      start: 0
+      end: 29
+    - source: default
+      style: secondary
+      start: 19
+      end: 26
+    - source: client as default
+      style: secondary
+      start: 9
+      end: 26
+    - source: "{ client as default }"
+      style: secondary
+      start: 7
+      end: 28

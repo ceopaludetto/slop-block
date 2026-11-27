@@ -1,0 +1,21 @@
+id: prefer-function-components-typescript
+valid:
+  - |
+    export function Header(props: HeaderProps) {
+    	return <header {...props} />;
+    }
+  - |
+    const Card = memo(function Card(props: CardProps) {
+    	return <div {...props} />;
+    });
+  - |
+    const renderItem = (item: Item) => <Row item={item} />;
+  - |
+    const Labels = ["a", "b"].map((label) => label.toUpperCase());
+invalid:
+  - |
+    const Header = () => <header />;
+  - |
+    export const Card = (props: CardProps) => {
+    	return <div {...props} />;
+    };

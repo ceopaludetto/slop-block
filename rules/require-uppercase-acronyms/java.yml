@@ -1,0 +1,23 @@
+id: require-uppercase-acronyms-java
+language: java
+severity: warning
+message: 'Write the acronym in $NAME in capitals'
+note: |
+  Use names such as `UserID`, `ParseURL` and `GraphQL`.
+metadata:
+  rule: require-uppercase-acronyms
+  category: naming
+rule:
+  pattern: $NAME
+  kind: identifier
+  inside:
+    field: name
+    any:
+      - kind: class_declaration
+      - kind: interface_declaration
+      - kind: enum_declaration
+      - kind: record_declaration
+      - kind: method_declaration
+constraints:
+  NAME:
+    regex: '(Id|Url|Uri|Json|Http|Https|Sql|Jwt|Api|Html|Css|Xml|Csv|Tcp|Udp|Dns|Tls|Ssl|Oidc|Graphql|GraphQl|Sdl|Ip)([A-Z0-9]|$)'

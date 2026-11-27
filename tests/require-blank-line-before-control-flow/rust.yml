@@ -1,0 +1,36 @@
+id: require-blank-line-before-control-flow-rust
+valid:
+  - |
+    fn run() -> Result<()> {
+    	let user = load()?;
+    
+    	if user.email == email {
+    		return Err(Error::BadRequest);
+    	}
+    
+    	return Ok(());
+    }
+  - |
+    fn run() {
+    	// Comments above a block are handled by require-blank-line-before-comment
+    	if ready {
+    		start();
+    	}
+    }
+invalid:
+  - |
+    fn run() -> Result<()> {
+    	let relation = find()?;
+    	if relation.is_some() {
+    		return Err(Error::BadRequest);
+    	}
+    
+    	return Ok(());
+    }
+  - |
+    fn run(items: &[Item]) {
+    	let total = items.len();
+    	for item in items {
+    		process(item, total);
+    	}
+    }

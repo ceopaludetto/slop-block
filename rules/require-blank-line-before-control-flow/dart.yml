@@ -1,0 +1,31 @@
+id: require-blank-line-before-control-flow-dart
+language: dart
+severity: warning
+message: 'Leave a blank line before this block'
+note: |
+  A multi-line `if`, `for`, `while`, `do`, `switch`, `try` starts a new group, so it is separated from the statement above it, even when it checks the value declared on that line. One-line guards such as `if (index < 0) return;` may stay next to the line they check.
+  The syntax tree has no blank lines, so the check reads the text of the enclosing block. When that block has more than one such case, the report can land on a neighboring node.
+metadata:
+  rule: require-blank-line-before-control-flow
+  category: spacing
+ignores:
+  - "**/*.g.dart"
+  - "**/*.gr.dart"
+  - "**/*.freezed.dart"
+  - "**/__generated__/**"
+rule:
+  all:
+    - any:
+        - kind: if_statement
+        - kind: for_statement
+        - kind: while_statement
+        - kind: do_statement
+        - kind: switch_statement
+        - kind: try_statement
+    - regex: '^(if|for|while|do|switch|try)\b'
+    - regex: '\n'
+    - follows:
+        matches: dart-statement
+    - inside:
+        kind: block
+        regex: ';[ \t]*\n[ \t]*(if|for|while|do|switch|try)\b[^\n]*[{)][ \t]*\n'
