@@ -1,5 +1,5 @@
 /** The repository with the rule files and the README that explains how to install them. */
-export const repositoryURL = "https://github.com/ceopaludetto/slop-block";
+export const repositoryURL = "https://github.com/ceopaludetto/slopblock";
 
 export const languages = [
 	{ name: "rust", label: "Rust", highlight: "rust" },
