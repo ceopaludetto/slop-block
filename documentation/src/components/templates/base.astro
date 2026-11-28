@@ -58,7 +58,7 @@ const imageURL = new URL(`${pathname.match(/^\/rules\/[^/]+/)?.[0] ?? ""}/image.
 		<meta name="twitter:image" content={imageURL} />
 	</head>
 	<body class={slots.body()}>
-		<SiteHeader repositoryURL={repositoryURL} mainId="top">
+		<SiteHeader client:load repositoryURL={repositoryURL} mainId="top">
 			<ThemeToggle slot="actions" client:load />
 		</SiteHeader>
 		<main id="top" class={slots.main()}>

@@ -1,5 +1,5 @@
 /** The repository with the rule files and the README that explains how to install them. */
-export const repositoryURL = "https://github.com/ceopaludetto/ast-grep-rules";
+export const repositoryURL = "https://github.com/ceopaludetto/slop-block";
 
 export const languages = [
 	{ name: "rust", label: "Rust", highlight: "rust" },
@@ -85,6 +85,11 @@ export function getLanguage(name: LanguageName) {
 /** Splits Markdown-style inline code (`code`) out of a rule message or note. */
 export function splitInlineCode(text: string): TextSegment[] {
 	return text.split("`").map((part, index) => ({ code: index % 2 === 1, text: part }));
+}
+
+/** The rule file of one language on the repository's main branch. */
+export function ruleSourceURL(name: string, language: LanguageName): string {
+	return `${repositoryURL}/blob/main/rules/${name}/${language}.yml`;
 }
 
 /** A rule page's address. With `language`, the page opens on that language's variant. */

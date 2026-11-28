@@ -7,6 +7,7 @@ import { tv } from "tailwind-variants/lite";
 import GitHubIcon from "virtual:icons/devicon/github";
 
 import { IconLink } from "~/components/atoms/icon-link";
+import { Tooltip } from "~/components/molecules/tooltip";
 
 const classes = tv({
 	slots: {
@@ -29,7 +30,10 @@ type SiteHeaderProperties = HTMLArkProps<"header"> & {
 	actions?: JSX.Element;
 };
 
-/** The fixed bar at the top of every page: the skip link, the brand, the actions and the GitHub mark. */
+/**
+ * The fixed bar at the top of every page: the skip link, the brand, the actions and the GitHub mark
+ * with its tooltip. Hydrate it with `client:load` for the tooltip; islands in `actions` hydrate on their own.
+ */
 export function SiteHeader(properties: SiteHeaderProperties) {
 	const slots = classes();
 	const [local, rest] = splitProps(properties, [
@@ -49,9 +53,13 @@ export function SiteHeader(properties: SiteHeaderProperties) {
 				</a>
 				<div class={slots.actions()}>
 					{local.actions}
-					<IconLink href={local.repositoryURL} aria-label="Slop Block on GitHub">
-						<GitHubIcon width={22} height={22} aria-hidden="true" class={slots.repositoryIcon()} />
-					</IconLink>
+					<Tooltip content="View the source on GitHub">
+						{(triggerProperties) => (
+							<IconLink {...triggerProperties()} href={local.repositoryURL} aria-label="Slop Block on GitHub">
+								<GitHubIcon width={22} height={22} aria-hidden="true" class={slots.repositoryIcon()} />
+							</IconLink>
+						)}
+					</Tooltip>
 				</div>
 			</div>
 		</ark.header>

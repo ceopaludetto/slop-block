@@ -1,7 +1,7 @@
-import type { HTMLArkProps } from "@ark-ui/solid/factory";
+import type { TabsRootProps } from "@ark-ui/solid/tabs";
 import type { LanguageName } from "~/utilities/rules";
 
-import { ark } from "@ark-ui/solid/factory";
+import { Tabs } from "@ark-ui/solid/tabs";
 import { createEffect, createSignal, For, splitProps } from "solid-js";
 import { tv } from "tailwind-variants/lite";
 
@@ -18,6 +18,10 @@ const panels = [
 
 type PanelName = (typeof panels)[number]["id"];
 
+function isPanel(value: string): value is PanelName {
+	return panels.some((entry) => entry.id === value);
+}
+
 /** How many reported and accepted examples a language has. */
 export type ExampleCounts = Record<PanelName, number>;
 
@@ -25,27 +29,22 @@ const classes = tv({
 	slots: {
 		root: "flex w-full min-w-0 items-center justify-between gap-4 pr-2 pl-4",
 		tabs: "flex gap-5 self-stretch",
-		tab: "-mb-px flex cursor-pointer items-center gap-1.5 border-b-2 text-sm font-medium transition-colors",
+		tab: "-mb-px flex cursor-pointer items-center gap-1.5 border-b-2 border-transparent text-sm font-medium text-window-muted transition-colors hover:text-window-ink data-selected:border-window-ink data-selected:text-window-ink",
 		count: "font-normal text-window-muted tabular-nums",
-	},
-	variants: {
-		selected: {
-			true: { tab: "border-window-ink text-window-ink" },
-			false: { tab: "border-transparent text-window-muted hover:text-window-ink" },
-		},
 	},
 });
 
-type RuleExamplesControlsProperties = HTMLArkProps<"div"> & {
+type RuleExamplesControlsProperties = Omit<TabsRootProps, "value" | "onValueChange" | "ids"> & {
 	languages: LanguageName[];
 	counts: Record<string, ExampleCounts>;
 };
 
 /**
  * The bar above a rule's examples: the Reported and Accepted tabs and the language select. The page
- * renders every language's panels, each language in an element with `data-language` and each panel
- * with `data-panel`; this island shows the chosen pair and keeps the language in `?language=`.
- * Hydrate it with `client:load`.
+ * renders every language's panels as static HTML, each language in an element with `data-language` and
+ * each panel with `data-panel` and the ID `<panel>-<language>`. Ark UI's tabs render only the list here and
+ * point at those panels through `ids`; this island shows the chosen pair and keeps the language in
+ * `?language=`. Hydrate it with `client:load`.
  */
 export function RuleExamplesControls(properties: RuleExamplesControlsProperties) {
 	const [local, rest] = splitProps(properties, ["languages", "counts", "class"]);
@@ -61,47 +60,31 @@ export function RuleExamplesControls(properties: RuleExamplesControlsProperties)
 			element.hidden = element.dataset.panel !== panel();
 	});
 
-	function selectWithKeyboard(event: KeyboardEvent) {
-		if (event.key !== "ArrowLeft" && event.key !== "ArrowRight")
-			return;
-
-		const next = panel() === "reported"
-			? "accepted"
-			: "reported";
-
-		setPanel(next);
-		document.getElementById(`tab-${next}`)?.focus();
-	}
-
 	return (
-		<ark.div class={classes().root({ class: local.class })} {...rest}>
-			<div role="tablist" aria-label="Examples" class={classes().tabs()} onKeyDown={selectWithKeyboard}>
+		<Tabs.Root
+			class={classes().root({ class: local.class })}
+			{...rest}
+			value={panel()}
+			onValueChange={(details) => {
+				if (isPanel(details.value))
+					setPanel(details.value);
+			}}
+			// The panels stay outside the island, so the IDs match the ones the page gives them.
+			ids={{
+				trigger: (value) => `tab-${value}`,
+				content: (value) => `${value}-${language()}`,
+			}}
+		>
+			<Tabs.List aria-label="Examples" class={classes().tabs()}>
 				<For each={panels}>
-					{(entry) => {
-						const selected = () => panel() === entry.id;
-
-						return (
-							<button
-								type="button"
-								role="tab"
-								id={`tab-${entry.id}`}
-								aria-selected={selected()}
-								aria-controls={`${entry.id}-${language()}`}
-								tabIndex={selected()
-									? 0
-									: -1}
-								class={classes({
-									selected: selected(),
-								}).tab()}
-								onClick={() => setPanel(entry.id)}
-							>
-								{entry.label}
-								<span class={classes().count()}>{local.counts[language()]?.[entry.id] ?? 0}</span>
-							</button>
-						);
-					}}
+					{(entry) => (
+						<Tabs.Trigger value={entry.id} class={classes().tab()}>
+							{entry.label}
+							<span class={classes().count()}>{local.counts[language()]?.[entry.id] ?? 0}</span>
+						</Tabs.Trigger>
+					)}
 				</For>
-			</div>
+			</Tabs.List>
 			<SelectField
 				compact
 				label="Language"
@@ -117,6 +100,6 @@ export function RuleExamplesControls(properties: RuleExamplesControlsProperties)
 						: undefined,
 				})}
 			/>
-		</ark.div>
+		</Tabs.Root>
 	);
 }
