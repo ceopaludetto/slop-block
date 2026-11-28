@@ -30,8 +30,9 @@ const languageOptions: SelectOption[] = [
 
 const classes = tv({
 	slots: {
-		filters: "mt-12 grid gap-4 sm:grid-cols-3 lg:grid-cols-[minmax(0,1fr)_13rem_13rem_13rem] lg:items-end",
-		search: "sm:col-span-3 lg:col-span-1",
+		// One row from 1280px; below, the search takes its own row above the three selects.
+		filters: "mt-12 grid gap-4 sm:grid-cols-3 xl:grid-cols-[minmax(0,1fr)_13rem_13rem_13rem] xl:items-end",
+		search: "sm:col-span-3 xl:col-span-1",
 		// As tall as the clear link's tap target, so the row keeps its height when the link appears.
 		status: "mt-12 mb-1 flex min-h-11 items-center justify-between gap-4 text-sm",
 		count: "text-muted tabular-nums",
@@ -39,17 +40,23 @@ const classes = tv({
 		empty: "border-t border-line py-5 text-muted",
 		list: "border-t border-line",
 		item: "border-b border-line",
-		link: "group grid gap-x-6 gap-y-3 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,18rem)] sm:items-center",
+		// A phone shows two columns, the entry and the chevron; from 640px the category and languages take a column between them.
+		link: "group grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 py-5 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center",
 		summary: "min-w-0",
+		heading: "flex flex-wrap items-center gap-x-3 gap-y-1.5",
 		name: "font-mono text-xl font-medium tracking-normal [overflow-wrap:anywhere] group-hover:underline group-hover:underline-offset-4",
 		description: "mt-2 max-w-[62ch] leading-normal",
-		details: "flex items-center justify-between gap-4 text-sm text-muted",
-		category: "inline-flex items-center gap-1.5 font-medium text-ink",
-		languages: "mt-2 flex items-center gap-2",
+		// The badges sit beside the name from 640px and join the meta line on a phone.
+		headingBadges: "hidden items-center gap-1.5 sm:flex",
+		meta: "mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm sm:hidden",
+		badges: "flex items-center gap-1.5",
+		// From 1024px category and languages sit side by side in fixed widths, so they line up from row to row.
+		details: "hidden text-sm sm:grid sm:justify-items-end sm:gap-1.5 lg:grid-cols-[9.5rem_5.5rem] lg:items-center lg:justify-items-start lg:gap-4",
+		category: "inline-flex items-center gap-1.5 font-medium text-muted",
+		languages: "flex items-center gap-2",
 		language: "inline-flex",
 		languageLabel: "sr-only",
-		badges: "mt-2.5 flex flex-wrap items-center gap-1.5",
-		chevron: "transition-transform group-hover:translate-x-0.5",
+		chevron: "mt-1 text-muted transition-transform group-hover:translate-x-0.5 sm:mt-0",
 	},
 });
 
@@ -179,39 +186,57 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 			<Show when={rules().length > 0} fallback={<p class={slots.empty()}>No rule matches. Change the search or pick another category or language.</p>}>
 				<ul aria-label="Matching rules" class={slots.list()}>
 					<For each={rules()}>
-						{(rule) => (
-							<li class={slots.item()}>
-								<a href={ruleHref(rule.name, search().language)} class={slots.link()}>
-									<div class={slots.summary()}>
-										<h2 class={slots.name()}>{rule.name}</h2>
-										<p class={slots.description()}><InlineText text={rule.description} /></p>
-									</div>
-									<div class={slots.details()}>
-										<div>
-											<span class={slots.category()}>
-												<Dynamic component={getCategoryIcon(rule.category.id)} width={16} height={16} aria-hidden="true" />
-												{rule.category.label}
-											</span>
-											<ul aria-label="Languages" class={slots.languages()}>
-												<For each={rule.languages}>
-													{(name) => (
-														<li class={slots.language()} title={getLanguage(name).label}>
-															<Dynamic component={getLanguageIcon(name)} width={16} height={16} aria-hidden="true" />
-															<span class={slots.languageLabel()}>{getLanguage(name).label}</span>
-														</li>
-													)}
-												</For>
-											</ul>
-											<div class={slots.badges()}>
-												<For each={rule.severities}>{(severity) => <SeverityLabel severity={severity} size="small" />}</For>
-												<Show when={rule.fixable}><FixLabel size="small" /></Show>
+						{(rule) => {
+							const badges = () => (
+								<span class={slots.badges()}>
+									<For each={rule.severities}>{(severity) => <SeverityLabel severity={severity} size="small" />}</For>
+									<Show when={rule.fixable}><FixLabel size="small" /></Show>
+								</span>
+							);
+							const category = () => (
+								<span class={slots.category()}>
+									<Dynamic component={getCategoryIcon(rule.category.id)} width={16} height={16} aria-hidden="true" />
+									{rule.category.label}
+								</span>
+							);
+							const languages = () => (
+								<ul aria-label="Languages" class={slots.languages()}>
+									<For each={rule.languages}>
+										{(name) => (
+											<li class={slots.language()} title={getLanguage(name).label}>
+												<Dynamic component={getLanguageIcon(name)} width={16} height={16} aria-hidden="true" />
+												<span class={slots.languageLabel()}>{getLanguage(name).label}</span>
+											</li>
+										)}
+									</For>
+								</ul>
+							);
+
+							// The badges, category and languages render twice, once per layout; CSS shows one, and display: none keeps the other from screen readers.
+							return (
+								<li class={slots.item()}>
+									<a href={ruleHref(rule.name, search().language)} class={slots.link()}>
+										<div class={slots.summary()}>
+											<div class={slots.heading()}>
+												<h2 class={slots.name()}>{rule.name}</h2>
+												<div class={slots.headingBadges()}>{badges()}</div>
+											</div>
+											<p class={slots.description()}><InlineText text={rule.description} /></p>
+											<div class={slots.meta()}>
+												{badges()}
+												{category()}
+												{languages()}
 											</div>
 										</div>
+										<div class={slots.details()}>
+											{category()}
+											{languages()}
+										</div>
 										<ChevronRightIcon width={17} height={17} aria-hidden="true" class={slots.chevron()} />
-									</div>
-								</a>
-							</li>
-						)}
+									</a>
+								</li>
+							);
+						}}
 					</For>
 				</ul>
 			</Show>
