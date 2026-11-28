@@ -16,13 +16,16 @@ import { InlineText } from "~/components/atoms/inline-text";
 import { CodeWindow, CodeWindowFooter, CodeWindowHeader } from "~/components/molecules/code-window";
 import { RuleVariant } from "~/components/organisms/rule-variant";
 import { getSeverityIcon } from "~/utilities/icons";
-import { ruleSourceURL } from "~/utilities/rules";
+import { ruleHref, ruleSourceURL } from "~/utilities/rules";
 
 const classes = tv({
 	slots: {
 		top: "mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3",
-		breadcrumb: "flex flex-wrap items-center gap-2 text-sm text-muted",
-		breadcrumbLink: "inline-flex min-h-11 items-center gap-2 font-medium text-ink transition-colors hover:text-action",
+		breadcrumbList: "flex flex-wrap items-center gap-x-2 text-sm text-muted",
+		breadcrumbItem: "flex min-w-0 items-center gap-2",
+		breadcrumbLink: "inline-flex min-h-11 items-center gap-2 font-medium text-ink underline-offset-4 transition-colors hover:text-action hover:underline",
+		// The current page keeps a link, as the trail's last step, in a weight and colour of its own.
+		breadcrumbCurrent: "inline-flex min-h-11 items-center font-mono text-muted [overflow-wrap:anywhere] underline-offset-4 hover:underline",
 		heading: "flex flex-wrap items-center gap-x-4 gap-y-3",
 		// Trimmed to the cap height and the baseline, so the badges centre on the letters, not the line box.
 		name: "text-heading [overflow-wrap:anywhere] [text-box:trim-both_cap_alphabetic]",
@@ -60,15 +63,27 @@ export function RuleDetail(properties: RuleDetailProperties) {
 	return (
 		<ark.article {...rest}>
 			<div class={slots.top()}>
-				<nav aria-label="Breadcrumb" class={slots.breadcrumb()}>
-					<a class={slots.breadcrumbLink()} href="/">
-						<ArrowLeftIcon width={16} height={16} aria-hidden="true" />
-						Rule catalog
-					</a>
-					<ChevronRightIcon width={14} height={14} aria-hidden="true" />
-					<a class={slots.breadcrumbLink()} href={`/?category=${local.rule.category.id}`}>
-						{local.rule.category.label}
-					</a>
+				<nav aria-label="Breadcrumbs">
+					<ol class={slots.breadcrumbList()}>
+						<li class={slots.breadcrumbItem()}>
+							<a class={slots.breadcrumbLink()} href="/">
+								<ArrowLeftIcon width={16} height={16} aria-hidden="true" />
+								Rule catalog
+							</a>
+						</li>
+						<li class={slots.breadcrumbItem()}>
+							<ChevronRightIcon width={14} height={14} aria-hidden="true" />
+							<a class={slots.breadcrumbLink()} href={`/?category=${local.rule.category.id}`}>
+								{local.rule.category.label}
+							</a>
+						</li>
+						<li class={slots.breadcrumbItem()}>
+							<ChevronRightIcon width={14} height={14} aria-hidden="true" />
+							<a class={slots.breadcrumbCurrent()} href={ruleHref(local.rule.name)} aria-current="page">
+								{local.rule.name}
+							</a>
+						</li>
+					</ol>
 				</nav>
 				<For each={local.variants}>
 					{(variant, index) => (
@@ -117,7 +132,7 @@ export function RuleDetail(properties: RuleDetailProperties) {
 				{(variant, index) => (
 					<Show when={variant.note}>
 						{(note) => (
-							<section data-language={variant.language} hidden={perLanguage(index())} aria-label="How to fix" class={slots.note()}>
+							<section data-language={variant.language} hidden={perLanguage(index())} class={slots.note()}>
 								<h2 class={slots.noteTitle()}>How to fix</h2>
 								<For each={note().split("\n").filter((line) => line.trim() !== "")}>
 									{(paragraph) => <p class={slots.noteParagraph()}><InlineText text={paragraph} /></p>}

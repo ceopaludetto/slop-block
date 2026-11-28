@@ -13,22 +13,25 @@ const classes = tv({
 });
 
 type TooltipProperties = Omit<TooltipRootProps, "children"> & {
-	/** The text shown on hover and focus. It describes the trigger; it does not name it. */
+	/**
+	 * The text shown on hover and focus. Make it the trigger's accessible name, as an icon button's
+	 * tooltip usually is, so screen readers do not read it twice.
+	 */
 	content: JSX.Element;
 	/** Renders the trigger with the properties it is given, as Ark UI's `asChild` does. */
 	children: NonNullable<TooltipTriggerProps["asChild"]>;
 };
 
 /**
- * An Ark UI tooltip under its trigger. Every other property goes to `Tooltip.Root`. A tooltip only
- * opens in a hydrated island.
+ * An Ark UI tooltip under its trigger. It stays open while the pointer moves onto it and closes on
+ * Escape (WCAG 1.4.13). Every other property goes to `Tooltip.Root`. A tooltip only opens in a hydrated island.
  */
 export function Tooltip(properties: TooltipProperties) {
 	const slots = classes();
 	const [local, rest] = splitProps(properties, ["content", "children"]);
 
 	return (
-		<ArkTooltip.Root openDelay={300} closeDelay={100} positioning={{ placement: "bottom" }} {...rest}>
+		<ArkTooltip.Root interactive openDelay={300} closeDelay={100} positioning={{ placement: "bottom" }} {...rest}>
 			<ArkTooltip.Trigger asChild={local.children} />
 			<ArkTooltip.Positioner class={slots.positioner()}>
 				<ArkTooltip.Content class={slots.content()}>{local.content}</ArkTooltip.Content>

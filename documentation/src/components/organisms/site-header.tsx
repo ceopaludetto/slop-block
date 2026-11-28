@@ -11,11 +11,12 @@ import { Tooltip } from "~/components/molecules/tooltip";
 
 const classes = tv({
 	slots: {
-		root: "fixed inset-x-0 top-0 z-50 h-[72px] border-b border-line bg-ground",
-		content: "content-width flex h-full items-center gap-8",
+		// Sticky with a minimum height, so the bar grows with the reader's text size instead of clipping it.
+		root: "sticky top-0 z-50 border-b border-line bg-ground",
+		content: "content-width flex min-h-18 items-center gap-8 py-2",
 		skip: "sr-only rounded-full bg-action px-4 py-2 text-action-ink focus:not-sr-only focus:absolute focus:top-4 focus:left-4",
 		brand: "flex shrink-0 items-center gap-2.5 font-display text-2xl tracking-display",
-		brandMark: "inline-grid size-[22px] place-items-center rounded-sm bg-action font-display text-[14px] leading-none text-action-ink",
+		brandMark: "inline-grid size-[1.375rem] place-items-center rounded-sm bg-action font-display text-sm leading-none text-action-ink",
 		actions: "ml-auto flex items-center gap-2",
 		// Devicon draws the mark in a fixed near-black, so the group takes the text colour to follow the theme.
 		repositoryIcon: "[&_g]:fill-current",
@@ -55,7 +56,7 @@ export function SiteHeader(properties: SiteHeaderProperties) {
 					{local.actions}
 					<Tooltip content="View the source on GitHub">
 						{(triggerProperties) => (
-							<IconLink {...triggerProperties()} href={local.repositoryURL} aria-label="Slop Block on GitHub">
+							<IconLink {...triggerProperties()} href={local.repositoryURL} aria-label="View the source on GitHub">
 								<GitHubIcon width={22} height={22} aria-hidden="true" class={slots.repositoryIcon()} />
 							</IconLink>
 						)}

@@ -12,8 +12,8 @@ export const classes = tv({
 });
 
 type IconButtonProperties = HTMLArkProps<"button"> & {
-	/** The accessible name, which the icon alone does not give. */
-	"aria-label": string;
+	/** The accessible name, which the icon alone does not give. Visually hidden text in the children works too. */
+	"aria-label"?: string;
 };
 
 /** A button that shows only an icon, passed as its children. */

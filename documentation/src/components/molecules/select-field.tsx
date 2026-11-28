@@ -33,7 +33,7 @@ const classes = tv({
 		icon: "shrink-0",
 		indicator: "text-muted",
 		positioner: "z-[60]",
-		content: "max-h-72 overflow-y-auto rounded-md border border-line bg-ground p-1.5 text-sm text-ink shadow-[0_12px_32px_-12px_rgb(0_0_0/0.3)] [scrollbar-width:thin] focus-visible:outline-line-strong",
+		content: "max-h-72 overflow-y-auto rounded-md border border-line bg-ground p-1.5 text-sm text-ink shadow-[0_12px_32px_-12px_rgb(0_0_0/0.3)] focus-visible:outline-line-strong",
 		item: "flex min-h-10 cursor-pointer items-center justify-between gap-3 rounded-sm px-2.5 data-highlighted:bg-ink/7 data-[state=checked]:font-medium data-[state=checked]:text-action",
 	},
 	// tailwind-variants/lite joins classes without merging them, so each variant sets the classes the other one leaves out.

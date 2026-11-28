@@ -6,8 +6,8 @@ import { splitProps } from "solid-js";
 import { classes as iconButtonClasses } from "~/components/atoms/icon-button";
 
 type IconLinkProperties = HTMLArkProps<"a"> & {
-	/** The accessible name, which the icon alone does not give. */
-	"aria-label": string;
+	/** The accessible name, which the icon alone does not give. Visually hidden text in the children works too. */
+	"aria-label"?: string;
 };
 
 /** A link that shows only an icon, passed as its children, with the look of an icon button. */
