@@ -108,7 +108,7 @@ bun run lint
 bun run build
 ```
 
-The CI workflow (`.github/workflows/ci.yml`) installs ast-grep 0.51.3 and runs `ast-grep test` on pull requests to `main`. Update the pinned version there when the rules need a newer ast-grep.
+The CI workflow (`.github/workflows/ci.yml`) runs on every pull request, including the upper layers of a stack. The `test` job installs ast-grep 0.51.3 and runs `ast-grep test`. The `documentation` job installs Bun 1.4.2 and the site's dependencies from `bun.lock`, then runs `bun run check`, `bun run lint`, `ast-grep scan --error src` and `bun run build` in `documentation/`. Update the pinned versions there when the rules or the site need newer ones.
 
 ## Documentation site
 
