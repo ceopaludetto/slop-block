@@ -1,0 +1,65 @@
+id: no-inline-properties-type-typescript
+language: tsx
+severity: warning
+message: 'Move the inline properties type of $NAME into a named type'
+note: |
+  Declare the object type with `type` next to the component and annotate the parameter with it: `type TextLinkProperties = { href: string }` and `function TextLink(properties: TextLinkProperties)`. The rule does not check the alias name.
+  This applies to destructured parameters and to object literals inside intersections, unions and type arguments, as in `Base & { extra: string }`; move the whole type into the alias. Generic components declare a generic alias, as in `type ListProperties<T> = { items: T[] }`.
+  The rule checks functions with an upper-case name that contain JSX. It skips overload signatures and arrow functions passed to a call, such as `memo((properties) => ...)`.
+metadata:
+  rule: no-inline-properties-type
+  category: types
+  description: 'Declare component properties as a named type. Do not write an object type literal in the parameter.'
+ignores:
+  - "**/*.d.ts"
+utils:
+  component:
+    has:
+      stopBy: end
+      any:
+        - kind: jsx_element
+        - kind: jsx_self_closing_element
+    any:
+      - any:
+          - kind: function_declaration
+          - kind: function_expression
+        has:
+          field: name
+          pattern: $NAME
+      - any:
+          - kind: arrow_function
+          - kind: function_expression
+        inside:
+          kind: variable_declarator
+          has:
+            field: name
+            pattern: $NAME
+  component-parameter-type:
+    any:
+      - inside:
+          kind: type_annotation
+          inside:
+            any:
+              - kind: required_parameter
+              - kind: optional_parameter
+            inside:
+              kind: formal_parameters
+              inside:
+                matches: component
+      - inside:
+          any:
+            - kind: intersection_type
+            - kind: union_type
+            - kind: parenthesized_type
+          matches: component-parameter-type
+      - inside:
+          kind: type_arguments
+          inside:
+            kind: generic_type
+            matches: component-parameter-type
+rule:
+  kind: object_type
+  matches: component-parameter-type
+constraints:
+  NAME:
+    regex: '^[A-Z]'
