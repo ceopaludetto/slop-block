@@ -1,0 +1,41 @@
+# The rule categories. `order` places them in the catalog's category select, in the order of AGENTS.md
+# and the README table. Each rule file names one of these IDs in `metadata.category`.
+- id: control-flow
+  label: Control flow
+  order: 1
+
+- id: error-handling
+  label: Error handling
+  order: 2
+
+- id: spacing
+  label: Spacing
+  order: 3
+
+- id: organization
+  label: Organization
+  order: 4
+
+- id: naming
+  label: Naming
+  order: 5
+
+- id: types
+  label: Types
+  order: 6
+
+- id: idioms
+  label: Idioms
+  order: 7
+
+- id: comments
+  label: Comments
+  order: 8
+
+- id: logging
+  label: Logging
+  order: 9
+
+- id: performance
+  label: Performance
+  order: 10

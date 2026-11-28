@@ -6,16 +6,26 @@ The rules cover Rust, TypeScript, Dart and Java. Some TypeScript rules are synta
 
 ## Usage
 
+Install ast-grep and clone the rules:
+
+```sh
+brew install ast-grep
+export SLOP_BLOCK="$HOME/slop-block"
+git clone https://github.com/ceopaludetto/ast-grep-rules.git "$SLOP_BLOCK"
+```
+
+`SLOP_BLOCK` can be any path. Add the export to your shell profile to keep it in new shells.
+
 Run these commands from the root of the project you want to check.
 
 ```sh
-ast-grep scan -c ~/Developer/AST/sgconfig.yml
+ast-grep scan -c "$SLOP_BLOCK/sgconfig.yml"
 ```
 
 Apply available fixes with:
 
 ```sh
-ast-grep scan -c ~/Developer/AST/sgconfig.yml --update-all
+ast-grep scan -c "$SLOP_BLOCK/sgconfig.yml" --update-all
 ```
 
 Only `require-explicit-return` and `no-single-statement-braces` have fixes. Review the diff after applying them.
@@ -23,8 +33,8 @@ Only `require-explicit-return` and `no-single-statement-braces` have fixes. Revi
 To check one concept or disable a rule for a project:
 
 ```sh
-ast-grep scan -c ~/Developer/AST/sgconfig.yml --filter '^no-else'
-ast-grep scan -c ~/Developer/AST/sgconfig.yml --off=no-debug-output-rust
+ast-grep scan -c "$SLOP_BLOCK/sgconfig.yml" --filter '^no-else'
+ast-grep scan -c "$SLOP_BLOCK/sgconfig.yml" --off=no-debug-output-rust
 ```
 
 A single finding can be suppressed with a comment on the line above it:
@@ -115,7 +125,7 @@ The category groups rules by what they check: `control-flow`, `error-handling`, 
 
 ## Documentation
 
-`documentation/` contains the usage guide and rule catalog. Each rule page shows the examples in `tests/`, the diagnostic from `rules/` and the fixed output from the snapshots when available.
+`documentation/` is an Astro site whose home page is the rule catalog. Each rule page shows the examples in `tests/`, the diagnostic from `rules/` and the fixed output from the snapshots when available.
 
 ```sh
 cd documentation
@@ -123,7 +133,7 @@ bun install
 bun run dev
 ```
 
-`bun run build` prerenders the guide, catalog and every rule page. Publish `documentation/dist/client/` as the root of a static site. The host must serve directory indexes; it does not need to run a server bundle. The filters, language selector and copy buttons use JavaScript.
+`bun run build` prerenders the catalog, every rule page and their Open Graph images. Publish `documentation/dist/` as the root of a static site and set `SITE_URL` to its origin during the build, so the image URLs are absolute. The host must serve directory indexes; it does not need to run a server. The filters, the language selector and the theme toggle use JavaScript.
 
 ## Development
 

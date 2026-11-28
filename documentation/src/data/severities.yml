@@ -1,0 +1,16 @@
+# The severities a rule file can set. `label` is the badge text on rule pages and `tone` its colour.
+- id: error
+  label: Error
+  tone: danger
+
+- id: warning
+  label: Warning
+  tone: caution
+
+- id: info
+  label: Info
+  tone: information
+
+- id: hint
+  label: Hint
+  tone: information

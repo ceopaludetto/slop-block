@@ -1,0 +1,31 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+
+import { CopyButton } from "~/components/atoms/copy-button";
+import { RuleDetail } from "~/components/organisms/rule-detail";
+import { RuleExamplesControls } from "~/components/organisms/rule-examples-controls";
+import Base from "~/components/templates/base.astro";
+import { getRulePaths, getVariants } from "~/utilities/catalog";
+import { splitInlineCode } from "~/utilities/rules";
+
+export const getStaticPaths = getRulePaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { rule } = Astro.props;
+const variants = await getVariants(rule.name);
+const counts = Object.fromEntries(variants.map((variant) => [
+	variant.language,
+	{ reported: variant.reported.length, accepted: variant.accepted.length },
+]));
+
+// Link previews show plain text, so the backticks of inline code are dropped.
+const description = splitInlineCode(rule.description).map((segment) => segment.text).join("");
+---
+
+<Base title={`${rule.name} · Slop Block`} description={description}>
+	<RuleDetail rule={rule} variants={variants}>
+		<RuleExamplesControls slot="controls" client:load languages={rule.languages} counts={counts} />
+		<CopyButton slot="copy" client:visible label="Copy the ignore comment" target="[data-ignore]" />
+	</RuleDetail>
+</Base>

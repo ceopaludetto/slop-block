@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+/* The dark grade comes only from the header's toggle, which sets data-theme on <html>. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+	/* The <Font /> components in base.astro define these variables with their fallbacks (astro.config.ts). */
+	--font-sans: var(--font-funnel-sans);
+	--font-display: var(--font-funnel-display);
+	--font-mono: var(--font-dm-mono);
+
+	--text-heading: clamp(2.25rem, 4vw, 3.5rem);
+	--text-heading--line-height: 1.08;
+	--text-lead: 1.25rem;
+	--text-lead--line-height: 1.55;
+
+	--tracking-display: -0.03em;
+
+	--shadow-window: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.28);
+}
+
+@theme inline {
+	--color-ground: var(--ground);
+	--color-surface: var(--surface);
+	--color-ink: var(--ink);
+	--color-muted: var(--muted);
+	--color-line: var(--line);
+	--color-line-strong: var(--line-strong);
+	--color-action: var(--action);
+	--color-action-ink: var(--action-ink);
+
+	--color-window: var(--window);
+	--color-window-bar: var(--window-bar);
+	--color-window-line: var(--window-line);
+	--color-window-ink: var(--window-ink);
+	--color-window-muted: var(--window-muted);
+
+	--color-positive: var(--positive);
+	--color-caution: var(--caution);
+	--color-danger: var(--danger);
+	--color-information: var(--information);
+	--color-positive-tint: var(--positive-tint);
+	--color-caution-tint: var(--caution-tint);
+	--color-danger-tint: var(--danger-tint);
+	--color-information-tint: var(--information-tint);
+}
+
+/*
+	The palette. Code windows carry their own colours (--window-*) so their text never inherits the
+	ink of the panel they sit on. The Shiki css-variables theme on the rule pages reads the --syntax-*
+	colours, which follow the theme through the variables they point at.
+*/
+:root {
+	color-scheme: light;
+
+	--ground: #eef0f3;
+	--surface: #e2e5ea;
+	--ink: #0b0c0e;
+	--muted: #5d6470;
+	--line: rgb(11 12 14 / 0.12);
+	--line-strong: rgb(11 12 14 / 0.24);
+	--action: #1f2de6;
+	--action-ink: #ffffff;
+
+	--window: #ffffff;
+	--window-bar: #f5f6f8;
+	--window-line: #e1e4e9;
+	--window-ink: #16181a;
+	--window-muted: #5d6470;
+
+	--positive: #1f6b45;
+	--caution: #8a4a12;
+	--danger: #a32a3c;
+	--information: #1f2de6;
+	--positive-tint: #e6f4ec;
+	--caution-tint: #fbf1e6;
+	--danger-tint: #fbe9ec;
+	--information-tint: #eceefd;
+
+	--syntax-foreground: var(--window-ink);
+	--syntax-background: transparent;
+	--syntax-token-constant: var(--caution);
+	--syntax-token-string: var(--positive);
+	--syntax-token-comment: var(--window-muted);
+	--syntax-token-keyword: var(--information);
+	--syntax-token-parameter: var(--window-ink);
+	--syntax-token-function: var(--danger);
+	--syntax-token-string-expression: var(--positive);
+	--syntax-token-punctuation: var(--window-muted);
+	--syntax-token-link: var(--information);
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+
+	--ground: #0b0c0e;
+	--surface: #17181a;
+	--ink: #eef0f3;
+	--muted: #a2a6ad;
+	--line: rgb(238 240 243 / 0.12);
+	--line-strong: rgb(238 240 243 / 0.26);
+	--action: #78a9ff;
+	--action-ink: #0b0c0e;
+
+	--window: #17181a;
+	--window-bar: #1e2023;
+	--window-line: #2c2e33;
+	--window-ink: #eef0f3;
+	--window-muted: #a2a6ad;
+
+	--positive: #8fd6aa;
+	--caution: #f0bd8a;
+	--danger: #f4a2ae;
+	--information: #9fc0ff;
+	--positive-tint: #15271d;
+	--caution-tint: #2b2016;
+	--danger-tint: #301a1f;
+	--information-tint: #191f33;
+}
+
+/* 1280px of content: 80px side margins on a desktop, 40px on a tablet and 24px on a phone. */
+@utility content-width {
+	width: 100%;
+	max-width: 1440px;
+	margin-inline: auto;
+	padding-inline: 24px;
+
+	@media (width >= 40rem) {
+		padding-inline: 40px;
+	}
+
+	@media (width >= 64rem) {
+		padding-inline: 80px;
+	}
+}
+
+@layer base {
+	html {
+		scroll-padding-top: 72px;
+		background: var(--ground);
+		color: var(--ink);
+		-webkit-font-smoothing: antialiased;
+	}
+
+	body {
+		display: flex;
+		flex-direction: column;
+		min-height: 100svh;
+		background: var(--ground);
+		color: var(--ink);
+	}
+
+	h1,
+	h2 {
+		font-family: var(--font-display);
+		font-weight: 400;
+		letter-spacing: var(--tracking-display);
+		text-wrap: balance;
+	}
+
+	/* Ligatures would show !== or -> as single glyphs; examples must show the characters a reader types. */
+	code,
+	pre,
+	kbd {
+		font-variant-ligatures: none;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--action);
+		outline-offset: 2px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		::before,
+		::after {
+			animation-duration: 1ms !important;
+			animation-delay: 0ms !important;
+			transition-duration: 1ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}
+
+/*
+	Shiki's css-variables output on the rule pages: the HTML comes from the server (src/utilities/highlight.ts).
+	Every line is a block with its number in data-line, drawn as a gutter. A message sits at the end of
+	its line. Its colour is the severity's tone, set with data-tone on the language's examples.
+*/
+@layer components {
+	[data-tone="danger"] {
+		--tone: var(--danger);
+		--tone-tint: var(--danger-tint);
+	}
+
+	[data-tone="caution"] {
+		--tone: var(--caution);
+		--tone-tint: var(--caution-tint);
+	}
+
+	[data-tone="information"] {
+		--tone: var(--information);
+		--tone-tint: var(--information-tint);
+	}
+
+	.shiki {
+		--gutter: 3.5rem;
+
+		margin: 0;
+		overflow-x: auto;
+		padding-block: 12px;
+		background: transparent !important;
+		font: 400 13px/1.65 var(--font-mono);
+		/* Matches tabWidth in src/utilities/examples.ts, which lines the messages up. */
+		tab-size: 2;
+		scrollbar-width: thin;
+	}
+
+	.shiki code {
+		display: block;
+		width: max-content;
+		min-width: 100%;
+	}
+
+	/* The number sits in the line's padding, so tab stops count from the code's first column. */
+	.shiki .line {
+		position: relative;
+		display: block;
+		min-height: 1lh;
+		padding-inline: var(--gutter) 16px;
+	}
+
+	.shiki .line::before {
+		content: attr(data-line);
+		position: absolute;
+		left: 0;
+		width: var(--gutter);
+		padding-right: 16px;
+		text-align: right;
+		color: var(--window-muted);
+		opacity: 0.7;
+	}
+
+	.shiki .line-reported {
+		background: var(--tone-tint);
+	}
+
+	.shiki .line-reported::before {
+		color: var(--tone);
+		opacity: 1;
+	}
+
+	/* The message trails its line, as an editor shows a diagnostic, so it never adds a row. Every
+	   message of a panel starts in one column: --offset is the space from the end of its line. */
+	/* An inline block, so a reported range that covers the whole line does not underline it. */
+	.shiki .line-message {
+		display: inline-block;
+		margin-left: calc(var(--offset, 4) * 1ch);
+		color: var(--tone);
+		user-select: none;
+	}
+
+	.shiki .line-deleted {
+		background: var(--danger-tint);
+	}
+
+	.shiki .line-deleted::before {
+		content: attr(data-line) " −";
+		color: var(--danger);
+		opacity: 1;
+	}
+
+	.shiki .line-added {
+		background: var(--positive-tint);
+	}
+
+	.shiki .line-added::before {
+		content: attr(data-line) " +";
+		color: var(--positive);
+		opacity: 1;
+	}
+
+	[data-panel="accepted"] .shiki .line::before {
+		color: var(--positive);
+		opacity: 1;
+	}
+
+	.reported-range {
+		text-decoration: underline wavy var(--tone);
+		text-decoration-skip-ink: none;
+		text-underline-offset: 0.25em;
+	}
+}
