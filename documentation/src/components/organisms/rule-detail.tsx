@@ -5,24 +5,30 @@ import type { JSX } from "solid-js";
 import { ark } from "@ark-ui/solid/factory";
 import { For, Show, splitProps } from "solid-js";
 import { tv } from "tailwind-variants/lite";
+import GitHubIcon from "virtual:icons/devicon/github";
 import ArrowLeftIcon from "virtual:icons/reicon/arrow-left";
 import ChevronRightIcon from "virtual:icons/reicon/chevron-right";
 import WandIcon from "virtual:icons/reicon/wand";
 
 import { Badge } from "~/components/atoms/badge";
+import { ButtonLink } from "~/components/atoms/button-link";
 import { InlineText } from "~/components/atoms/inline-text";
 import { CodeWindow, CodeWindowFooter, CodeWindowHeader } from "~/components/molecules/code-window";
 import { RuleVariant } from "~/components/organisms/rule-variant";
 import { getSeverityIcon } from "~/utilities/icons";
+import { ruleSourceURL } from "~/utilities/rules";
 
 const classes = tv({
 	slots: {
-		breadcrumb: "mb-8 flex flex-wrap items-center gap-2 text-sm text-muted",
+		top: "mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3",
+		breadcrumb: "flex flex-wrap items-center gap-2 text-sm text-muted",
 		breadcrumbLink: "inline-flex min-h-11 items-center gap-2 font-medium text-ink transition-colors hover:text-action",
 		heading: "flex flex-wrap items-center gap-x-4 gap-y-3",
 		// Trimmed to the cap height and the baseline, so the badges centre on the letters, not the line box.
 		name: "text-heading [overflow-wrap:anywhere] [text-box:trim-both_cap_alphabetic]",
 		badges: "flex flex-wrap items-center gap-2",
+		// Devicon draws the mark in a fixed near-black, so the group takes the text colour to follow the theme.
+		sourceIcon: "[&_g]:fill-current",
 		description: "mt-6 max-w-[62ch] text-lead text-muted",
 		examples: "mt-10",
 		ignore: "min-w-0 truncate font-mono",
@@ -42,7 +48,7 @@ type RuleDetailProperties = HTMLArkProps<"article"> & {
 };
 
 /**
- * A rule page's article: the breadcrumb, the name with the severity of the language on show, the
+ * A rule page's article: the breadcrumb and the link to the rule file on GitHub, the name with the severity of the language on show, the
  * description, the examples window and the rule's note. Every per-language part is rendered for each
  * language in an element with `data-language`, all but the first hidden.
  */
@@ -53,16 +59,26 @@ export function RuleDetail(properties: RuleDetailProperties) {
 
 	return (
 		<ark.article {...rest}>
-			<nav aria-label="Breadcrumb" class={slots.breadcrumb()}>
-				<a class={slots.breadcrumbLink()} href="/">
-					<ArrowLeftIcon width={16} height={16} aria-hidden="true" />
-					Rule catalog
-				</a>
-				<ChevronRightIcon width={14} height={14} aria-hidden="true" />
-				<a class={slots.breadcrumbLink()} href={`/?category=${local.rule.category.id}`}>
-					{local.rule.category.label}
-				</a>
-			</nav>
+			<div class={slots.top()}>
+				<nav aria-label="Breadcrumb" class={slots.breadcrumb()}>
+					<a class={slots.breadcrumbLink()} href="/">
+						<ArrowLeftIcon width={16} height={16} aria-hidden="true" />
+						Rule catalog
+					</a>
+					<ChevronRightIcon width={14} height={14} aria-hidden="true" />
+					<a class={slots.breadcrumbLink()} href={`/?category=${local.rule.category.id}`}>
+						{local.rule.category.label}
+					</a>
+				</nav>
+				<For each={local.variants}>
+					{(variant, index) => (
+						<ButtonLink data-language={variant.language} hidden={perLanguage(index())} href={ruleSourceURL(local.rule.name, variant.language)}>
+							<GitHubIcon width={16} height={16} aria-hidden="true" class={slots.sourceIcon()} />
+							View on GitHub
+						</ButtonLink>
+					)}
+				</For>
+			</div>
 			<div class={slots.heading()}>
 				<h1 class={slots.name()}>{local.rule.name}</h1>
 				<For each={local.variants}>

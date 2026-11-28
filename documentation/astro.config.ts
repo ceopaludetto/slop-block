@@ -1,5 +1,3 @@
-import process from "node:process";
-
 import sitemap from "@astrojs/sitemap";
 import solid from "@astrojs/solid-js";
 import tailwind from "@tailwindcss/vite";
@@ -7,9 +5,8 @@ import { defineConfig, fontProviders } from "astro/config";
 import icons from "unplugin-icons/vite";
 
 export default defineConfig({
-	// Absolute URLs (og:url, og:image, the sitemap, robots.txt and llms.txt) take their origin from here. Set SITE_URL to the deployed
-	// origin, such as https://slop-block.dev, in the environment of `astro build`.
-	site: process.env.SITE_URL ?? "http://localhost:4321",
+	// Absolute URLs (og:url, og:image, the sitemap, robots.txt and llms.txt) take their origin from here.
+	site: "https://slopblock.dev",
 	output: "static",
 	integrations: [
 		solid(),
