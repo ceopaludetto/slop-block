@@ -1,9 +1,10 @@
 import { tv } from "tailwind-variants/lite";
 import GitHubIcon from "virtual:icons/devicon/github";
 
-const classes = tv({
+/** The header buttons' look, which the theme toggle shares. */
+export const classes = tv({
 	slots: {
-		root: "inline-grid size-11 place-items-center rounded-full text-ink transition-colors hover:text-action",
+		root: "inline-grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-ink transition-colors hover:text-action",
 		// Devicon draws the mark in a fixed near-black, so the group takes the text colour to follow the theme.
 		icon: "[&_g]:fill-current",
 	},
