@@ -1,0 +1,152 @@
+import type { SelectOption } from "~/components/molecules/select-field";
+import type { Category, RuleSummary } from "~/utilities/rules";
+
+import { createMemo, For, Show } from "solid-js";
+import { Dynamic } from "solid-js/web";
+import { tv } from "tailwind-variants/lite";
+import ChevronRightIcon from "virtual:icons/reicon/chevron-right";
+import CodeIcon from "virtual:icons/reicon/code";
+import GridIcon from "virtual:icons/reicon/grid";
+
+import { InlineText } from "~/components/atoms/inline-text";
+import { classes as textLinkClasses } from "~/components/atoms/text-link";
+import { SelectField } from "~/components/molecules/select-field";
+import { getCategoryIcon, getLanguageIcon } from "~/utilities/icons";
+import { getLanguage, isLanguage, languages, ruleHref } from "~/utilities/rules";
+import { isCategory, useRuleSearch } from "~/utilities/search";
+
+const languageOptions: SelectOption[] = [
+	{ value: "all", label: "All languages", icon: CodeIcon },
+	...languages.map((language) => ({
+		value: language.name,
+		label: language.label,
+		icon: getLanguageIcon(language.name),
+	})),
+];
+
+const classes = tv({
+	slots: {
+		filters: "mt-12 grid gap-4 sm:grid-cols-[minmax(0,15rem)_minmax(0,15rem)_1fr] sm:items-end",
+		clear: "justify-self-start text-sm",
+		count: "mt-12 mb-3 text-sm text-muted tabular-nums",
+		empty: "border-t border-line py-5 text-muted",
+		list: "border-t border-line",
+		item: "border-b border-line",
+		link: "group grid gap-x-6 gap-y-3 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,18rem)] sm:items-center",
+		summary: "min-w-0",
+		name: "font-mono text-xl font-medium tracking-normal [overflow-wrap:anywhere] group-hover:underline group-hover:underline-offset-4",
+		description: "mt-2 max-w-[62ch] leading-normal",
+		details: "flex items-center justify-between gap-4 text-sm text-muted",
+		category: "inline-flex items-center gap-1.5 font-medium text-ink",
+		languages: "mt-1",
+		chevron: "transition-transform group-hover:translate-x-0.5",
+	},
+});
+
+type RuleCatalogProperties = {
+	rules: RuleSummary[];
+	/** Every category, in the order of the category filter. */
+	categories: Category[];
+};
+
+/**
+ * The catalog's filters, the match count and the list of matching rules. The filters live in
+ * `?category=` and `?language=`, and changing one filters the list without loading a page. Rule
+ * links carry the language filter, so a rule page opens on that language. Hydrate it with
+ * `client:load`.
+ */
+export function RuleCatalog(properties: RuleCatalogProperties) {
+	const slots = classes();
+	const [search, navigate] = useRuleSearch(() => properties.categories);
+	const categoryOptions = (): SelectOption[] => [
+		{ value: "all", label: "All categories", icon: GridIcon },
+		...properties.categories.map((category) => ({
+			value: category.id,
+			label: category.label,
+			icon: getCategoryIcon(category.id),
+		})),
+	];
+	const rules = createMemo(() => properties.rules.filter((rule) => {
+		const { category, language } = search();
+
+		return (!category || rule.category.id === category) && (!language || rule.languages.includes(language));
+	}));
+
+	return (
+		<>
+			<div class={slots.filters()}>
+				<SelectField
+					label="Category"
+					options={categoryOptions()}
+					value={search().category ?? "all"}
+					onChange={(value) => navigate({
+						...search(),
+						category: isCategory(value, properties.categories)
+							? value
+							: undefined,
+					})}
+				/>
+				<SelectField
+					label="Language"
+					options={languageOptions}
+					value={search().language ?? "all"}
+					onChange={(value) => navigate({
+						...search(),
+						language: isLanguage(value)
+							? value
+							: undefined,
+					})}
+				/>
+				<Show when={search().category || search().language}>
+					<a
+						href="/"
+						class={textLinkClasses().root({
+							class: slots.clear(),
+						})}
+						onClick={(event) => {
+							event.preventDefault();
+							navigate({});
+						}}
+					>
+						Clear the filters
+					</a>
+				</Show>
+			</div>
+			<p role="status" aria-live="polite" class={slots.count()}>
+				{rules().length}
+				{" "}
+				of
+				{" "}
+				{properties.rules.length}
+				{" "}
+				rules
+			</p>
+			<Show when={rules().length > 0} fallback={<p class={slots.empty()}>No rule matches both filters. Pick another language or category.</p>}>
+				<ul aria-label="Matching rules" class={slots.list()}>
+					<For each={rules()}>
+						{(rule) => (
+							<li class={slots.item()}>
+								<a href={ruleHref(rule.name, search().language)} class={slots.link()}>
+									<div class={slots.summary()}>
+										<h2 class={slots.name()}>{rule.name}</h2>
+										<p class={slots.description()}><InlineText text={rule.description} /></p>
+									</div>
+									<div class={slots.details()}>
+										<div>
+											<span class={slots.category()}>
+												<Dynamic component={getCategoryIcon(rule.category.id)} width={16} height={16} aria-hidden="true" />
+												{rule.category.label}
+											</span>
+											<p class={slots.languages()}>{rule.languages.map((name) => getLanguage(name).label).join(", ")}</p>
+										</div>
+										<ChevronRightIcon width={17} height={17} aria-hidden="true" class={slots.chevron()} />
+									</div>
+								</a>
+							</li>
+						)}
+					</For>
+				</ul>
+			</Show>
+		</>
+	);
+}

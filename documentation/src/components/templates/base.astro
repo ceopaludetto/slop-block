@@ -1,0 +1,86 @@
+---
+import "~/styles.css";
+
+import { Font } from "astro:assets";
+import { tv } from "tailwind-variants/lite";
+
+import { ThemeToggle } from "~/components/atoms/theme-toggle";
+import { repositoryURL } from "~/utilities/rules";
+import { applyStoredTheme } from "~/utilities/theme";
+
+type Props = {
+	/** The document title, also used for og:title. */
+	title: string;
+	/** The meta description, also used for og:description. Plain text: inline code loses its backticks. */
+	description: string;
+};
+
+const classes = tv({
+	slots: {
+		body: "font-sans text-base text-ink",
+		header: "fixed inset-x-0 top-0 z-50 h-[72px] border-b border-line bg-ground",
+		headerContent: "content-width flex h-full items-center gap-8",
+		skip: "sr-only rounded-full bg-action px-4 py-2 text-action-ink focus:not-sr-only focus:absolute focus:top-4 focus:left-4",
+		brand: "flex shrink-0 items-center gap-2.5 font-display text-2xl tracking-display",
+		brandMark: "inline-grid size-[22px] place-items-center rounded-sm bg-action font-display text-[14px] leading-none text-action-ink",
+		actions: "ml-auto flex items-center gap-3",
+		link: "inline-flex h-11 items-center rounded-full px-3 text-[15px] font-medium text-ink transition-colors hover:text-action",
+		main: "content-width flex-1 pt-[calc(72px+4rem)] pb-24",
+		footer: "border-t border-line",
+		footerContent: "content-width py-6 text-sm text-muted",
+		footerLink: "text-ink underline-offset-4 hover:underline",
+	},
+});
+
+const slots = classes();
+const { title, description } = Astro.props;
+const { pathname } = Astro.url;
+const pageURL = new URL(pathname, Astro.site);
+
+// A rule page's image is the endpoint next to it; every other page uses the catalog's.
+const imageURL = new URL(`${pathname.match(/^\/rules\/[^/]+/)?.[0] ?? ""}/image.png`, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="theme-color" content="#eef0f3" />
+		<script is:inline set:html={applyStoredTheme} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<Font cssVariable="--font-funnel-display" preload />
+		<Font cssVariable="--font-funnel-sans" preload />
+		<Font cssVariable="--font-dm-mono" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={pageURL.href} />
+		<meta property="og:image" content={imageURL} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content={imageURL} />
+	</head>
+	<body class={slots.body()}>
+		<header class={slots.header()}>
+			<div class={slots.headerContent()}>
+				<a class={slots.skip()} href="#top">Skip to content</a>
+				<a class={slots.brand()} href="/">
+					<span aria-hidden="true" class={slots.brandMark()}>S</span>
+					Slop Block
+				</a>
+				<div class={slots.actions()}>
+					<ThemeToggle client:load />
+					<a class={slots.link()} href={repositoryURL}>GitHub</a>
+				</div>
+			</div>
+		</header>
+		<main id="top" class={slots.main()}>
+			<slot />
+		</main>
+		<footer class={slots.footer()}>
+			<p class={slots.footerContent()}>Slop Block: rules for <a class={slots.footerLink()} href="https://ast-grep.github.io">ast-grep</a> that agents run after editing Rust, TypeScript, Dart and Java.</p>
+		</footer>
+	</body>
+</html>
