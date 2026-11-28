@@ -7,7 +7,7 @@ import { defineConfig, fontProviders } from "astro/config";
 import icons from "unplugin-icons/vite";
 
 export default defineConfig({
-	// Absolute URLs (og:url, og:image, the sitemap and llms.txt) take their origin from here. Set SITE_URL to the deployed
+	// Absolute URLs (og:url, og:image, the sitemap, robots.txt and llms.txt) take their origin from here. Set SITE_URL to the deployed
 	// origin, such as https://slop-block.dev, in the environment of `astro build`.
 	site: process.env.SITE_URL ?? "http://localhost:4321",
 	output: "static",
