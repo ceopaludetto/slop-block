@@ -1,12 +1,14 @@
-import type { RuleSummary } from "~/utilities/rules";
+import type { LanguageName, RuleSummary } from "~/utilities/rules";
 
+import { Buffer } from "node:buffer";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
+import devicon from "@iconify-json/devicon/icons.json";
 import { render } from "takumi-js";
 
 import { fontFiles } from "~/utilities/fonts";
-import { getLanguage, splitInlineCode } from "~/utilities/rules";
+import { languageNames, splitInlineCode } from "~/utilities/rules";
 
 /*
 	The Open Graph images, drawn by Takumi from an HTML string. Takumi reads the Tailwind classes in the
@@ -42,12 +44,22 @@ function escape(text: string): string {
 	return text.replace(/[&<>"]/g, (character) => `&#${character.charCodeAt(0)};`);
 }
 
-/** Joins names as a sentence list: "Rust, TypeScript and Dart". */
-function listNames(names: readonly string[]): string {
-	if (names.length < 2)
-		return names.join("");
+/**
+ * The Devicon logos the site shows, as SVG data URLs in their own colours. The Rust mark has no fill
+ * of its own, so it takes the ink, as on the light pages.
+ */
+function languageLogo(language: LanguageName, size: number): string {
+	const icon = devicon.icons[language];
+	const width = devicon.width ?? 128;
+	const height = devicon.height ?? 128;
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" fill="${colors.ink}">${icon.body}</svg>`;
 
-	return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+	return `<img tw="w-[${size}px] h-[${size}px]" width="${size}" height="${size}" src="data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}" />`;
+}
+
+/** A row of language logos, in the order of `languages`. */
+function languageLogos(languages: readonly LanguageName[], size: number): string {
+	return `<div tw="flex items-center gap-4">${languages.map((language) => languageLogo(language, size)).join("")}</div>`;
 }
 
 /** Draws the brand above `content` and returns the PNG response. */
@@ -73,33 +85,35 @@ async function drawImage(content: string): Promise<Response> {
 	});
 }
 
-/** The image of a page: a large heading and a line under it. */
+/** The image of a page: a large heading, and a line under it followed by every language's logo. */
 export function drawPageImage(heading: string, summary: string): Promise<Response> {
 	return drawImage(`
 		<div tw="flex flex-col gap-7">
 			<span tw="font-[Funnel_Display] font-normal text-[92px] leading-[1.04] tracking-[-0.02em] max-w-[960px]">${escape(heading)}</span>
-			<span tw="text-[36px] text-[${colors.muted}]">${escape(summary)}</span>
+			<div tw="flex items-center gap-6">
+				<span tw="text-[36px] text-[${colors.muted}]">${escape(summary)}</span>
+				${languageLogos(languageNames, 40)}
+			</div>
 		</div>
 	`);
 }
 
-/** The image of a rule page: its name, its description with inline code, its category and languages. */
+/** The image of a rule page: its name, its description with inline code, its category and its languages' logos. */
 export function drawRuleImage(rule: RuleSummary): Promise<Response> {
 	const description = splitInlineCode(rule.description)
 		.map((segment) => segment.code
 			? `<span tw="${monoFamily} text-[0.92em] text-[${colors.ink}]">${escape(segment.text)}</span>`
 			: escape(segment.text))
 		.join("");
-	const languages = listNames(rule.languages.map((language) => getLanguage(language).label));
 
 	return drawImage(`
 		<div tw="flex flex-col gap-7">
 			<span tw="${monoFamily} text-[64px] tracking-[-0.02em] text-[${colors.accent}]">${escape(rule.name)}</span>
 			<p tw="m-0 text-[36px] leading-[1.3] text-[${colors.muted}] max-w-[1000px] line-clamp-3">${description}</p>
 		</div>
-		<div tw="flex justify-between pt-6 border-t-2 border-[${colors.line}] text-[28px] font-medium">
+		<div tw="flex items-center justify-between pt-6 border-t-2 border-[${colors.line}] text-[28px] font-medium">
 			<span>${escape(rule.category.label)}</span>
-			<span tw="text-[${colors.muted}]">${escape(languages)}</span>
+			${languageLogos(rule.languages, 40)}
 		</div>
 	`);
 }

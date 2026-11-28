@@ -10,6 +10,7 @@ import GridIcon from "virtual:icons/reicon/grid";
 
 import { InlineText } from "~/components/atoms/inline-text";
 import { classes as textLinkClasses } from "~/components/atoms/text-link";
+import { SearchField } from "~/components/molecules/search-field";
 import { SelectField } from "~/components/molecules/select-field";
 import { getCategoryIcon, getLanguageIcon } from "~/utilities/icons";
 import { getLanguage, isLanguage, languages, ruleHref } from "~/utilities/rules";
@@ -26,9 +27,11 @@ const languageOptions: SelectOption[] = [
 
 const classes = tv({
 	slots: {
-		filters: "mt-12 grid gap-4 sm:grid-cols-[minmax(0,15rem)_minmax(0,15rem)_1fr] sm:items-end",
-		clear: "justify-self-start text-sm",
-		count: "mt-12 mb-3 text-sm text-muted tabular-nums",
+		filters: "mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_15rem_15rem] lg:items-end",
+		search: "sm:col-span-2 lg:col-span-1",
+		status: "mt-12 mb-3 flex min-h-6 items-center justify-between gap-4 text-sm",
+		count: "text-muted tabular-nums",
+		clear: "text-sm",
 		empty: "border-t border-line py-5 text-muted",
 		list: "border-t border-line",
 		item: "border-b border-line",
@@ -49,11 +52,19 @@ type RuleCatalogProperties = {
 	categories: Category[];
 };
 
+/** Whether every word of `query` appears in the rule's name, description or category, ignoring case. */
+function matchesQuery(rule: RuleSummary, query: string | undefined): boolean {
+	const words = query?.toLowerCase().split(/\s+/).filter((word) => word !== "") ?? [];
+	const text = `${rule.name} ${rule.description} ${rule.category.label}`.toLowerCase();
+
+	return words.every((word) => text.includes(word));
+}
+
 /**
- * The catalog's filters, the match count and the list of matching rules. The filters live in
- * `?category=` and `?language=`, and changing one filters the list without loading a page. Rule
- * links carry the language filter, so a rule page opens on that language. Hydrate it with
- * `client:load`.
+ * The catalog's search field and filters, the match count and the list of matching rules. The
+ * search lives in `?q=` and the filters in `?category=` and `?language=`; changing one filters the
+ * list without loading a page. Rule links carry the language filter, so a rule page opens on that
+ * language. Hydrate it with `client:load`.
  */
 export function RuleCatalog(properties: RuleCatalogProperties) {
 	const slots = classes();
@@ -67,14 +78,25 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 		})),
 	];
 	const rules = createMemo(() => properties.rules.filter((rule) => {
-		const { category, language } = search();
+		const { query, category, language } = search();
 
-		return (!category || rule.category.id === category) && (!language || rule.languages.includes(language));
+		return matchesQuery(rule, query) && (!category || rule.category.id === category) && (!language || rule.languages.includes(language));
 	}));
 
 	return (
 		<>
 			<div class={slots.filters()}>
+				<div class={slots.search()}>
+					<SearchField
+						label="Search"
+						placeholder="Rule name, description or category"
+						value={search().query ?? ""}
+						onInput={(value) => navigate({
+							...search(),
+							query: value || undefined,
+						}, true)}
+					/>
+				</div>
 				<SelectField
 					label="Category"
 					options={categoryOptions()}
@@ -97,7 +119,18 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 							: undefined,
 					})}
 				/>
-				<Show when={search().category || search().language}>
+			</div>
+			<div class={slots.status()}>
+				<p role="status" aria-live="polite" class={slots.count()}>
+					{rules().length}
+					{" "}
+					of
+					{" "}
+					{properties.rules.length}
+					{" "}
+					rules
+				</p>
+				<Show when={search().query || search().category || search().language}>
 					<a
 						href="/"
 						class={textLinkClasses().root({
@@ -112,16 +145,7 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 					</a>
 				</Show>
 			</div>
-			<p role="status" aria-live="polite" class={slots.count()}>
-				{rules().length}
-				{" "}
-				of
-				{" "}
-				{properties.rules.length}
-				{" "}
-				rules
-			</p>
-			<Show when={rules().length > 0} fallback={<p class={slots.empty()}>No rule matches both filters. Pick another language or category.</p>}>
+			<Show when={rules().length > 0} fallback={<p class={slots.empty()}>No rule matches. Change the search or pick another category or language.</p>}>
 				<ul aria-label="Matching rules" class={slots.list()}>
 					<For each={rules()}>
 						{(rule) => (
