@@ -1,16 +1,21 @@
-# The severities a rule file can set. `label` is the badge text on rule pages and `tone` its colour.
+# The severities a rule file can set. `label` is the badge text, `tone` its colour and `order` the
+# position in the catalog's severity filter.
 - id: error
   label: Error
   tone: danger
+  order: 1
 
 - id: warning
   label: Warning
   tone: caution
+  order: 2
 
 - id: info
   label: Info
   tone: information
+  order: 3
 
 - id: hint
   label: Hint
   tone: information
+  order: 4

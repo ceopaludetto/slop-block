@@ -1,30 +1,40 @@
-import type { Category, LanguageName } from "~/utilities/rules";
+import type { Category, LanguageName, Severity } from "~/utilities/rules";
 import type { Accessor } from "solid-js";
 
 import { createSignal, onCleanup, onMount } from "solid-js";
 
 import { isLanguage } from "~/utilities/rules";
 
-/** The filters kept in the `q`, `category` and `language` query parameters. `category` is a category ID. */
-export type RuleSearch = { query?: string; category?: string; language?: LanguageName };
+/** The search and filters kept in the `q`, `category`, `language` and `severity` query parameters, by ID. */
+export type RuleSearch = { query?: string; category?: string; language?: LanguageName; severity?: string };
 
-/** Whether `value` is the ID of one of `categories`. */
-export function isCategory(value: unknown, categories: readonly Category[]): value is string {
-	return categories.some((category) => category.id === value);
+/** The categories and severities a `?category=` or `?severity=` may name. */
+export type SearchChoices = {
+	categories: readonly Category[];
+	severities: readonly Severity[];
+};
+
+/** Whether `value` is the ID of one of `entries`, such as a category or a severity. */
+export function isEntry(value: unknown, entries: readonly { id: string }[]): value is string {
+	return entries.some((entry) => entry.id === value);
 }
 
-function readRuleSearch(search: URLSearchParams, categories: readonly Category[]): RuleSearch {
+function readRuleSearch(search: URLSearchParams, choices: SearchChoices): RuleSearch {
 	const query = search.get("q");
 	const category = search.get("category");
 	const language = search.get("language");
+	const severity = search.get("severity");
 
 	return {
 		query: query?.trim() || undefined,
-		category: isCategory(category, categories)
+		category: isEntry(category, choices.categories)
 			? category
 			: undefined,
 		language: isLanguage(language)
 			? language
+			: undefined,
+		severity: isEntry(severity, choices.severities)
+			? severity
 			: undefined,
 	};
 }
@@ -41,6 +51,9 @@ function withRuleSearch(path: string, search: RuleSearch): string {
 	if (search.language)
 		parameters.set("language", search.language);
 
+	if (search.severity)
+		parameters.set("severity", search.severity);
+
 	const query = parameters.toString();
 
 	return query
@@ -48,18 +61,20 @@ function withRuleSearch(path: string, search: RuleSearch): string {
 		: path;
 }
 
+const noChoices: SearchChoices = { categories: [], severities: [] };
+
 /**
- * The filters in the page's query string, for islands. A static page is rendered without query
- * parameters, so the filters are empty until the island mounts, which keeps hydration in step with
+ * The search and filters in the page's query string, for islands. A static page is rendered without
+ * query parameters, so they are empty until the island mounts, which keeps hydration in step with
  * that HTML. `navigate` pushes a history entry, and the back button restores the filters; with
  * `replace` it rewrites the current one instead, as typing in the search field does. A
- * `?category=` that names none of `categories` is dropped; the rule page passes none.
+ * `?category=` or `?severity=` that names none of `choices` is dropped; the rule page passes none.
  */
-export function useRuleSearch(categories: Accessor<readonly Category[]> = () => []) {
+export function useRuleSearch(choices: Accessor<SearchChoices> = () => noChoices) {
 	const [search, setSearch] = createSignal<RuleSearch>({});
 
 	onMount(() => {
-		const read = () => setSearch(readRuleSearch(new URLSearchParams(window.location.search), categories()));
+		const read = () => setSearch(readRuleSearch(new URLSearchParams(window.location.search), choices()));
 
 		read();
 		window.addEventListener("popstate", read);

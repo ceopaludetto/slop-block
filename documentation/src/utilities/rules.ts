@@ -34,6 +34,10 @@ export type RuleSummary = {
 	category: Category;
 	description: string;
 	languages: LanguageName[];
+	/** The severities the rule's languages set, each once, in the order of src/data/severities.yml. */
+	severities: Severity[];
+	/** Whether a language of the rule has an automatic fix. */
+	fixable: boolean;
 };
 
 /**

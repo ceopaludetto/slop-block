@@ -34,6 +34,7 @@ const severities = defineCollection({
 		id: entryIdentifier,
 		label: z.string().min(1),
 		tone: z.enum(severityTones),
+		order: z.number().int().positive(),
 	}),
 });
 

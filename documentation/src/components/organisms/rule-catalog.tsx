@@ -1,20 +1,23 @@
 import type { SelectOption } from "~/components/molecules/select-field";
-import type { Category, RuleSummary } from "~/utilities/rules";
+import type { Category, RuleSummary, Severity } from "~/utilities/rules";
 
 import { createMemo, For, Show } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { tv } from "tailwind-variants/lite";
+import BellIcon from "virtual:icons/reicon/bell";
 import ChevronRightIcon from "virtual:icons/reicon/chevron-right";
 import CodeIcon from "virtual:icons/reicon/code";
 import GridIcon from "virtual:icons/reicon/grid";
 
+import { FixLabel } from "~/components/atoms/fix-label";
 import { InlineText } from "~/components/atoms/inline-text";
+import { SeverityLabel } from "~/components/atoms/severity-label";
 import { classes as textLinkClasses } from "~/components/atoms/text-link";
 import { SearchField } from "~/components/molecules/search-field";
 import { SelectField } from "~/components/molecules/select-field";
-import { getCategoryIcon, getLanguageIcon } from "~/utilities/icons";
+import { getCategoryIcon, getLanguageIcon, getSeverityIcon } from "~/utilities/icons";
 import { getLanguage, isLanguage, languages, ruleHref } from "~/utilities/rules";
-import { isCategory, useRuleSearch } from "~/utilities/search";
+import { isEntry, useRuleSearch } from "~/utilities/search";
 
 const languageOptions: SelectOption[] = [
 	{ value: "all", label: "All languages", icon: CodeIcon },
@@ -27,8 +30,8 @@ const languageOptions: SelectOption[] = [
 
 const classes = tv({
 	slots: {
-		filters: "mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_15rem_15rem] lg:items-end",
-		search: "sm:col-span-2 lg:col-span-1",
+		filters: "mt-12 grid gap-4 sm:grid-cols-3 lg:grid-cols-[minmax(0,1fr)_13rem_13rem_13rem] lg:items-end",
+		search: "sm:col-span-3 lg:col-span-1",
 		status: "mt-12 mb-3 flex min-h-6 items-center justify-between gap-4 text-sm",
 		count: "text-muted tabular-nums",
 		clear: "text-sm",
@@ -42,6 +45,7 @@ const classes = tv({
 		details: "flex items-center justify-between gap-4 text-sm text-muted",
 		category: "inline-flex items-center gap-1.5 font-medium text-ink",
 		languages: "mt-1",
+		badges: "mt-2.5 flex flex-wrap items-center gap-1.5",
 		chevron: "transition-transform group-hover:translate-x-0.5",
 	},
 });
@@ -50,6 +54,8 @@ type RuleCatalogProperties = {
 	rules: RuleSummary[];
 	/** Every category, in the order of the category filter. */
 	categories: Category[];
+	/** Every severity, in the order of the severity filter. */
+	severities: Severity[];
 };
 
 /** Whether every word of `query` appears in the rule's name, description or category, ignoring case. */
@@ -62,13 +68,13 @@ function matchesQuery(rule: RuleSummary, query: string | undefined): boolean {
 
 /**
  * The catalog's search field and filters, the match count and the list of matching rules. The
- * search lives in `?q=` and the filters in `?category=` and `?language=`; changing one filters the
+ * search lives in `?q=` and the filters in `?category=`, `?language=` and `?severity=`; changing one filters the
  * list without loading a page. Rule links carry the language filter, so a rule page opens on that
  * language. Hydrate it with `client:load`.
  */
 export function RuleCatalog(properties: RuleCatalogProperties) {
 	const slots = classes();
-	const [search, navigate] = useRuleSearch(() => properties.categories);
+	const [search, navigate] = useRuleSearch(() => properties);
 	const categoryOptions = (): SelectOption[] => [
 		{ value: "all", label: "All categories", icon: GridIcon },
 		...properties.categories.map((category) => ({
@@ -77,10 +83,21 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 			icon: getCategoryIcon(category.id),
 		})),
 	];
+	const severityOptions = (): SelectOption[] => [
+		{ value: "all", label: "All severities", icon: BellIcon },
+		...properties.severities.map((severity) => ({
+			value: severity.id,
+			label: severity.label,
+			icon: getSeverityIcon(severity.tone),
+		})),
+	];
 	const rules = createMemo(() => properties.rules.filter((rule) => {
-		const { query, category, language } = search();
+		const { query, category, language, severity } = search();
 
-		return matchesQuery(rule, query) && (!category || rule.category.id === category) && (!language || rule.languages.includes(language));
+		return matchesQuery(rule, query)
+			&& (!category || rule.category.id === category)
+			&& (!language || rule.languages.includes(language))
+			&& (!severity || rule.severities.some(({ id }) => id === severity));
 	}));
 
 	return (
@@ -103,7 +120,7 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 					value={search().category ?? "all"}
 					onChange={(value) => navigate({
 						...search(),
-						category: isCategory(value, properties.categories)
+						category: isEntry(value, properties.categories)
 							? value
 							: undefined,
 					})}
@@ -119,6 +136,17 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 							: undefined,
 					})}
 				/>
+				<SelectField
+					label="Severity"
+					options={severityOptions()}
+					value={search().severity ?? "all"}
+					onChange={(value) => navigate({
+						...search(),
+						severity: isEntry(value, properties.severities)
+							? value
+							: undefined,
+					})}
+				/>
 			</div>
 			<div class={slots.status()}>
 				<p role="status" aria-live="polite" class={slots.count()}>
@@ -130,7 +158,7 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 					{" "}
 					rules
 				</p>
-				<Show when={search().query || search().category || search().language}>
+				<Show when={search().query || search().category || search().language || search().severity}>
 					<a
 						href="/"
 						class={textLinkClasses().root({
@@ -162,6 +190,10 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 												{rule.category.label}
 											</span>
 											<p class={slots.languages()}>{rule.languages.map((name) => getLanguage(name).label).join(", ")}</p>
+											<div class={slots.badges()}>
+												<For each={rule.severities}>{(severity) => <SeverityLabel severity={severity} size="small" />}</For>
+												<Show when={rule.fixable}><FixLabel size="small" /></Show>
+											</div>
 										</div>
 										<ChevronRightIcon width={17} height={17} aria-hidden="true" class={slots.chevron()} />
 									</div>
