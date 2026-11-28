@@ -32,7 +32,8 @@ const classes = tv({
 	slots: {
 		filters: "mt-12 grid gap-4 sm:grid-cols-3 lg:grid-cols-[minmax(0,1fr)_13rem_13rem_13rem] lg:items-end",
 		search: "sm:col-span-3 lg:col-span-1",
-		status: "mt-12 mb-3 flex min-h-6 items-center justify-between gap-4 text-sm",
+		// As tall as the clear link's tap target, so the row keeps its height when the link appears.
+		status: "mt-12 mb-1 flex min-h-11 items-center justify-between gap-4 text-sm",
 		count: "text-muted tabular-nums",
 		clear: "text-sm",
 		empty: "border-t border-line py-5 text-muted",
@@ -44,7 +45,9 @@ const classes = tv({
 		description: "mt-2 max-w-[62ch] leading-normal",
 		details: "flex items-center justify-between gap-4 text-sm text-muted",
 		category: "inline-flex items-center gap-1.5 font-medium text-ink",
-		languages: "mt-1",
+		languages: "mt-2 flex items-center gap-2",
+		language: "inline-flex",
+		languageLabel: "sr-only",
 		badges: "mt-2.5 flex flex-wrap items-center gap-1.5",
 		chevron: "transition-transform group-hover:translate-x-0.5",
 	},
@@ -189,7 +192,16 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 												<Dynamic component={getCategoryIcon(rule.category.id)} width={16} height={16} aria-hidden="true" />
 												{rule.category.label}
 											</span>
-											<p class={slots.languages()}>{rule.languages.map((name) => getLanguage(name).label).join(", ")}</p>
+											<ul aria-label="Languages" class={slots.languages()}>
+												<For each={rule.languages}>
+													{(name) => (
+														<li class={slots.language()} title={getLanguage(name).label}>
+															<Dynamic component={getLanguageIcon(name)} width={16} height={16} aria-hidden="true" />
+															<span class={slots.languageLabel()}>{getLanguage(name).label}</span>
+														</li>
+													)}
+												</For>
+											</ul>
 											<div class={slots.badges()}>
 												<For each={rule.severities}>{(severity) => <SeverityLabel severity={severity} size="small" />}</For>
 												<Show when={rule.fixable}><FixLabel size="small" /></Show>
