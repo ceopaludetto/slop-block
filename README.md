@@ -82,6 +82,7 @@ The category groups rules by what they check: `control-flow`, `error-handling`, 
 | `require-uppercase-acronyms` | naming | Rust, Java | warning | Use all capitals for acronyms in type, variant and method names, as in `UserID` and `ParseURL`. |
 | `no-chained-type-assertions` | types | TypeScript | error | Do not chain type assertions such as `x as unknown as User`. |
 | `no-inline-generic-bounds` | types | Rust | warning | Put generic bounds in a `where` clause. |
+| `no-inline-properties-type` | types | TypeScript | warning | Declare component properties as a named type. Do not write an object type literal in the parameter. |
 | `no-known-value-widening` | types | TypeScript | warning | Do not annotate literals as `unknown`, `object` or `Record<string, T>`. Use `satisfies` to keep the inferred keys. |
 | `no-object-parameters` | types | TypeScript | error | Do not type a parameter as `object`. |
 | `no-reflect-calls` | types | TypeScript | error | Avoid `Reflect.apply` and `Reflect.get`. |

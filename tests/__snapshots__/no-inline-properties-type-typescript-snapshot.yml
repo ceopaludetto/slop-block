@@ -1,0 +1,319 @@
+id: no-inline-properties-type-typescript
+snapshots:
+  "const Card = function (properties: { title: string }) {\n\treturn <div>{properties.title}</div>;\n};\n":
+    labels:
+    - source: "{ title: string }"
+      style: primary
+      start: 35
+      end: 52
+    - source: Card
+      style: secondary
+      start: 6
+      end: 10
+    - source: |-
+        Card = function (properties: { title: string }) {
+        	return <div>{properties.title}</div>;
+        }
+      style: secondary
+      start: 6
+      end: 96
+    - source: <div>{properties.title}</div>
+      style: secondary
+      start: 64
+      end: 93
+    - source: |-
+        function (properties: { title: string }) {
+        	return <div>{properties.title}</div>;
+        }
+      style: secondary
+      start: 13
+      end: 96
+    - source: "(properties: { title: string })"
+      style: secondary
+      start: 22
+      end: 53
+    - source: "properties: { title: string }"
+      style: secondary
+      start: 23
+      end: 52
+    - source: ": { title: string }"
+      style: secondary
+      start: 33
+      end: 52
+  "const Card = memo(function Card(properties: { title: string }) {\n\treturn <div>{properties.title}</div>;\n});\n":
+    labels:
+    - source: "{ title: string }"
+      style: primary
+      start: 44
+      end: 61
+    - source: Card
+      style: secondary
+      start: 27
+      end: 31
+    - source: <div>{properties.title}</div>
+      style: secondary
+      start: 73
+      end: 102
+    - source: |-
+        function Card(properties: { title: string }) {
+        	return <div>{properties.title}</div>;
+        }
+      style: secondary
+      start: 18
+      end: 105
+    - source: "(properties: { title: string })"
+      style: secondary
+      start: 31
+      end: 62
+    - source: "properties: { title: string }"
+      style: secondary
+      start: 32
+      end: 61
+    - source: ": { title: string }"
+      style: secondary
+      start: 42
+      end: 61
+  "export const Card = ({ title }: { title: string }) => <div>{title}</div>;\n":
+    labels:
+    - source: "{ title: string }"
+      style: primary
+      start: 32
+      end: 49
+    - source: Card
+      style: secondary
+      start: 13
+      end: 17
+    - source: "Card = ({ title }: { title: string }) => <div>{title}</div>"
+      style: secondary
+      start: 13
+      end: 72
+    - source: <div>{title}</div>
+      style: secondary
+      start: 54
+      end: 72
+    - source: "({ title }: { title: string }) => <div>{title}</div>"
+      style: secondary
+      start: 20
+      end: 72
+    - source: "({ title }: { title: string })"
+      style: secondary
+      start: 20
+      end: 50
+    - source: "{ title }: { title: string }"
+      style: secondary
+      start: 21
+      end: 49
+    - source: ": { title: string }"
+      style: secondary
+      start: 30
+      end: 49
+  "export default function Page(properties?: { title: string }) {\n\treturn <h1>{properties?.title}</h1>;\n}\n":
+    labels:
+    - source: "{ title: string }"
+      style: primary
+      start: 42
+      end: 59
+    - source: Page
+      style: secondary
+      start: 24
+      end: 28
+    - source: <h1>{properties?.title}</h1>
+      style: secondary
+      start: 71
+      end: 99
+    - source: |-
+        function Page(properties?: { title: string }) {
+        	return <h1>{properties?.title}</h1>;
+        }
+      style: secondary
+      start: 15
+      end: 102
+    - source: "(properties?: { title: string })"
+      style: secondary
+      start: 28
+      end: 60
+    - source: "properties?: { title: string }"
+      style: secondary
+      start: 29
+      end: 59
+    - source: ": { title: string }"
+      style: secondary
+      start: 40
+      end: 59
+  "export function Link(properties: HTMLArkProps<\"a\"> & { external: boolean }) {\n\treturn <a {...properties} />;\n}\n":
+    labels:
+    - source: "{ external: boolean }"
+      style: primary
+      start: 53
+      end: 74
+    - source: Link
+      style: secondary
+      start: 16
+      end: 20
+    - source: <a {...properties} />
+      style: secondary
+      start: 86
+      end: 107
+    - source: |-
+        function Link(properties: HTMLArkProps<"a"> & { external: boolean }) {
+        	return <a {...properties} />;
+        }
+      style: secondary
+      start: 7
+      end: 110
+    - source: "(properties: HTMLArkProps<\"a\"> & { external: boolean })"
+      style: secondary
+      start: 20
+      end: 75
+    - source: "properties: HTMLArkProps<\"a\"> & { external: boolean }"
+      style: secondary
+      start: 21
+      end: 74
+    - source: ": HTMLArkProps<\"a\"> & { external: boolean }"
+      style: secondary
+      start: 31
+      end: 74
+    - source: "HTMLArkProps<\"a\"> & { external: boolean }"
+      style: secondary
+      start: 33
+      end: 74
+  "export function SeverityLabel(properties: { severity: Severity }) {\n\treturn <span>{properties.severity}</span>;\n}\n":
+    labels:
+    - source: "{ severity: Severity }"
+      style: primary
+      start: 42
+      end: 64
+    - source: SeverityLabel
+      style: secondary
+      start: 16
+      end: 29
+    - source: <span>{properties.severity}</span>
+      style: secondary
+      start: 76
+      end: 110
+    - source: |-
+        function SeverityLabel(properties: { severity: Severity }) {
+        	return <span>{properties.severity}</span>;
+        }
+      style: secondary
+      start: 7
+      end: 113
+    - source: "(properties: { severity: Severity })"
+      style: secondary
+      start: 29
+      end: 65
+    - source: "properties: { severity: Severity }"
+      style: secondary
+      start: 30
+      end: 64
+    - source: ": { severity: Severity }"
+      style: secondary
+      start: 40
+      end: 64
+  "function Base(properties: PropsWithChildren<{ preview: string }>) {\n\treturn <main title={properties.preview}>{properties.children}</main>;\n}\n":
+    labels:
+    - source: "{ preview: string }"
+      style: primary
+      start: 44
+      end: 63
+    - source: Base
+      style: secondary
+      start: 9
+      end: 13
+    - source: <main title={properties.preview}>{properties.children}</main>
+      style: secondary
+      start: 76
+      end: 137
+    - source: |-
+        function Base(properties: PropsWithChildren<{ preview: string }>) {
+        	return <main title={properties.preview}>{properties.children}</main>;
+        }
+      style: secondary
+      start: 0
+      end: 140
+    - source: "(properties: PropsWithChildren<{ preview: string }>)"
+      style: secondary
+      start: 13
+      end: 65
+    - source: "properties: PropsWithChildren<{ preview: string }>"
+      style: secondary
+      start: 14
+      end: 64
+    - source: ": PropsWithChildren<{ preview: string }>"
+      style: secondary
+      start: 24
+      end: 64
+    - source: "PropsWithChildren<{ preview: string }>"
+      style: secondary
+      start: 26
+      end: 64
+    - source: "<{ preview: string }>"
+      style: secondary
+      start: 43
+      end: 64
+  "function List<T>(properties: { items: T[] }) {\n\treturn <ul>{properties.items.map(String)}</ul>;\n}\n":
+    labels:
+    - source: "{ items: T[] }"
+      style: primary
+      start: 29
+      end: 43
+    - source: List
+      style: secondary
+      start: 9
+      end: 13
+    - source: <ul>{properties.items.map(String)}</ul>
+      style: secondary
+      start: 55
+      end: 94
+    - source: |-
+        function List<T>(properties: { items: T[] }) {
+        	return <ul>{properties.items.map(String)}</ul>;
+        }
+      style: secondary
+      start: 0
+      end: 97
+    - source: "(properties: { items: T[] })"
+      style: secondary
+      start: 16
+      end: 44
+    - source: "properties: { items: T[] }"
+      style: secondary
+      start: 17
+      end: 43
+    - source: ": { items: T[] }"
+      style: secondary
+      start: 27
+      end: 43
+  "function TextLink(properties: { href: string; children: JSX.Element }) {\n\treturn <a href={properties.href}>{properties.children}</a>;\n}\n":
+    labels:
+    - source: "{ href: string; children: JSX.Element }"
+      style: primary
+      start: 30
+      end: 69
+    - source: TextLink
+      style: secondary
+      start: 9
+      end: 17
+    - source: <a href={properties.href}>{properties.children}</a>
+      style: secondary
+      start: 81
+      end: 132
+    - source: |-
+        function TextLink(properties: { href: string; children: JSX.Element }) {
+        	return <a href={properties.href}>{properties.children}</a>;
+        }
+      style: secondary
+      start: 0
+      end: 135
+    - source: "(properties: { href: string; children: JSX.Element })"
+      style: secondary
+      start: 17
+      end: 70
+    - source: "properties: { href: string; children: JSX.Element }"
+      style: secondary
+      start: 18
+      end: 69
+    - source: ": { href: string; children: JSX.Element }"
+      style: secondary
+      start: 28
+      end: 69
