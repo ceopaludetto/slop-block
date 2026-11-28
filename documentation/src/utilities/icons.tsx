@@ -1,13 +1,15 @@
-import type { LanguageName } from "~/utilities/rules";
+import type { LanguageName, SeverityTone } from "~/utilities/rules";
 import type { Component, ComponentProps } from "solid-js";
 
 import DartIcon from "virtual:icons/devicon/dart";
 import JavaIcon from "virtual:icons/devicon/java";
 import RustLogoIcon from "virtual:icons/devicon/rust";
 import TypeScriptIcon from "virtual:icons/devicon/typescript";
+import AlertTriangleIcon from "virtual:icons/reicon/alert-triangle";
 import BranchDownIcon from "virtual:icons/reicon/branch-down";
 import CommentIcon from "virtual:icons/reicon/comment";
 import GaugeIcon from "virtual:icons/reicon/gauge";
+import InfoCircleIcon from "virtual:icons/reicon/info-circle";
 import LayersIcon from "virtual:icons/reicon/layers";
 import ParagraphSpacingIcon from "virtual:icons/reicon/paragraph-spacing";
 import PuzzleIcon from "virtual:icons/reicon/puzzle";
@@ -15,6 +17,7 @@ import ShapesIcon from "virtual:icons/reicon/shapes";
 import ShieldAlertIcon from "virtual:icons/reicon/shield-alert";
 import TerminalSquareIcon from "virtual:icons/reicon/terminal-square";
 import TextIcon from "virtual:icons/reicon/text";
+import XCircleIcon from "virtual:icons/reicon/x-circle";
 
 /** An icon compiled by unplugin-icons: an SVG component that takes the SVG element's attributes. */
 export type Icon = Component<ComponentProps<"svg">>;
@@ -49,6 +52,17 @@ const languageIcons = {
 	dart: DartIcon,
 	java: JavaIcon,
 } satisfies Record<LanguageName, Icon>;
+
+const severityIcons = {
+	danger: XCircleIcon,
+	caution: AlertTriangleIcon,
+	information: InfoCircleIcon,
+} satisfies Record<SeverityTone, Icon>;
+
+/** The Reicon glyph of a severity's tone: a crossed circle for errors, a triangle for warnings, an i for information and hints. */
+export function getSeverityIcon(tone: SeverityTone): Icon {
+	return severityIcons[tone];
+}
 
 /** The Reicon glyph of a category. Throws for a category without one, so the build fails when an icon is missing. */
 export function getCategoryIcon(category: string): Icon {

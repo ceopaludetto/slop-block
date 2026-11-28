@@ -5,8 +5,8 @@ import { For, Show } from "solid-js";
 import { tv } from "tailwind-variants/lite";
 import ArrowLeftIcon from "virtual:icons/reicon/arrow-left";
 import ChevronRightIcon from "virtual:icons/reicon/chevron-right";
-import WandIcon from "virtual:icons/reicon/wand";
 
+import { FixLabel } from "~/components/atoms/fix-label";
 import { InlineText } from "~/components/atoms/inline-text";
 import { SeverityLabel } from "~/components/atoms/severity-label";
 import { CodeWindow } from "~/components/molecules/code-window";
@@ -20,7 +20,6 @@ const classes = tv({
 		// Trimmed to the cap height and the baseline, so the badges centre on the letters, not the line box.
 		name: "text-heading [overflow-wrap:anywhere] [text-box:trim-both_cap_alphabetic]",
 		badges: "flex flex-wrap items-center gap-2",
-		fix: "inline-flex items-center gap-1.5 rounded-full border border-positive/30 bg-positive-tint py-0.5 pr-2.5 pl-2 text-sm font-medium text-positive",
 		description: "mt-6 max-w-[62ch] text-lead text-muted",
 		examples: "mt-10",
 		ignore: "min-w-0 truncate font-mono",
@@ -67,10 +66,7 @@ export function RuleDetail(properties: RuleDetailProperties) {
 						<span data-language={variant.language} hidden={perLanguage(index())} class={slots.badges()}>
 							<SeverityLabel severity={variant.severity} />
 							<Show when={variant.hasFix}>
-								<span class={slots.fix()}>
-									<WandIcon width={14} height={14} aria-hidden="true" />
-									Automatic fix
-								</span>
+								<FixLabel />
 							</Show>
 						</span>
 					)}

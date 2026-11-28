@@ -1,11 +1,12 @@
 ---
 import { RuleCatalog } from "~/components/organisms/rule-catalog";
 import Base from "~/components/templates/base.astro";
-import { getCatalog, getCategories } from "~/utilities/catalog";
+import { getCatalog, getCategories, getSeverities } from "~/utilities/catalog";
 import { repositoryURL } from "~/utilities/rules";
 
 const catalog = await getCatalog();
 const categories = await getCategories();
+const severities = await getSeverities();
 ---
 
 <Base title="Slop Block · Rule catalog" description="ast-grep rules that agents run after editing Rust, TypeScript, Dart and Java code.">
@@ -13,5 +14,5 @@ const categories = await getCategories();
 	<p class="mt-4 max-w-[62ch] text-lead text-muted">
 		Slop Block is a set of ast-grep rules that agents run after editing Rust, TypeScript, Dart and Java code; the <a class="text-ink underline decoration-line-strong underline-offset-4 hover:text-action" href={`${repositoryURL}#usage`}>README</a> explains how to set them up.
 	</p>
-	<RuleCatalog client:load rules={catalog} categories={categories} />
+	<RuleCatalog client:load rules={catalog} categories={categories} severities={severities} />
 </Base>

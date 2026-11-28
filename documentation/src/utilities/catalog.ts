@@ -25,6 +25,17 @@ function toCategory(entry: CategoryEntry): Category {
 	return { id: entry.id, label: entry.data.label };
 }
 
+function toSeverity(entry: SeverityEntry): Severity {
+	return { id: entry.id, label: entry.data.label, tone: entry.data.tone };
+}
+
+/** Every severity, sorted by `order`. */
+export async function getSeverities(): Promise<Severity[]> {
+	const entries = await getCollection("severities");
+
+	return entries.sort((left, right) => left.data.order - right.data.order).map(toSeverity);
+}
+
 /** Every category, sorted by `order`. */
 export async function getCategories(): Promise<Category[]> {
 	const entries = await getCollection("categories");
@@ -91,7 +102,7 @@ async function resolveSeverity(file: RuleFile): Promise<Severity> {
 	if (!entry)
 		throw new Error(`${file.entry.filePath ?? file.entry.id} uses severity ${severity.id}, which src/data/severities.yml does not define`);
 
-	return { id: entry.id, label: entry.data.label, tone: entry.data.tone };
+	return toSeverity(entry);
 }
 
 async function summarize(name: string, files: RuleFile[]): Promise<RuleSummary> {
@@ -100,7 +111,12 @@ async function summarize(name: string, files: RuleFile[]): Promise<RuleSummary> 
 	if (!first)
 		throw new Error(`${name} has no supported rule files`);
 
-	const categories = await Promise.all(files.map(resolveCategory));
+	const [categories, severities, order] = await Promise.all([
+		Promise.all(files.map(resolveCategory)),
+		Promise.all(files.map(resolveSeverity)),
+		getSeverities(),
+	]);
+
 	const category = categories[0]!;
 	const { description } = first.entry.data.metadata;
 
@@ -112,6 +128,8 @@ async function summarize(name: string, files: RuleFile[]): Promise<RuleSummary> 
 		category,
 		description,
 		languages: files.map((file) => file.language),
+		severities: order.filter((severity) => severities.some(({ id }) => id === severity.id)),
+		fixable: files.some(({ entry }) => entry.data.fix !== undefined),
 	};
 }
 
