@@ -1,13 +1,11 @@
 import type { LanguageName, RuleSummary } from "~/utilities/rules";
 
 import { Buffer } from "node:buffer";
-import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 
 import devicon from "@iconify-json/devicon/icons.json";
+import { experimental_getFontFileURL, fontData } from "astro:assets";
 import { render } from "takumi-js";
 
-import { fontFiles } from "~/utilities/fonts";
 import { languageNames, splitInlineCode } from "~/utilities/rules";
 
 /*
@@ -16,17 +14,29 @@ import { languageNames, splitInlineCode } from "~/utilities/rules";
 	its registered name. Text from the collections goes through `escape`.
 */
 
-/** Takumi never reads system fonts, so it gets the files the pages load, plus Fira Code's box-drawing subset. */
-async function readFont(name: string, specifier: string) {
-	return { name, data: await readFile(fileURLToPath(import.meta.resolve(specifier))) };
+/**
+ * Takumi never reads system fonts, so it gets the files Astro downloaded for the pages, plus Fira Code's
+ * box-drawing subset. A family's normal face at the given weight comes first; a variable face's weight is a
+ * range such as "300 800".
+ */
+async function readFont(name: string, cssVariable: keyof typeof fontData, weight: string) {
+	const face = fontData[cssVariable]?.find((font) => font.style === "normal" && font.weight?.split(" ").includes(weight));
+	const source = face?.src.find((file) => file.format === "woff2") ?? face?.src[0];
+
+	if (source === undefined)
+		throw new Error(`Astro has no ${weight} font file for ${cssVariable}.`);
+
+	const response = await fetch(experimental_getFontFileURL(source.url));
+
+	return { name, data: await response.arrayBuffer() };
 }
 
 // Read once per process: Takumi keeps the decoded fonts for the same buffers across renders.
 const fonts = Promise.all([
-	readFont("Funnel Display", fontFiles.display),
-	readFont("Funnel Sans", fontFiles.text),
-	readFont("DM Mono", fontFiles.mono),
-	readFont("Fira Code", fontFiles.symbols),
+	readFont("Funnel Display", "--font-funnel-display", "300"),
+	readFont("Funnel Sans", "--font-funnel-sans", "300"),
+	readFont("DM Mono", "--font-dm-mono", "400"),
+	readFont("Fira Code", "--font-fira-code", "400"),
 ]);
 
 const colors = {
