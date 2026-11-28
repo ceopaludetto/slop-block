@@ -26,6 +26,6 @@ const description = splitInlineCode(rule.description).map((segment) => segment.t
 <Base title={`${rule.name} · Slop Block`} description={description}>
 	<RuleDetail rule={rule} variants={variants}>
 		<RuleExamplesControls slot="controls" client:load languages={rule.languages} counts={counts} />
-		<CopyButton slot="copy" client:visible label="Copy the ignore comment" target="[data-ignore]" />
+		<CopyButton slot="copy" client:visible aria-label="Copy the ignore comment" target="[data-ignore]" />
 	</RuleDetail>
 </Base>

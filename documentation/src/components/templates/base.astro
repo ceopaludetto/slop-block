@@ -4,8 +4,8 @@ import "~/styles.css";
 import { Font } from "astro:assets";
 import { tv } from "tailwind-variants/lite";
 
-import { RepositoryLink } from "~/components/atoms/repository-link";
-import { ThemeToggle } from "~/components/atoms/theme-toggle";
+import { ThemeToggle } from "~/components/molecules/theme-toggle";
+import { SiteHeader } from "~/components/organisms/site-header";
 import { repositoryURL } from "~/utilities/rules";
 import { applyStoredTheme } from "~/utilities/theme";
 
@@ -19,12 +19,6 @@ type Props = {
 const classes = tv({
 	slots: {
 		body: "font-sans text-base text-ink",
-		header: "fixed inset-x-0 top-0 z-50 h-[72px] border-b border-line bg-ground",
-		headerContent: "content-width flex h-full items-center gap-8",
-		skip: "sr-only rounded-full bg-action px-4 py-2 text-action-ink focus:not-sr-only focus:absolute focus:top-4 focus:left-4",
-		brand: "flex shrink-0 items-center gap-2.5 font-display text-2xl tracking-display",
-		brandMark: "inline-grid size-[22px] place-items-center rounded-sm bg-action font-display text-[14px] leading-none text-action-ink",
-		actions: "ml-auto flex items-center gap-2",
 		main: "content-width flex-1 pt-[calc(72px+4rem)] pb-24",
 		footer: "border-t border-line",
 		footerContent: "content-width py-6 text-sm text-muted",
@@ -64,19 +58,9 @@ const imageURL = new URL(`${pathname.match(/^\/rules\/[^/]+/)?.[0] ?? ""}/image.
 		<meta name="twitter:image" content={imageURL} />
 	</head>
 	<body class={slots.body()}>
-		<header class={slots.header()}>
-			<div class={slots.headerContent()}>
-				<a class={slots.skip()} href="#top">Skip to content</a>
-				<a class={slots.brand()} href="/">
-					<span aria-hidden="true" class={slots.brandMark()}>S</span>
-					Slop Block
-				</a>
-				<div class={slots.actions()}>
-					<ThemeToggle client:load />
-					<RepositoryLink href={repositoryURL} />
-				</div>
-			</div>
-		</header>
+		<SiteHeader repositoryURL={repositoryURL} mainId="top">
+			<ThemeToggle slot="actions" client:load />
+		</SiteHeader>
 		<main id="top" class={slots.main()}>
 			<slot />
 		</main>

@@ -1,7 +1,8 @@
+import type { SelectRootProps } from "@ark-ui/solid/select";
 import type { Icon } from "~/utilities/icons";
 
 import { createListCollection, Select } from "@ark-ui/solid/select";
-import { For, Show } from "solid-js";
+import { For, Show, splitProps } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { tv } from "tailwind-variants/lite";
 import CheckIcon from "virtual:icons/reicon/check";
@@ -14,12 +15,12 @@ export type SelectOption = {
 	icon?: Icon;
 };
 
-type SelectFieldProperties = {
+type SelectFieldProperties = Omit<SelectRootProps<SelectOption>, "collection" | "value" | "onValueChange" | "children"> & {
 	label: string;
 	options: SelectOption[];
 	value: string;
-	onChange: (value: string) => void;
-	/** A small trigger with the label kept for screen readers only, for a toolbar. */
+	onValueChange: (value: string) => void;
+	/** A small trigger in the code window's colours with the label kept for screen readers only, for a toolbar. */
 	compact?: boolean;
 };
 
@@ -46,51 +47,62 @@ const classes = tv({
 			true: {
 				label: "sr-only",
 				trigger: "min-h-9 border-window-line bg-window px-2.5 text-window-ink hover:border-window-muted sm:min-w-40",
-				// A phone shows only the icon in the trigger, so the tabs and the select fit one bar.
+				// A phone shows only the icon in the trigger, so the select fits a toolbar beside other controls.
 				valueText: "max-sm:sr-only",
 			},
 		},
 	},
 });
 
-/** A labelled Ark UI select for the catalog's filters and the rule page's language. The trigger shows the chosen option's icon. */
+/**
+ * A labelled Ark UI select of one value. The trigger shows the chosen option's icon. Every other
+ * property goes to `Select.Root`; the list matches the trigger's width unless `positioning` says otherwise.
+ */
 export function SelectField(properties: SelectFieldProperties) {
-	const slots = classes({ compact: properties.compact ?? false });
-	const collection = () => createListCollection({ items: properties.options });
-	const selectedIcon = () => properties.options.find((option) => option.value === properties.value)?.icon;
+	const [local, rest] = splitProps(properties, [
+		"label",
+		"options",
+		"value",
+		"onValueChange",
+		"compact",
+	]);
+	const slots = () => classes({ compact: local.compact ?? false });
+	const collection = () => createListCollection({ items: local.options });
+	const selectedIcon = () => local.options.find((option) => option.value === local.value)?.icon;
 
 	return (
 		<Select.Root
+			positioning={{ sameWidth: true }}
+			{...rest}
 			collection={collection()}
-			value={[properties.value]}
+			value={[local.value]}
 			onValueChange={(event) => {
 				const [value] = event.value;
 
 				if (value !== undefined)
-					properties.onChange(value);
+					local.onValueChange(value);
 			}}
-			positioning={{ sameWidth: true }}
 		>
-			<Select.Label class={slots.label()}>{properties.label}</Select.Label>
+			<Select.Label class={slots().label()}>{local.label}</Select.Label>
 			<Select.Control>
-				<Select.Trigger class={slots.trigger()}>
-					<span class={slots.value()}>
+				<Select.Trigger class={slots().trigger()}>
+					<span class={slots().value()}>
 						<Show when={selectedIcon()}>
-							{(icon) => <Dynamic component={icon()} width={16} height={16} aria-hidden="true" class={slots.icon()} />}
+							{(icon) => <Dynamic component={icon()} width={16} height={16} aria-hidden="true" class={slots().icon()} />}
 						</Show>
-						<Select.ValueText class={slots.valueText()} />
+						<Select.ValueText class={slots().valueText()} />
 					</span>
-					<Select.Indicator class={slots.indicator()}><ChevronDownIcon width={16} height={16} aria-hidden="true" /></Select.Indicator>
+					<Select.Indicator class={slots().indicator()}><ChevronDownIcon width={16} height={16} aria-hidden="true" /></Select.Indicator>
 				</Select.Trigger>
 			</Select.Control>
-			<Select.Positioner class={slots.positioner()}>
-				<Select.Content class={slots.content()}>
-					<For each={properties.options}>
+			<Select.Positioner class={slots().positioner()}>
+				<Select.Content class={slots().content()}>
+					<For each={local.options}>
 						{(option) => (
-							<Select.Item item={option} class={slots.item()}>
-								<span class={slots.value()}>
+							<Select.Item item={option} class={slots().item()}>
+								<span class={slots().value()}>
 									<Show when={option.icon}>
-										{(icon) => <Dynamic component={icon()} width={16} height={16} aria-hidden="true" class={slots.icon()} />}
+										{(icon) => <Dynamic component={icon()} width={16} height={16} aria-hidden="true" class={slots().icon()} />}
 									</Show>
 									<Select.ItemText>{option.label}</Select.ItemText>
 								</span>

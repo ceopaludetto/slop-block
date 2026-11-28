@@ -2,21 +2,22 @@ import type { SelectOption } from "~/components/molecules/select-field";
 import type { Category, RuleSummary, Severity } from "~/utilities/rules";
 
 import { createMemo, For, Show } from "solid-js";
-import { Dynamic } from "solid-js/web";
 import { tv } from "tailwind-variants/lite";
 import BellIcon from "virtual:icons/reicon/bell";
 import ChevronRightIcon from "virtual:icons/reicon/chevron-right";
 import CodeIcon from "virtual:icons/reicon/code";
 import GridIcon from "virtual:icons/reicon/grid";
+import WandIcon from "virtual:icons/reicon/wand";
 
-import { FixLabel } from "~/components/atoms/fix-label";
+import { Badge } from "~/components/atoms/badge";
+import { IconLabel } from "~/components/atoms/icon-label";
 import { InlineText } from "~/components/atoms/inline-text";
-import { SeverityLabel } from "~/components/atoms/severity-label";
-import { classes as textLinkClasses } from "~/components/atoms/text-link";
+import { TextLink } from "~/components/atoms/text-link";
+import { LanguageList } from "~/components/molecules/language-list";
 import { SearchField } from "~/components/molecules/search-field";
 import { SelectField } from "~/components/molecules/select-field";
 import { getCategoryIcon, getLanguageIcon, getSeverityIcon } from "~/utilities/icons";
-import { getLanguage, isLanguage, languages, ruleHref } from "~/utilities/rules";
+import { isLanguage, languages, ruleHref } from "~/utilities/rules";
 import { isEntry, useRuleSearch } from "~/utilities/search";
 
 const languageOptions: SelectOption[] = [
@@ -52,10 +53,7 @@ const classes = tv({
 		badges: "flex items-center gap-1.5",
 		// From 1024px category and languages sit side by side in fixed widths, so they line up from row to row.
 		details: "hidden text-sm sm:grid sm:justify-items-end sm:gap-1.5 lg:grid-cols-[9.5rem_5.5rem] lg:items-center lg:justify-items-start lg:gap-4",
-		category: "inline-flex items-center gap-1.5 font-medium text-muted",
-		languages: "flex items-center gap-2",
-		language: "inline-flex",
-		languageLabel: "sr-only",
+		category: "font-medium text-muted",
 		chevron: "mt-1 text-muted transition-transform group-hover:translate-x-0.5 sm:mt-0",
 	},
 });
@@ -118,9 +116,9 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 						label="Search"
 						placeholder="Rule name, description or category"
 						value={search().query ?? ""}
-						onInput={(value) => navigate({
+						onInput={(event) => navigate({
 							...search(),
-							query: value || undefined,
+							query: event.currentTarget.value || undefined,
 						}, true)}
 					/>
 				</div>
@@ -128,7 +126,7 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 					label="Category"
 					options={categoryOptions()}
 					value={search().category ?? "all"}
-					onChange={(value) => navigate({
+					onValueChange={(value) => navigate({
 						...search(),
 						category: isEntry(value, properties.categories)
 							? value
@@ -139,7 +137,7 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 					label="Language"
 					options={languageOptions}
 					value={search().language ?? "all"}
-					onChange={(value) => navigate({
+					onValueChange={(value) => navigate({
 						...search(),
 						language: isLanguage(value)
 							? value
@@ -150,7 +148,7 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 					label="Severity"
 					options={severityOptions()}
 					value={search().severity ?? "all"}
-					onChange={(value) => navigate({
+					onValueChange={(value) => navigate({
 						...search(),
 						severity: isEntry(value, properties.severities)
 							? value
@@ -169,18 +167,16 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 					rules
 				</p>
 				<Show when={search().query || search().category || search().language || search().severity}>
-					<a
+					<TextLink
 						href="/"
-						class={textLinkClasses().root({
-							class: slots.clear(),
-						})}
+						class={slots.clear()}
 						onClick={(event) => {
 							event.preventDefault();
 							navigate({});
 						}}
 					>
 						Clear the filters
-					</a>
+					</TextLink>
 				</Show>
 			</div>
 			<Show when={rules().length > 0} fallback={<p class={slots.empty()}>No rule matches. Change the search or pick another category or language.</p>}>
@@ -189,28 +185,16 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 						{(rule) => {
 							const badges = () => (
 								<span class={slots.badges()}>
-									<For each={rule.severities}>{(severity) => <SeverityLabel severity={severity} size="small" />}</For>
-									<Show when={rule.fixable}><FixLabel size="small" /></Show>
-								</span>
-							);
-							const category = () => (
-								<span class={slots.category()}>
-									<Dynamic component={getCategoryIcon(rule.category.id)} width={16} height={16} aria-hidden="true" />
-									{rule.category.label}
-								</span>
-							);
-							const languages = () => (
-								<ul aria-label="Languages" class={slots.languages()}>
-									<For each={rule.languages}>
-										{(name) => (
-											<li class={slots.language()} title={getLanguage(name).label}>
-												<Dynamic component={getLanguageIcon(name)} width={16} height={16} aria-hidden="true" />
-												<span class={slots.languageLabel()}>{getLanguage(name).label}</span>
-											</li>
-										)}
+									<For each={rule.severities}>
+										{(severity) => <Badge tone={severity.tone} icon={getSeverityIcon(severity.tone)} size="small">{severity.label}</Badge>}
 									</For>
-								</ul>
+									<Show when={rule.fixable}>
+										<Badge tone="positive" icon={WandIcon} size="small">Automatic fix</Badge>
+									</Show>
+								</span>
 							);
+							const category = () => <IconLabel icon={getCategoryIcon(rule.category.id)} class={slots.category()}>{rule.category.label}</IconLabel>;
+							const languages = () => <LanguageList languages={rule.languages} />;
 
 							// The badges, category and languages render twice, once per layout; CSS shows one, and display: none keeps the other from screen readers.
 							return (
