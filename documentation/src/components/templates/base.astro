@@ -7,7 +7,7 @@ import { tv } from "tailwind-variants/lite";
 import { ThemeToggle } from "~/components/molecules/theme-toggle";
 import { SiteHeader } from "~/components/organisms/site-header";
 import { repositoryURL } from "~/utilities/rules";
-import { applyStoredTheme } from "~/utilities/theme";
+import { applyStoredColorScheme } from "~/utilities/theme";
 
 type Props = {
 	/** The document title, also used for og:title. */
@@ -19,7 +19,7 @@ type Props = {
 const classes = tv({
 	slots: {
 		body: "font-sans text-base text-ink",
-		main: "content-width flex-1 pt-[calc(72px+4rem)] pb-24",
+		main: "content-width flex-1 pt-16 pb-24",
 		footer: "border-t border-line",
 		footerContent: "content-width py-6 text-sm text-muted",
 		footerLink: "text-ink underline-offset-4 hover:underline",
@@ -40,8 +40,11 @@ const imageURL = new URL(`${pathname.match(/^\/rules\/[^/]+/)?.[0] ?? ""}/image.
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		<meta name="theme-color" content="#eef0f3" />
-		<script is:inline set:html={applyStoredTheme} />
+		<meta name="text-scale" content="scale" />
+		<meta name="color-scheme" content="light dark" />
+		<script is:inline set:html={applyStoredColorScheme} />
+		<meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />

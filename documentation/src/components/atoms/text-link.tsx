@@ -8,7 +8,8 @@ import ArrowRightIcon from "virtual:icons/reicon/arrow-right";
 const classes = tv({
 	slots: {
 		root: "group/link inline-flex min-h-11 items-center gap-2 font-medium text-ink underline decoration-line-strong decoration-1 underline-offset-[6px] transition-colors hover:text-action hover:decoration-current",
-		arrow: "transition-transform duration-200 ease-out group-hover/link:translate-x-0.5",
+		// The nudge is movement, so it only runs when the reader has not asked for reduced motion.
+		arrow: "motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover/link:translate-x-0.5",
 	},
 });
 

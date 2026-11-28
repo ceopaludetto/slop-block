@@ -1,7 +1,7 @@
 import type { SelectOption } from "~/components/molecules/select-field";
 import type { Category, RuleSummary, Severity } from "~/utilities/rules";
 
-import { createMemo, For, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, For, on, onCleanup, Show } from "solid-js";
 import { tv } from "tailwind-variants/lite";
 import BellIcon from "virtual:icons/reicon/bell";
 import ChevronRightIcon from "virtual:icons/reicon/chevron-right";
@@ -29,6 +29,8 @@ const languageOptions: SelectOption[] = [
 	})),
 ];
 
+const announcementDelay = 600;
+
 const classes = tv({
 	slots: {
 		// One row from 1280px; below, the search takes its own row above the three selects.
@@ -40,12 +42,14 @@ const classes = tv({
 		clear: "text-sm",
 		empty: "border-t border-line py-5 text-muted",
 		list: "border-t border-line",
-		item: "border-b border-line",
+		// The rule name is the entry's only link; its ::after covers the entry, so the whole row is clickable
+		// while the link's name stays the rule name. The entry draws the link's focus ring.
 		// A phone shows two columns, the entry and the chevron; from 640px the category and languages take a column between them.
-		link: "group grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 py-5 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center",
+		item: "group relative grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 border-b border-line py-5 outline-offset-2 outline-action has-[a:focus-visible]:outline-2 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center",
 		summary: "min-w-0",
 		heading: "flex flex-wrap items-center gap-x-3 gap-y-1.5",
 		name: "font-mono text-xl font-medium tracking-normal [overflow-wrap:anywhere] group-hover:underline group-hover:underline-offset-4",
+		link: "after:absolute after:inset-0 focus-visible:outline-none",
 		description: "mt-2 max-w-[62ch] leading-normal",
 		// The badges sit beside the name from 640px and join the meta line on a phone.
 		headingBadges: "hidden items-center gap-1.5 sm:flex",
@@ -54,7 +58,9 @@ const classes = tv({
 		// From 1024px category and languages sit side by side in fixed widths, so they line up from row to row.
 		details: "hidden text-sm sm:grid sm:justify-items-end sm:gap-1.5 lg:grid-cols-[9.5rem_5.5rem] lg:items-center lg:justify-items-start lg:gap-4",
 		category: "font-medium text-muted",
-		chevron: "mt-1 text-muted transition-transform group-hover:translate-x-0.5 sm:mt-0",
+		// The nudge is movement, so it only runs when the reader has not asked for reduced motion.
+		chevron: "mt-1 text-muted motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 sm:mt-0",
+		announcement: "sr-only",
 	},
 });
 
@@ -108,9 +114,18 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 			&& (!severity || rule.severities.some(({ id }) => id === severity));
 	}));
 
+	// The count changes on every keystroke, so screen readers hear it once typing pauses.
+	const [announcement, setAnnouncement] = createSignal("");
+
+	createEffect(on(() => rules().length, (count) => {
+		const timer = setTimeout(setAnnouncement, announcementDelay, `${count} of ${properties.rules.length} rules`);
+
+		onCleanup(() => clearTimeout(timer));
+	}, { defer: true }));
+
 	return (
 		<>
-			<div class={slots.filters()}>
+			<search class={slots.filters()}>
 				<div class={slots.search()}>
 					<SearchField
 						label="Search"
@@ -155,9 +170,9 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 							: undefined,
 					})}
 				/>
-			</div>
+			</search>
 			<div class={slots.status()}>
-				<p role="status" aria-live="polite" class={slots.count()}>
+				<p class={slots.count()}>
 					{rules().length}
 					{" "}
 					of
@@ -166,6 +181,7 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 					{" "}
 					rules
 				</p>
+				<p role="status" class={slots.announcement()}>{announcement()}</p>
 				<Show when={search().query || search().category || search().language || search().severity}>
 					<TextLink
 						href="/"
@@ -199,25 +215,25 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 							// The badges, category and languages render twice, once per layout; CSS shows one, and display: none keeps the other from screen readers.
 							return (
 								<li class={slots.item()}>
-									<a href={ruleHref(rule.name, search().language)} class={slots.link()}>
-										<div class={slots.summary()}>
-											<div class={slots.heading()}>
-												<h2 class={slots.name()}>{rule.name}</h2>
-												<div class={slots.headingBadges()}>{badges()}</div>
-											</div>
-											<p class={slots.description()}><InlineText text={rule.description} /></p>
-											<div class={slots.meta()}>
-												{badges()}
-												{category()}
-												{languages()}
-											</div>
+									<div class={slots.summary()}>
+										<div class={slots.heading()}>
+											<h2 class={slots.name()}>
+												<a href={ruleHref(rule.name, search().language)} class={slots.link()}>{rule.name}</a>
+											</h2>
+											<div class={slots.headingBadges()}>{badges()}</div>
 										</div>
-										<div class={slots.details()}>
+										<p class={slots.description()}><InlineText text={rule.description} /></p>
+										<div class={slots.meta()}>
+											{badges()}
 											{category()}
 											{languages()}
 										</div>
-										<ChevronRightIcon width={17} height={17} aria-hidden="true" class={slots.chevron()} />
-									</a>
+									</div>
+									<div class={slots.details()}>
+										{category()}
+										{languages()}
+									</div>
+									<ChevronRightIcon width={17} height={17} aria-hidden="true" class={slots.chevron()} />
 								</li>
 							);
 						}}

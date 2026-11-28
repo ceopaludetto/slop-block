@@ -1,39 +1,51 @@
-import { createSignal, onMount, Show } from "solid-js";
+import { onCleanup, onMount } from "solid-js";
+import { tv } from "tailwind-variants/lite";
 import MoonIcon from "virtual:icons/reicon/moon";
 import SunIcon from "virtual:icons/reicon/sun";
 
 import { IconButton } from "~/components/atoms/icon-button";
 import { Tooltip } from "~/components/molecules/tooltip";
-import { storeTheme } from "~/utilities/theme";
+import { followStoredColorScheme, toggleColorScheme } from "~/utilities/theme";
+
+const classes = tv({
+	slots: {
+		// The markup holds both actions; CSS shows the one for the scheme on screen, so the toggle
+		// stays right when the system scheme changes, with or without script.
+		toDark: "inline-flex dark:hidden",
+		toLight: "hidden dark:inline-flex",
+		label: "sr-only",
+	},
+});
 
 /**
- * A pressed toggle for the dark grade, with a tooltip that names the theme it switches to. The head
- * script applies the stored theme before the first paint, so the toggle reads it from the page when
- * it mounts. Hydrate it with `client:load`.
+ * Switches to the colour scheme opposite the one on screen, with a tooltip that names the action.
+ * The page follows the system's scheme until the toggle pins the other one (src/utilities/theme.ts).
+ * Hydrate it with `client:load`.
  */
 export function ThemeToggle() {
-	const [dark, setDark] = createSignal(false);
+	const slots = classes();
 
-	onMount(() => setDark(document.documentElement.dataset.theme === "dark"));
-
-	function toggle() {
-		setDark(!dark());
-		storeTheme(dark()
-			? "dark"
-			: "light");
-	}
+	onMount(() => onCleanup(followStoredColorScheme()));
 
 	return (
 		<Tooltip
-			content={dark()
-				? "Switch to the light theme"
-				: "Switch to the dark theme"}
+			content={(
+				<>
+					<span class={slots.toDark()}>Switch to the dark theme</span>
+					<span class={slots.toLight()}>Switch to the light theme</span>
+				</>
+			)}
 		>
 			{(triggerProperties) => (
-				<IconButton {...triggerProperties({ onClick: toggle })} aria-label="Dark theme" aria-pressed={dark()}>
-					<Show when={dark()} fallback={<MoonIcon width={18} height={18} aria-hidden="true" />}>
+				<IconButton {...triggerProperties({ onClick: toggleColorScheme })}>
+					<span class={slots.toDark()}>
+						<MoonIcon width={18} height={18} aria-hidden="true" />
+						<span class={slots.label()}>Switch to the dark theme</span>
+					</span>
+					<span class={slots.toLight()}>
 						<SunIcon width={18} height={18} aria-hidden="true" />
-					</Show>
+						<span class={slots.label()}>Switch to the light theme</span>
+					</span>
 				</IconButton>
 			)}
 		</Tooltip>

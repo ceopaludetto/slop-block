@@ -2,7 +2,7 @@ import type { TabsRootProps } from "@ark-ui/solid/tabs";
 import type { LanguageName } from "~/utilities/rules";
 
 import { Tabs } from "@ark-ui/solid/tabs";
-import { createEffect, createSignal, For, splitProps } from "solid-js";
+import { createEffect, createSignal, For, onCleanup, onMount, splitProps } from "solid-js";
 import { tv } from "tailwind-variants/lite";
 
 import { SelectField } from "~/components/molecules/select-field";
@@ -18,6 +18,18 @@ const panels = [
 
 type PanelName = (typeof panels)[number]["id"];
 
+/** Lets keyboard users reach and scroll the code blocks on show that are wider than the window. */
+function makeScrollableCodeFocusable() {
+	for (const block of document.querySelectorAll<HTMLElement>("pre.shiki")) {
+		const scrollable = !block.closest("[hidden]") && block.scrollWidth > block.clientWidth;
+
+		block.toggleAttribute("tabindex", scrollable);
+
+		if (scrollable)
+			block.tabIndex = 0;
+	}
+}
+
 function isPanel(value: string): value is PanelName {
 	return panels.some((entry) => entry.id === value);
 }
@@ -29,7 +41,9 @@ const classes = tv({
 	slots: {
 		root: "flex w-full min-w-0 items-center justify-between gap-4 pr-2 pl-4",
 		tabs: "flex gap-5 self-stretch",
-		tab: "-mb-px flex cursor-pointer items-center gap-1.5 border-b-2 border-transparent text-sm font-medium text-window-muted transition-colors hover:text-window-ink data-selected:border-window-ink data-selected:text-window-ink",
+		// The selected tab's underline is a border on a pseudo-element: forced colours keep borders but would
+		// also draw a transparent one on every tab.
+		tab: "relative flex cursor-pointer items-center gap-1.5 text-sm font-medium text-window-muted transition-colors hover:text-window-ink data-selected:text-window-ink data-selected:after:absolute data-selected:after:inset-x-0 data-selected:after:-bottom-px data-selected:after:border-b-2 data-selected:after:border-current",
 		count: "font-normal text-window-muted tabular-nums",
 	},
 });
@@ -58,6 +72,15 @@ export function RuleExamplesControls(properties: RuleExamplesControlsProperties)
 
 		for (const element of document.querySelectorAll<HTMLElement>("[data-panel]"))
 			element.hidden = element.dataset.panel !== panel();
+
+		makeScrollableCodeFocusable();
+	});
+
+	onMount(() => {
+		const observer = new ResizeObserver(makeScrollableCodeFocusable);
+
+		observer.observe(document.documentElement);
+		onCleanup(() => observer.disconnect());
 	});
 
 	return (
