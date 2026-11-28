@@ -1,9 +1,9 @@
 name: CI
 run-name: CI (${{ github.event.pull_request.title }})
 
+# Every pull request runs, so the upper layers of a stack are checked before they retarget main.
 on:
   pull_request:
-    branches: [main]
 
 env:
   CI: true
@@ -27,3 +27,43 @@ jobs:
 
       - name: Run Rule Tests
         run: ast-grep test
+
+  documentation:
+    name: Build Documentation Site
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: documentation
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Install ast-grep
+        run: npm install --global @ast-grep/cli@0.51.3
+
+      - name: Install Dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Check Types
+        run: bun run check
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Scan with the Repository's Rules
+        run: ast-grep scan --error src
+
+      - name: Build
+        run: bun run build
