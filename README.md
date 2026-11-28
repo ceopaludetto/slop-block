@@ -11,7 +11,7 @@ Install ast-grep and clone the rules:
 ```sh
 brew install ast-grep
 export SLOP_BLOCK="$HOME/slop-block"
-git clone https://github.com/ceopaludetto/ast-grep-rules.git "$SLOP_BLOCK"
+git clone https://github.com/ceopaludetto/slop-block.git "$SLOP_BLOCK"
 ```
 
 `SLOP_BLOCK` can be any path. Add the export to your shell profile to keep it in new shells.
