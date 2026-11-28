@@ -1,22 +1,17 @@
 import { createSignal, onMount, Show } from "solid-js";
-import { tv } from "tailwind-variants/lite";
 import MoonIcon from "virtual:icons/reicon/moon";
 import SunIcon from "virtual:icons/reicon/sun";
 
+import { classes as repositoryLinkClasses } from "~/components/atoms/repository-link";
 import { storeTheme } from "~/utilities/theme";
-
-const classes = tv({
-	slots: {
-		root: "inline-grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-line-strong text-ink transition-colors hover:bg-ink/6",
-	},
-});
 
 /**
  * A pressed toggle for the dark grade. The head script applies the stored theme before the first
- * paint, so the toggle reads it from the page when it mounts. Hydrate it with `client:load`.
+ * paint, so the toggle reads it from the page when it mounts. It looks like the repository link
+ * beside it. Hydrate it with `client:load`.
  */
 export function ThemeToggle() {
-	const slots = classes();
+	const slots = repositoryLinkClasses();
 	const [dark, setDark] = createSignal(false);
 
 	onMount(() => setDark(document.documentElement.dataset.theme === "dark"));
