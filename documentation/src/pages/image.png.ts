@@ -7,5 +7,5 @@ import { drawPageImage } from "~/utilities/open-graph";
 export const GET = (async () => {
 	const catalog = await getCatalog();
 
-	return drawPageImage("Lint rules for code written by agents", `${catalog.length} ast-grep rules for Rust, TypeScript, Dart and Java`);
+	return drawPageImage("Lint rules for code written by agents", `${catalog.length} ast-grep rules for`);
 }) satisfies APIRoute;
