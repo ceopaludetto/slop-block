@@ -1,3 +1,7 @@
+import type { HTMLArkProps } from "@ark-ui/solid/factory";
+
+import { ark } from "@ark-ui/solid/factory";
+import { createUniqueId, splitProps } from "solid-js";
 import { tv } from "tailwind-variants/lite";
 import SearchIcon from "virtual:icons/reicon/search";
 
@@ -11,31 +15,32 @@ const classes = tv({
 	},
 });
 
-type SearchFieldProperties = {
+type SearchFieldProperties = HTMLArkProps<"input"> & {
 	label: string;
-	placeholder?: string;
-	value: string;
-	onInput: (value: string) => void;
 };
 
-/** A labelled search input with a search glyph, styled like the selects beside it. */
+/**
+ * A labelled search input with a search glyph, styled like the selects. Every property but `label`
+ * goes to the input, which gets a generated `id` when none is given.
+ */
 export function SearchField(properties: SearchFieldProperties) {
 	const slots = classes();
+	const [local, rest] = splitProps(properties, ["label", "id", "class"]);
+	const fallbackId = createUniqueId();
+	const id = () => local.id ?? fallbackId;
 
 	return (
 		<div class={slots.root()}>
-			<label for="rule-search" class={slots.label()}>{properties.label}</label>
+			<label for={id()} class={slots.label()}>{local.label}</label>
 			<div class={slots.control()}>
 				<SearchIcon width={16} height={16} aria-hidden="true" class={slots.icon()} />
-				<input
-					id="rule-search"
+				<ark.input
+					id={id()}
 					type="search"
 					autocomplete="off"
 					spellcheck={false}
-					placeholder={properties.placeholder}
-					value={properties.value}
-					onInput={(event) => properties.onInput(event.currentTarget.value)}
-					class={slots.input()}
+					class={slots.input({ class: local.class })}
+					{...rest}
 				/>
 			</div>
 		</div>

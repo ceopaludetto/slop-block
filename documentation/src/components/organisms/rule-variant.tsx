@@ -1,6 +1,8 @@
+import type { HTMLArkProps } from "@ark-ui/solid/factory";
 import type { Variant } from "~/utilities/rules";
 
-import { For, Show } from "solid-js";
+import { ark } from "@ark-ui/solid/factory";
+import { For, Show, splitProps } from "solid-js";
 import { tv } from "tailwind-variants/lite";
 
 const classes = tv({
@@ -13,9 +15,8 @@ const classes = tv({
 	},
 });
 
-type RuleVariantProperties = {
+type RuleVariantProperties = HTMLArkProps<"div"> & {
 	variant: Variant;
-	hidden: boolean;
 };
 
 /**
@@ -25,10 +26,11 @@ type RuleVariantProperties = {
  */
 export function RuleVariant(properties: RuleVariantProperties) {
 	const slots = classes();
-	const variant = properties.variant;
+	const [local, rest] = splitProps(properties, ["variant"]);
+	const variant = local.variant;
 
 	return (
-		<div data-language={variant.language} data-tone={variant.severity.tone} hidden={properties.hidden}>
+		<ark.div data-language={variant.language} data-tone={variant.severity.tone} {...rest}>
 			<div role="tabpanel" id={`reported-${variant.language}`} aria-labelledby="tab-reported" data-panel="reported" class={slots.panel()}>
 				<For each={variant.reported} fallback={<p class={slots.empty()}>No reported examples are recorded.</p>}>
 					{(example) => (
@@ -55,6 +57,6 @@ export function RuleVariant(properties: RuleVariantProperties) {
 					{(code) => <div class={slots.example()} innerHTML={code} />}
 				</For>
 			</div>
-		</div>
+		</ark.div>
 	);
 }

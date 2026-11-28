@@ -1,4 +1,7 @@
-import { createSignal } from "solid-js";
+import type { HTMLArkProps } from "@ark-ui/solid/factory";
+
+import { ark } from "@ark-ui/solid/factory";
+import { createSignal, splitProps } from "solid-js";
 import { tv } from "tailwind-variants/lite";
 import CheckIcon from "virtual:icons/reicon/check";
 import CopyIcon from "virtual:icons/reicon/copy";
@@ -9,21 +12,22 @@ const classes = tv({
 	},
 });
 
-type CopyButtonProperties = {
+type CopyButtonProperties = HTMLArkProps<"button"> & {
 	/** The accessible name, such as "Copy the ignore comment". */
-	label: string;
+	"aria-label": string;
 	/** A selector for the element whose text is copied; the first match outside a hidden element wins. */
-	target: string;
+	"target": string;
 };
 
 /** Copies the text of the visible element that `target` selects. Hydrate it with `client:visible`. */
 export function CopyButton(properties: CopyButtonProperties) {
 	const slots = classes();
+	const [local, rest] = splitProps(properties, ["target", "class"]);
 	const [copied, setCopied] = createSignal(false);
 
 	async function copy() {
 		const element = [
-			...document.querySelectorAll<HTMLElement>(properties.target),
+			...document.querySelectorAll<HTMLElement>(local.target),
 		].find((candidate) => !candidate.closest("[hidden]"));
 
 		if (!element)
@@ -35,7 +39,7 @@ export function CopyButton(properties: CopyButtonProperties) {
 	}
 
 	return (
-		<button type="button" class={slots.root()} aria-label={properties.label} onClick={() => void copy()}>
+		<ark.button type="button" class={slots.root({ class: local.class })} onClick={() => void copy()} {...rest}>
 			{copied()
 				? <CheckIcon width={14} height={14} aria-hidden="true" />
 				: <CopyIcon width={14} height={14} aria-hidden="true" />}
@@ -44,6 +48,6 @@ export function CopyButton(properties: CopyButtonProperties) {
 					? "Copied"
 					: "Copy"}
 			</span>
-		</button>
+		</ark.button>
 	);
 }

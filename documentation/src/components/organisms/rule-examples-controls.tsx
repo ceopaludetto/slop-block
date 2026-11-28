@@ -1,6 +1,8 @@
+import type { HTMLArkProps } from "@ark-ui/solid/factory";
 import type { LanguageName } from "~/utilities/rules";
 
-import { createEffect, createSignal, For } from "solid-js";
+import { ark } from "@ark-ui/solid/factory";
+import { createEffect, createSignal, For, splitProps } from "solid-js";
 import { tv } from "tailwind-variants/lite";
 
 import { SelectField } from "~/components/molecules/select-field";
@@ -34,7 +36,7 @@ const classes = tv({
 	},
 });
 
-type RuleExamplesControlsProperties = {
+type RuleExamplesControlsProperties = HTMLArkProps<"div"> & {
 	languages: LanguageName[];
 	counts: Record<string, ExampleCounts>;
 };
@@ -46,9 +48,10 @@ type RuleExamplesControlsProperties = {
  * Hydrate it with `client:load`.
  */
 export function RuleExamplesControls(properties: RuleExamplesControlsProperties) {
+	const [local, rest] = splitProps(properties, ["languages", "counts", "class"]);
 	const [search, navigate] = useRuleSearch();
 	const [panel, setPanel] = createSignal<PanelName>("reported");
-	const language = () => properties.languages.find((name) => name === search().language) ?? properties.languages[0]!;
+	const language = () => local.languages.find((name) => name === search().language) ?? local.languages[0]!;
 
 	createEffect(() => {
 		for (const element of document.querySelectorAll<HTMLElement>("[data-language]"))
@@ -71,7 +74,7 @@ export function RuleExamplesControls(properties: RuleExamplesControlsProperties)
 	}
 
 	return (
-		<div class={classes().root()}>
+		<ark.div class={classes().root({ class: local.class })} {...rest}>
 			<div role="tablist" aria-label="Examples" class={classes().tabs()} onKeyDown={selectWithKeyboard}>
 				<For each={panels}>
 					{(entry) => {
@@ -93,7 +96,7 @@ export function RuleExamplesControls(properties: RuleExamplesControlsProperties)
 								onClick={() => setPanel(entry.id)}
 							>
 								{entry.label}
-								<span class={classes().count()}>{properties.counts[language()]?.[entry.id] ?? 0}</span>
+								<span class={classes().count()}>{local.counts[language()]?.[entry.id] ?? 0}</span>
 							</button>
 						);
 					}}
@@ -102,18 +105,18 @@ export function RuleExamplesControls(properties: RuleExamplesControlsProperties)
 			<SelectField
 				compact
 				label="Language"
-				options={properties.languages.map((name) => ({
+				options={local.languages.map((name) => ({
 					value: name,
 					label: getLanguage(name).label,
 					icon: getLanguageIcon(name),
 				}))}
 				value={language()}
-				onChange={(value) => navigate({
+				onValueChange={(value) => navigate({
 					language: isLanguage(value)
 						? value
 						: undefined,
 				})}
 			/>
-		</div>
+		</ark.div>
 	);
 }
