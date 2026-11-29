@@ -1,0 +1,62 @@
+id: require-sorted-named-imports-typescript
+snapshots:
+  "import beta, { gamma, alpha } from \"alpha\";\n":
+    labels:
+    - source: alpha
+      style: primary
+      start: 22
+      end: 27
+    - source: gamma
+      style: secondary
+      start: 15
+      end: 20
+  "import {\n\tgamma,\n\tbeta,\n\talpha,\n} from \"alpha\";\n":
+    labels:
+    - source: beta
+      style: primary
+      start: 18
+      end: 22
+    - source: gamma
+      style: secondary
+      start: 10
+      end: 15
+  "import { Tooltip as Root, Anchor } from \"ark\";\n":
+    labels:
+    - source: Anchor
+      style: primary
+      start: 26
+      end: 32
+    - source: Tooltip as Root
+      style: secondary
+      start: 9
+      end: 24
+  "import { beta, alpha } from \"alpha\";\n":
+    labels:
+    - source: alpha
+      style: primary
+      start: 15
+      end: 20
+    - source: beta
+      style: secondary
+      start: 9
+      end: 13
+  "import { beta, type Alpha } from \"alpha\";\n":
+    labels:
+    - source: type Alpha
+      style: primary
+      start: 15
+      end: 25
+    - source: beta
+      style: secondary
+      start: 9
+      end: 13
+  "import { gamma, Alpha } from \"alpha\";\n":
+    labels:
+    - source: Alpha
+      style: primary
+      start: 16
+      end: 21
+    - source: gamma
+      style: secondary
+      start: 9
+      end: 14

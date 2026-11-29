@@ -1,0 +1,191 @@
+id: require-sorted-named-imports-typescript
+language: tsx
+severity: hint
+message: 'Sort the names in this import list alphabetically'
+note: |
+  Sort the names between the braces alphabetically, ignoring case, by the name the file uses: the alias in `Tooltip as Root`, not the exported name. A `type` modifier does not change the position.
+  ast-grep cannot compare two names, so the check only reports a name whose first letter comes before the first letter of the name above it. Two names that share a first letter are never reported; order them by hand.
+metadata:
+  rule: require-sorted-named-imports
+  category: organization
+  description: 'Sort the names in an import list alphabetically by local name, ignoring case. The check compares first letters only.'
+ignores:
+  - '**/*.d.ts'
+rule:
+  kind: import_specifier
+  any:
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?a[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[b-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?b[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[c-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?c[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[d-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?d[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[e-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?e[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[f-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?f[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[g-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?g[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[h-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?h[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[i-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?i[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[j-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?j[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[k-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?k[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[l-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?l[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[m-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?m[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[n-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?n[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[o-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?o[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[p-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?p[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[q-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?q[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[r-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?r[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[s-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?s[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[t-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?t[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[u-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?u[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[v-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?v[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[w-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?w[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[x-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?x[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[y-z][\w$]*$'
+    - all:
+        - regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?y[\w$]*$'
+        - follows:
+            kind: import_specifier
+            stopBy:
+              kind: import_specifier
+            regex: '(?i)^(?:type\s+)?(?:[\w$]+\s+as\s+)?[z-z][\w$]*$'

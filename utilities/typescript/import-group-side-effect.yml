@@ -1,0 +1,12 @@
+id: typescript-import-group-side-effect
+language: tsx
+rule:
+  all:
+    - kind: import_statement
+    - not:
+        has:
+          any:
+            - kind: import_clause
+            - kind: import_require_clause
+    - not:
+        matches: typescript-import-group-virtual

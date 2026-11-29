@@ -1,0 +1,74 @@
+id: require-import-group-order-typescript
+valid:
+  - |
+    import "./polyfill";
+
+    import type { Alpha } from "~/alpha";
+    import type { Beta } from "beta";
+
+    import { readFile } from "node:fs";
+    import { serve } from "bun";
+
+    import { zod } from "zod";
+    import legacy = require("legacy");
+
+    import { root } from ".";
+
+    import { gamma } from "../gamma";
+    import { delta } from "./delta";
+    import { epsilon } from "~/epsilon";
+
+    import Icon from "virtual:icons/alpha";
+    import "virtual:uno.css";
+
+    export const value = 1;
+  - |
+    import { epsilon } from "~/epsilon";
+    import { delta } from "./delta";
+    import { gamma } from "../gamma";
+  - |
+    import { zod } from "zod";
+  - |
+    const value = 1;
+  - |
+    import { zod } from "zod";
+
+    declare module "zod" {
+    	import { readFile } from "node:fs";
+    }
+  - |
+    import { zod } from 'zod';
+
+    const lazy = import("./lazy");
+invalid:
+  - |
+    import { zod } from "zod"; // pinned
+    import type { Alpha } from "~/alpha";
+  - |
+    import Icon from "virtual:icons/alpha";
+    import { delta } from "./delta";
+    import { epsilon } from "~/epsilon";
+  - |
+    import { zod } from "zod";
+    import type { Alpha } from "~/alpha";
+  - |
+    import { zod } from "zod";
+    import { readFile } from "node:fs";
+  - |
+    import { epsilon } from "~/epsilon";
+    import { zod } from "zod";
+  - |
+    import Icon from "virtual:icons/alpha";
+    import { zod } from "zod";
+  - |
+    import { zod } from "zod";
+    import "./polyfill";
+  - |
+    import { delta } from "./delta";
+    import { root } from "./index";
+  - |
+    import { delta } from "./delta";
+    import { root } from ".";
+  - |
+    import "virtual:uno.css";
+    import { delta } from "./delta";

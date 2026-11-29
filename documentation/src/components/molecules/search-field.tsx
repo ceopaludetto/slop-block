@@ -3,6 +3,7 @@ import type { HTMLArkProps } from "@ark-ui/solid/factory";
 import { ark } from "@ark-ui/solid/factory";
 import { createUniqueId, splitProps } from "solid-js";
 import { tv } from "tailwind-variants/lite";
+
 import SearchIcon from "virtual:icons/reicon/search";
 
 const classes = tv({

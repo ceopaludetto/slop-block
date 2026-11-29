@@ -1,0 +1,38 @@
+id: require-sorted-named-imports-typescript
+valid:
+  - |
+    import { alpha, beta, gamma } from "alpha";
+  - |
+    import { Alpha, beta, Gamma } from "alpha";
+  - |
+    import { TooltipPositioner as Positioner, Tooltip, TooltipTrigger as Trigger } from "ark";
+  - |
+    import { type Alpha, beta } from "alpha";
+  - |
+    import { onMount, onCleanup } from "solid";
+  - |
+    import { alpha } from "alpha";
+  - |
+    import beta, { alpha, gamma } from "alpha";
+  - |
+    import {
+    	alpha,
+    	beta,
+    } from "alpha";
+invalid:
+  - |
+    import { beta, alpha } from "alpha";
+  - |
+    import { gamma, Alpha } from "alpha";
+  - |
+    import { Tooltip as Root, Anchor } from "ark";
+  - |
+    import { beta, type Alpha } from "alpha";
+  - |
+    import beta, { gamma, alpha } from "alpha";
+  - |
+    import {
+    	gamma,
+    	beta,
+    	alpha,
+    } from "alpha";

@@ -5,10 +5,6 @@ import type { JSX } from "solid-js";
 import { ark } from "@ark-ui/solid/factory";
 import { For, Show, splitProps } from "solid-js";
 import { tv } from "tailwind-variants/lite";
-import GitHubIcon from "virtual:icons/devicon/github";
-import ArrowLeftIcon from "virtual:icons/reicon/arrow-left";
-import ChevronRightIcon from "virtual:icons/reicon/chevron-right";
-import WandIcon from "virtual:icons/reicon/wand";
 
 import { Badge } from "~/components/atoms/badge";
 import { ButtonLink } from "~/components/atoms/button-link";
@@ -17,6 +13,11 @@ import { CodeWindow, CodeWindowFooter, CodeWindowHeader } from "~/components/mol
 import { RuleVariant } from "~/components/organisms/rule-variant";
 import { getSeverityIcon } from "~/utilities/icons";
 import { ruleHref, ruleSourceURL } from "~/utilities/rules";
+
+import GitHubIcon from "virtual:icons/devicon/github";
+import ArrowLeftIcon from "virtual:icons/reicon/arrow-left";
+import ChevronRightIcon from "virtual:icons/reicon/chevron-right";
+import WandIcon from "virtual:icons/reicon/wand";
 
 const classes = tv({
 	slots: {

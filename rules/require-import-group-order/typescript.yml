@@ -1,0 +1,80 @@
+id: require-import-group-order-typescript
+language: tsx
+severity: warning
+message: 'Move this import above the imports of the groups that follow it'
+note: |
+  Order imports by group, top to bottom:
+  1. side-effect imports such as `import './polyfill';`
+  2. type imports (`import type`)
+  3. built-in modules (`node:` and `bun:` prefixes, and `bun`)
+  4. external packages
+  5. index imports (`.`, `./`, `./index`)
+  6. internal and relative imports (`~/`, `./`, `../`)
+  7. virtual modules (`virtual:`)
+  The check reads the statements one by one and does not sort them alphabetically; keep each group alphabetical by hand or with your formatter.
+metadata:
+  rule: require-import-group-order
+  category: organization
+  description: 'Order imports by group: side-effect, type, built-in, external, index, then internal and relative, then virtual modules.'
+ignores:
+  - '**/*.d.ts'
+rule:
+  kind: import_statement
+  any:
+    - all:
+        - matches: typescript-import-group-side-effect
+        - follows:
+            stopBy:
+              kind: import_statement
+            any:
+              - matches: typescript-import-group-type
+              - matches: typescript-import-group-builtin
+              - matches: typescript-import-group-external
+              - matches: typescript-import-group-index
+              - matches: typescript-import-group-mixed
+              - matches: typescript-import-group-virtual
+    - all:
+        - matches: typescript-import-group-type
+        - follows:
+            stopBy:
+              kind: import_statement
+            any:
+              - matches: typescript-import-group-builtin
+              - matches: typescript-import-group-external
+              - matches: typescript-import-group-index
+              - matches: typescript-import-group-mixed
+              - matches: typescript-import-group-virtual
+    - all:
+        - matches: typescript-import-group-builtin
+        - follows:
+            stopBy:
+              kind: import_statement
+            any:
+              - matches: typescript-import-group-external
+              - matches: typescript-import-group-index
+              - matches: typescript-import-group-mixed
+              - matches: typescript-import-group-virtual
+    - all:
+        - matches: typescript-import-group-external
+        - follows:
+            stopBy:
+              kind: import_statement
+            any:
+              - matches: typescript-import-group-index
+              - matches: typescript-import-group-mixed
+              - matches: typescript-import-group-virtual
+    - all:
+        - matches: typescript-import-group-index
+        - follows:
+            stopBy:
+              kind: import_statement
+            any:
+              - matches: typescript-import-group-mixed
+              - matches: typescript-import-group-virtual
+    - all:
+        - matches: typescript-import-group-mixed
+        - follows:
+            stopBy:
+              kind: import_statement
+            any:
+              - matches: typescript-import-group-virtual

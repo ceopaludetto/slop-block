@@ -3,6 +3,7 @@ import type { HTMLArkProps } from "@ark-ui/solid/factory";
 import { ark } from "@ark-ui/solid/factory";
 import { Show, splitProps } from "solid-js";
 import { tv } from "tailwind-variants/lite";
+
 import ArrowRightIcon from "virtual:icons/reicon/arrow-right";
 
 const classes = tv({

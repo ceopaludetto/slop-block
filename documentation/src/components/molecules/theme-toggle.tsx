@@ -1,11 +1,12 @@
 import { onCleanup, onMount } from "solid-js";
 import { tv } from "tailwind-variants/lite";
-import MoonIcon from "virtual:icons/reicon/moon";
-import SunIcon from "virtual:icons/reicon/sun";
 
 import { IconButton } from "~/components/atoms/icon-button";
 import { Tooltip } from "~/components/molecules/tooltip";
 import { followStoredColorScheme, toggleColorScheme } from "~/utilities/theme";
+
+import MoonIcon from "virtual:icons/reicon/moon";
+import SunIcon from "virtual:icons/reicon/sun";
 
 const classes = tv({
 	slots: {

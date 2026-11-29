@@ -1,0 +1,8 @@
+id: typescript-import-group-type
+language: tsx
+rule:
+  all:
+    - kind: import_statement
+    - regex: '^import\s+type[\s{*]'
+    - not:
+        matches: typescript-import-group-virtual

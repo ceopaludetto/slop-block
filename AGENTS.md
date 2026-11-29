@@ -71,7 +71,7 @@ metadata:
 - A rule needs a positive matcher (`kind` or `pattern`); `regex` and `not` alone are rejected.
 - `inside`, `has`, `follows` and `precedes` default to `stopBy: neighbor`, meaning the direct parent, child or sibling. Use `stopBy: end` to search further.
 - Metavariables must be captured before they are used. When a relational rule reuses a metavariable, put the rules in `all` in that order; keys in the same rule object do not run in a fixed order.
-- Shared node lists live in `utilities/`: `<language>-function-body`, `<language>-loop-body`, `<language>-statement` and `typescript-parameter-type`. Use them through `matches` instead of copying kinds.
+- Shared node lists live in `utilities/`: `<language>-function-body`, `<language>-loop-body`, `<language>-statement`, `typescript-parameter-type`, `typescript-import-value` and the seven `typescript-import-group-*` import groups (`side-effect`, `type`, `builtin`, `external`, `index`, `mixed` and `virtual`). Use them through `matches` instead of copying kinds.
 - Dart rules ignore generated files (`**/*.g.dart`, `**/*.gr.dart`, `**/*.freezed.dart`, `**/__generated__/**`). TypeScript rules ignore `**/*.d.ts`.
 - Add a `fix` only when the rewrite is always correct. Only `require-explicit-return` and `no-single-statement-braces` have one today.
 

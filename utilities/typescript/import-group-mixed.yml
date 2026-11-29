@@ -1,0 +1,11 @@
+id: typescript-import-group-mixed
+language: tsx
+rule:
+  all:
+    - matches: typescript-import-value
+    - has:
+        field: source
+        kind: string
+        regex: '^["''](~/|\.)'
+    - not:
+        matches: typescript-import-group-index

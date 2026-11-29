@@ -1,0 +1,102 @@
+id: require-import-group-order-typescript
+snapshots:
+  "import \"virtual:uno.css\";\nimport { delta } from \"./delta\";\n":
+    labels:
+    - source: import { delta } from "./delta";
+      style: primary
+      start: 26
+      end: 58
+    - source: import "virtual:uno.css";
+      style: secondary
+      start: 0
+      end: 25
+  "import Icon from \"virtual:icons/alpha\";\nimport { delta } from \"./delta\";\nimport { epsilon } from \"~/epsilon\";\n":
+    labels:
+    - source: import { delta } from "./delta";
+      style: primary
+      start: 40
+      end: 72
+    - source: import Icon from "virtual:icons/alpha";
+      style: secondary
+      start: 0
+      end: 39
+  "import Icon from \"virtual:icons/alpha\";\nimport { zod } from \"zod\";\n":
+    labels:
+    - source: import { zod } from "zod";
+      style: primary
+      start: 40
+      end: 66
+    - source: import Icon from "virtual:icons/alpha";
+      style: secondary
+      start: 0
+      end: 39
+  "import { delta } from \"./delta\";\nimport { root } from \".\";\n":
+    labels:
+    - source: import { root } from ".";
+      style: primary
+      start: 33
+      end: 58
+    - source: import { delta } from "./delta";
+      style: secondary
+      start: 0
+      end: 32
+  "import { delta } from \"./delta\";\nimport { root } from \"./index\";\n":
+    labels:
+    - source: import { root } from "./index";
+      style: primary
+      start: 33
+      end: 64
+    - source: import { delta } from "./delta";
+      style: secondary
+      start: 0
+      end: 32
+  "import { epsilon } from \"~/epsilon\";\nimport { zod } from \"zod\";\n":
+    labels:
+    - source: import { zod } from "zod";
+      style: primary
+      start: 37
+      end: 63
+    - source: import { epsilon } from "~/epsilon";
+      style: secondary
+      start: 0
+      end: 36
+  "import { zod } from \"zod\";\nimport \"./polyfill\";\n":
+    labels:
+    - source: import "./polyfill";
+      style: primary
+      start: 27
+      end: 47
+    - source: import { zod } from "zod";
+      style: secondary
+      start: 0
+      end: 26
+  "import { zod } from \"zod\";\nimport type { Alpha } from \"~/alpha\";\n":
+    labels:
+    - source: import type { Alpha } from "~/alpha";
+      style: primary
+      start: 27
+      end: 64
+    - source: import { zod } from "zod";
+      style: secondary
+      start: 0
+      end: 26
+  "import { zod } from \"zod\";\nimport { readFile } from \"node:fs\";\n":
+    labels:
+    - source: import { readFile } from "node:fs";
+      style: primary
+      start: 27
+      end: 62
+    - source: import { zod } from "zod";
+      style: secondary
+      start: 0
+      end: 26
+  "import { zod } from \"zod\"; // pinned\nimport type { Alpha } from \"~/alpha\";\n":
+    labels:
+    - source: import type { Alpha } from "~/alpha";
+      style: primary
+      start: 37
+      end: 74
+    - source: import { zod } from "zod";
+      style: secondary
+      start: 0
+      end: 26
