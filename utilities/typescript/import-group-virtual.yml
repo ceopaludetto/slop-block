@@ -1,0 +1,8 @@
+id: typescript-import-group-virtual
+language: tsx
+rule:
+  kind: import_statement
+  has:
+    field: source
+    kind: string
+    regex: '^["'']virtual:'

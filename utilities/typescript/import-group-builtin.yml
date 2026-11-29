@@ -1,0 +1,9 @@
+id: typescript-import-group-builtin
+language: tsx
+rule:
+  all:
+    - matches: typescript-import-value
+    - has:
+        field: source
+        kind: string
+        regex: '^["'']((node|bun):|bun["''])'

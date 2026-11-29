@@ -1,0 +1,13 @@
+id: typescript-import-value
+language: tsx
+rule:
+  all:
+    - kind: import_statement
+    - has:
+        any:
+          - kind: import_clause
+          - kind: import_require_clause
+    - not:
+        regex: '^import\s+type[\s{*]'
+    - not:
+        matches: typescript-import-group-virtual

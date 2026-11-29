@@ -4,10 +4,11 @@ import type { JSX } from "solid-js";
 import { ark } from "@ark-ui/solid/factory";
 import { splitProps } from "solid-js";
 import { tv } from "tailwind-variants/lite";
-import GitHubIcon from "virtual:icons/devicon/github";
 
 import { IconLink } from "~/components/atoms/icon-link";
 import { Tooltip } from "~/components/molecules/tooltip";
+
+import GitHubIcon from "virtual:icons/devicon/github";
 
 const classes = tv({
 	slots: {

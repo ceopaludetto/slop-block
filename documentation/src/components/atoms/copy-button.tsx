@@ -3,6 +3,7 @@ import type { HTMLArkProps } from "@ark-ui/solid/factory";
 import { ark } from "@ark-ui/solid/factory";
 import { createSignal, onCleanup, splitProps } from "solid-js";
 import { tv } from "tailwind-variants/lite";
+
 import CheckIcon from "virtual:icons/reicon/check";
 import CopyIcon from "virtual:icons/reicon/copy";
 

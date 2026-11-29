@@ -3,11 +3,6 @@ import type { Category, RuleSummary, Severity } from "~/utilities/rules";
 
 import { createEffect, createMemo, createSignal, For, on, onCleanup, Show } from "solid-js";
 import { tv } from "tailwind-variants/lite";
-import BellIcon from "virtual:icons/reicon/bell";
-import ChevronRightIcon from "virtual:icons/reicon/chevron-right";
-import CodeIcon from "virtual:icons/reicon/code";
-import GridIcon from "virtual:icons/reicon/grid";
-import WandIcon from "virtual:icons/reicon/wand";
 
 import { Badge } from "~/components/atoms/badge";
 import { IconLabel } from "~/components/atoms/icon-label";
@@ -19,6 +14,12 @@ import { SelectField } from "~/components/molecules/select-field";
 import { getCategoryIcon, getLanguageIcon, getSeverityIcon } from "~/utilities/icons";
 import { isLanguage, languages, ruleHref } from "~/utilities/rules";
 import { isEntry, useRuleSearch } from "~/utilities/search";
+
+import BellIcon from "virtual:icons/reicon/bell";
+import ChevronRightIcon from "virtual:icons/reicon/chevron-right";
+import CodeIcon from "virtual:icons/reicon/code";
+import GridIcon from "virtual:icons/reicon/grid";
+import WandIcon from "virtual:icons/reicon/wand";
 
 const languageOptions: SelectOption[] = [
 	{ value: "all", label: "All languages", icon: CodeIcon },

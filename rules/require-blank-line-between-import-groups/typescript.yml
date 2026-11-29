@@ -1,0 +1,213 @@
+id: require-blank-line-between-import-groups-typescript
+language: tsx
+severity: warning
+message: 'Separate import groups with exactly one blank line and keep a group together'
+note: |
+  Leave one blank line between import groups and none inside a group. The groups and their order are the ones in `require-import-group-order`, with internal and relative imports sharing one group.
+  The check reads the file's text because the syntax tree omits blank lines. It reports the first import of a group that lacks the blank line before it, or the second import of a group that has a blank line before it. When a block has several mistakes, the report can land on a neighboring import.
+metadata:
+  rule: require-blank-line-between-import-groups
+  category: spacing
+  description: 'Separate import groups with one blank line and keep the imports of a group together.'
+ignores:
+  - '**/*.d.ts'
+rule:
+  kind: import_statement
+  any:
+    # Boundary: the first type import follows an import of another group.
+    - all:
+        - matches: typescript-import-group-type
+        - follows:
+            kind: import_statement
+            stopBy:
+              kind: import_statement
+            not:
+              matches: typescript-import-group-type
+        - inside:
+            kind: program
+            regex: |-
+              (?:import\s*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?)[ \t]*(?://[^\n]*)?(?:\r?\n(?:[ \t]*\r?\n){2,}|\r?\n)[ \t]*import\s+type[\s{*][^"']*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?
+    # Boundary: the first builtin import follows an import of another group.
+    - all:
+        - matches: typescript-import-group-builtin
+        - follows:
+            kind: import_statement
+            stopBy:
+              kind: import_statement
+            not:
+              matches: typescript-import-group-builtin
+        - inside:
+            kind: program
+            regex: |-
+              (?:import\s*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?|import\s+type[\s{*][^"']*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?)[ \t]*(?://[^\n]*)?(?:\r?\n(?:[ \t]*\r?\n){2,}|\r?\n)[ \t]*import\s*(?:[^t"'\s]|t(?:[^y]|y(?:[^p]|p(?:[^e]|e[^\s{*]))))[^"']*["'](?:(?:node:|bun:)[^"']*["']|bun["']);?
+    # Boundary: the first external import follows an import of another group.
+    - all:
+        - matches: typescript-import-group-external
+        - follows:
+            kind: import_statement
+            stopBy:
+              kind: import_statement
+            not:
+              matches: typescript-import-group-external
+        - inside:
+            kind: program
+            regex: |-
+              (?:import\s*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?|import\s+type[\s{*][^"']*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?|import\b[^"']*["'](?:(?:node:|bun:)[^"']*["']|bun["']);?)[ \t]*(?://[^\n]*)?(?:\r?\n(?:[ \t]*\r?\n){2,}|\r?\n)[ \t]*import\s*(?:[^t"'\s]|t(?:[^y]|y(?:[^p]|p(?:[^e]|e[^\s{*]))))[^"']*["'](?:["']|[^.~nbv"'][^"']*["']|~(?:["']|[^/"'][^"']*["'])|n(?:["']|[^o"'][^"']*["']|o(?:["']|[^d"'][^"']*["']|d(?:["']|[^e"'][^"']*["']|e(?:["']|[^:"'][^"']*["']))))|b(?:["']|[^u"'][^"']*["']|u(?:["']|[^n"'][^"']*["']|n(?:[^:"'][^"']*["'])))|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?
+    # Boundary: the first index import follows an import of another group.
+    - all:
+        - matches: typescript-import-group-index
+        - follows:
+            kind: import_statement
+            stopBy:
+              kind: import_statement
+            not:
+              matches: typescript-import-group-index
+        - inside:
+            kind: program
+            regex: |-
+              (?:import\s*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?|import\s+type[\s{*][^"']*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?|import\b[^"']*["'](?:(?:node:|bun:)[^"']*["']|bun["']);?|import\b[^"']*["'](?:["']|[^.~nbv"'][^"']*["']|~(?:["']|[^/"'][^"']*["'])|n(?:["']|[^o"'][^"']*["']|o(?:["']|[^d"'][^"']*["']|d(?:["']|[^e"'][^"']*["']|e(?:["']|[^:"'][^"']*["']))))|b(?:["']|[^u"'][^"']*["']|u(?:["']|[^n"'][^"']*["']|n(?:[^:"'][^"']*["'])))|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?)[ \t]*(?://[^\n]*)?(?:\r?\n(?:[ \t]*\r?\n){2,}|\r?\n)[ \t]*import\s*(?:[^t"'\s]|t(?:[^y]|y(?:[^p]|p(?:[^e]|e[^\s{*]))))[^"']*["']\.(?:["']|/["']|/index["']|/index\.[^"']*["']);?
+    # Boundary: the first mixed import follows an import of another group.
+    - all:
+        - matches: typescript-import-group-mixed
+        - follows:
+            kind: import_statement
+            stopBy:
+              kind: import_statement
+            not:
+              matches: typescript-import-group-mixed
+        - inside:
+            kind: program
+            regex: |-
+              (?:import\s*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?|import\s+type[\s{*][^"']*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?|import\b[^"']*["'](?:(?:node:|bun:)[^"']*["']|bun["']);?|import\b[^"']*["'](?:["']|[^.~nbv"'][^"']*["']|~(?:["']|[^/"'][^"']*["'])|n(?:["']|[^o"'][^"']*["']|o(?:["']|[^d"'][^"']*["']|d(?:["']|[^e"'][^"']*["']|e(?:["']|[^:"'][^"']*["']))))|b(?:["']|[^u"'][^"']*["']|u(?:["']|[^n"'][^"']*["']|n(?:[^:"'][^"']*["'])))|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?|import\b[^"']*["']\.(?:["']|/["']|/index["']|/index\.[^"']*["']);?)[ \t]*(?://[^\n]*)?(?:\r?\n(?:[ \t]*\r?\n){2,}|\r?\n)[ \t]*import\s*(?:[^t"'\s]|t(?:[^y]|y(?:[^p]|p(?:[^e]|e[^\s{*]))))[^"']*["'](?:~/[^"']*["']|\.(?:[^/"'][^"']*["']|/(?:[^i"'][^"']*["']|i(?:["']|[^n"'][^"']*["']|n(?:["']|[^d"'][^"']*["']|d(?:["']|[^e"'][^"']*["']|e(?:["']|[^x"'][^"']*["']|x(?:[^."'][^"']*["']))))))));?
+    # Boundary: the first virtual import follows an import of another group.
+    - all:
+        - matches: typescript-import-group-virtual
+        - follows:
+            kind: import_statement
+            stopBy:
+              kind: import_statement
+            not:
+              matches: typescript-import-group-virtual
+        - inside:
+            kind: program
+            regex: |-
+              (?:import\s*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?|import\s+type[\s{*][^"']*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?|import\b[^"']*["'](?:(?:node:|bun:)[^"']*["']|bun["']);?|import\b[^"']*["'](?:["']|[^.~nbv"'][^"']*["']|~(?:["']|[^/"'][^"']*["'])|n(?:["']|[^o"'][^"']*["']|o(?:["']|[^d"'][^"']*["']|d(?:["']|[^e"'][^"']*["']|e(?:["']|[^:"'][^"']*["']))))|b(?:["']|[^u"'][^"']*["']|u(?:["']|[^n"'][^"']*["']|n(?:[^:"'][^"']*["'])))|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?|import\b[^"']*["']\.(?:["']|/["']|/index["']|/index\.[^"']*["']);?|import\b[^"']*["'](?:~/[^"']*["']|\.(?:[^/"'][^"']*["']|/(?:[^i"'][^"']*["']|i(?:["']|[^n"'][^"']*["']|n(?:["']|[^d"'][^"']*["']|d(?:["']|[^e"'][^"']*["']|e(?:["']|[^x"'][^"']*["']|x(?:[^."'][^"']*["']))))))));?)[ \t]*(?://[^\n]*)?(?:\r?\n(?:[ \t]*\r?\n){2,}|\r?\n)[ \t]*import\b[^"']*["']virtual:[^"']*["'];?
+    # Inside a group: the second side-effect import follows the first with a blank line.
+    - all:
+        - matches: typescript-import-group-side-effect
+        - follows:
+            stopBy:
+              kind: import_statement
+            all:
+              - matches: typescript-import-group-side-effect
+              - not:
+                  follows:
+                    stopBy:
+                      kind: import_statement
+                    matches: typescript-import-group-side-effect
+        - inside:
+            kind: program
+            regex: |-
+              import\s*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?[ \t]*(?://[^\n]*)?\r?\n(?:[ \t]*\r?\n)+[ \t]*import\s*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?
+    # Inside a group: the second type import follows the first with a blank line.
+    - all:
+        - matches: typescript-import-group-type
+        - follows:
+            stopBy:
+              kind: import_statement
+            all:
+              - matches: typescript-import-group-type
+              - not:
+                  follows:
+                    stopBy:
+                      kind: import_statement
+                    matches: typescript-import-group-type
+        - inside:
+            kind: program
+            regex: |-
+              import\s+type[\s{*][^"']*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?[ \t]*(?://[^\n]*)?\r?\n(?:[ \t]*\r?\n)+[ \t]*import\s+type[\s{*][^"']*["'](?:["']|[^v"'][^"']*["']|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?
+    # Inside a group: the second builtin import follows the first with a blank line.
+    - all:
+        - matches: typescript-import-group-builtin
+        - follows:
+            stopBy:
+              kind: import_statement
+            all:
+              - matches: typescript-import-group-builtin
+              - not:
+                  follows:
+                    stopBy:
+                      kind: import_statement
+                    matches: typescript-import-group-builtin
+        - inside:
+            kind: program
+            regex: |-
+              import\s*(?:[^t"'\s]|t(?:[^y]|y(?:[^p]|p(?:[^e]|e[^\s{*]))))[^"']*["'](?:(?:node:|bun:)[^"']*["']|bun["']);?[ \t]*(?://[^\n]*)?\r?\n(?:[ \t]*\r?\n)+[ \t]*import\s*(?:[^t"'\s]|t(?:[^y]|y(?:[^p]|p(?:[^e]|e[^\s{*]))))[^"']*["'](?:(?:node:|bun:)[^"']*["']|bun["']);?
+    # Inside a group: the second external import follows the first with a blank line.
+    - all:
+        - matches: typescript-import-group-external
+        - follows:
+            stopBy:
+              kind: import_statement
+            all:
+              - matches: typescript-import-group-external
+              - not:
+                  follows:
+                    stopBy:
+                      kind: import_statement
+                    matches: typescript-import-group-external
+        - inside:
+            kind: program
+            regex: |-
+              import\s*(?:[^t"'\s]|t(?:[^y]|y(?:[^p]|p(?:[^e]|e[^\s{*]))))[^"']*["'](?:["']|[^.~nbv"'][^"']*["']|~(?:["']|[^/"'][^"']*["'])|n(?:["']|[^o"'][^"']*["']|o(?:["']|[^d"'][^"']*["']|d(?:["']|[^e"'][^"']*["']|e(?:["']|[^:"'][^"']*["']))))|b(?:["']|[^u"'][^"']*["']|u(?:["']|[^n"'][^"']*["']|n(?:[^:"'][^"']*["'])))|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?[ \t]*(?://[^\n]*)?\r?\n(?:[ \t]*\r?\n)+[ \t]*import\s*(?:[^t"'\s]|t(?:[^y]|y(?:[^p]|p(?:[^e]|e[^\s{*]))))[^"']*["'](?:["']|[^.~nbv"'][^"']*["']|~(?:["']|[^/"'][^"']*["'])|n(?:["']|[^o"'][^"']*["']|o(?:["']|[^d"'][^"']*["']|d(?:["']|[^e"'][^"']*["']|e(?:["']|[^:"'][^"']*["']))))|b(?:["']|[^u"'][^"']*["']|u(?:["']|[^n"'][^"']*["']|n(?:[^:"'][^"']*["'])))|v(?:["']|[^i"'][^"']*["']|i(?:["']|[^r"'][^"']*["']|r(?:["']|[^t"'][^"']*["']|t(?:["']|[^u"'][^"']*["']|u(?:["']|[^a"'][^"']*["']|a(?:["']|[^l"'][^"']*["']|l(?:["']|[^:"'][^"']*["']))))))));?
+    # Inside a group: the second index import follows the first with a blank line.
+    - all:
+        - matches: typescript-import-group-index
+        - follows:
+            stopBy:
+              kind: import_statement
+            all:
+              - matches: typescript-import-group-index
+              - not:
+                  follows:
+                    stopBy:
+                      kind: import_statement
+                    matches: typescript-import-group-index
+        - inside:
+            kind: program
+            regex: |-
+              import\s*(?:[^t"'\s]|t(?:[^y]|y(?:[^p]|p(?:[^e]|e[^\s{*]))))[^"']*["']\.(?:["']|/["']|/index["']|/index\.[^"']*["']);?[ \t]*(?://[^\n]*)?\r?\n(?:[ \t]*\r?\n)+[ \t]*import\s*(?:[^t"'\s]|t(?:[^y]|y(?:[^p]|p(?:[^e]|e[^\s{*]))))[^"']*["']\.(?:["']|/["']|/index["']|/index\.[^"']*["']);?
+    # Inside a group: the second mixed import follows the first with a blank line.
+    - all:
+        - matches: typescript-import-group-mixed
+        - follows:
+            stopBy:
+              kind: import_statement
+            all:
+              - matches: typescript-import-group-mixed
+              - not:
+                  follows:
+                    stopBy:
+                      kind: import_statement
+                    matches: typescript-import-group-mixed
+        - inside:
+            kind: program
+            regex: |-
+              import\s*(?:[^t"'\s]|t(?:[^y]|y(?:[^p]|p(?:[^e]|e[^\s{*]))))[^"']*["'](?:~/[^"']*["']|\.(?:[^/"'][^"']*["']|/(?:[^i"'][^"']*["']|i(?:["']|[^n"'][^"']*["']|n(?:["']|[^d"'][^"']*["']|d(?:["']|[^e"'][^"']*["']|e(?:["']|[^x"'][^"']*["']|x(?:[^."'][^"']*["']))))))));?[ \t]*(?://[^\n]*)?\r?\n(?:[ \t]*\r?\n)+[ \t]*import\s*(?:[^t"'\s]|t(?:[^y]|y(?:[^p]|p(?:[^e]|e[^\s{*]))))[^"']*["'](?:~/[^"']*["']|\.(?:[^/"'][^"']*["']|/(?:[^i"'][^"']*["']|i(?:["']|[^n"'][^"']*["']|n(?:["']|[^d"'][^"']*["']|d(?:["']|[^e"'][^"']*["']|e(?:["']|[^x"'][^"']*["']|x(?:[^."'][^"']*["']))))))));?
+    # Inside a group: the second virtual import follows the first with a blank line.
+    - all:
+        - matches: typescript-import-group-virtual
+        - follows:
+            stopBy:
+              kind: import_statement
+            all:
+              - matches: typescript-import-group-virtual
+              - not:
+                  follows:
+                    stopBy:
+                      kind: import_statement
+                    matches: typescript-import-group-virtual
+        - inside:
+            kind: program
+            regex: |-
+              import\b[^"']*["']virtual:[^"']*["'];?[ \t]*(?://[^\n]*)?\r?\n(?:[ \t]*\r?\n)+[ \t]*import\b[^"']*["']virtual:[^"']*["'];?

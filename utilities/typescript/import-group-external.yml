@@ -1,0 +1,11 @@
+id: typescript-import-group-external
+language: tsx
+rule:
+  all:
+    - matches: typescript-import-value
+    - not:
+        matches: typescript-import-group-builtin
+    - not:
+        matches: typescript-import-group-index
+    - not:
+        matches: typescript-import-group-mixed

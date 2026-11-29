@@ -1,0 +1,9 @@
+id: typescript-import-group-index
+language: tsx
+rule:
+  all:
+    - matches: typescript-import-value
+    - has:
+        field: source
+        kind: string
+        regex: '^["'']\.(/|/index|/index\.[^"'']*)?["'']$'

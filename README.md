@@ -79,13 +79,16 @@ The category groups rules by what they check: `control-flow`, `error-handling`, 
 | `require-blank-line-before-control-flow` | spacing | Rust, TypeScript, Dart, Java | warning | Leave a blank line before a multi-line `if`, loop, `match`, `switch` or `try`, even when it checks the value declared on the line above. The rule skips one-line guards in Dart and Java. |
 | `require-blank-line-before-return` | spacing | Rust, TypeScript, Dart, Java | warning | Separate the final `return` of a function or closure body from the statements above it, even when the body has two statements. `if` bodies and match arms are skipped. |
 | `require-blank-line-between-documented-members` | spacing | Rust, Dart, Java | warning | Separate struct fields, enum variants and class fields that have doc comments with blank lines. |
+| `require-blank-line-between-import-groups` | spacing | TypeScript | warning | Separate import groups with one blank line and keep the imports of a group together. |
 | `require-blank-line-between-methods` | spacing | Rust, TypeScript, Dart, Java | warning | Leave a blank line after each multi-line member of an `impl`, `trait`, `mod` or class body. |
 | `require-blank-line-between-top-level-declarations` | spacing | Rust, TypeScript, Dart, Java | warning | Separate multi-line top-level declarations with a blank line. Single-line declarations and imports can stay grouped. |
 | `no-default-exports` | organization | TypeScript | warning | Use named exports. The rule skips config files and Expo Router routes. Use an `ast-grep-ignore` comment for any other framework entry point that needs a default export. |
 | `no-grouped-imports` | organization | Rust | error | Split `use a::{B, C};` into `use a::B;` and `use a::C;` on separate lines. |
 | `require-impl-after-trait` | organization | Rust | warning | When a file declares and implements a trait, the first `impl` comes right after the trait. |
 | `require-impl-method-order` | organization | Rust | hint | In an inherent `impl`, put `new` first and public methods before private ones. |
+| `require-import-group-order` | organization | TypeScript | warning | Order imports by group: side-effect, type, built-in, external, index, then internal and relative, then virtual modules. |
 | `require-imports-before-modules` | organization | Rust | warning | Put private `use` declarations before `mod` declarations. |
+| `require-sorted-named-imports` | organization | TypeScript | hint | Sort the names in an import list alphabetically by local name, ignoring case. The check compares first letters only. |
 | `no-abbreviations` | naming | Rust, TypeScript, Dart, Java | warning | Use full words in bindings, parameters, functions, fields and type names. `id` is the only allowed abbreviation. |
 | `no-shape-in-names` | naming | Rust, TypeScript, Dart, Java | warning | Do not use `shape` in declared names. |
 | `require-extension-trait-suffix` | naming | Rust | warning | A local trait implemented for a foreign type, such as `PgPool`, `SchemaBuilder` or `Context`, ends in `Extension`. |
@@ -118,6 +121,7 @@ The category groups rules by what they check: `control-flow`, `error-handling`, 
 ## Limits
 
 - Blank lines are not represented in the syntax tree. The spacing rules inspect the enclosing block's text, so a missing blank line can be reported beside the statement that needs it when a block has several such cases. `require-blank-line-between-methods` and `require-blank-line-between-documented-members` report the whole block instead of a single member.
+- ast-grep cannot compare two strings. The import rules check group order and blank lines exactly, but nothing checks that the imports inside a group are alphabetical, and `require-sorted-named-imports` compares first letters only.
 - The abbreviation checks use a word list. Keep the language-specific lists in sync when adding a term.
 - The commented-out-code check recognizes common code shapes, such as comments ending in `;` or `{`, calls, attributes and assignments.
 - TypeScript rules read the types written in the file. They do not follow aliases declared elsewhere in the same file.

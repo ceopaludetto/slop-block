@@ -1,0 +1,239 @@
+id: require-blank-line-between-import-groups-typescript
+snapshots:
+  "import \"./polyfill\";\n\nimport \"./reset\";\n":
+    labels:
+    - source: import "./reset";
+      style: primary
+      start: 22
+      end: 39
+    - source: import "./polyfill";
+      style: secondary
+      start: 0
+      end: 20
+    - source: |
+        import "./polyfill";
+
+        import "./reset";
+      style: secondary
+      start: 0
+      end: 40
+  "import \"./polyfill\";\nimport type { Alpha } from \"~/alpha\";\n":
+    labels:
+    - source: import type { Alpha } from "~/alpha";
+      style: primary
+      start: 21
+      end: 58
+    - source: import "./polyfill";
+      style: secondary
+      start: 0
+      end: 20
+    - source: |
+        import "./polyfill";
+        import type { Alpha } from "~/alpha";
+      style: secondary
+      start: 0
+      end: 59
+  "import type { Alpha } from \"alpha\";\n\nimport type { Beta } from \"beta\";\n":
+    labels:
+    - source: import type { Beta } from "beta";
+      style: primary
+      start: 37
+      end: 70
+    - source: import type { Alpha } from "alpha";
+      style: secondary
+      start: 0
+      end: 35
+    - source: |
+        import type { Alpha } from "alpha";
+
+        import type { Beta } from "beta";
+      style: secondary
+      start: 0
+      end: 71
+  "import type { Alpha } from \"~/alpha\";\nimport { delta } from \"~/delta\";\n":
+    labels:
+    - source: import { delta } from "~/delta";
+      style: primary
+      start: 38
+      end: 70
+    - source: import type { Alpha } from "~/alpha";
+      style: secondary
+      start: 0
+      end: 37
+    - source: |
+        import type { Alpha } from "~/alpha";
+        import { delta } from "~/delta";
+      style: secondary
+      start: 0
+      end: 71
+  "import {\n\talpha,\n\tbeta,\n} from \"zod\";\nimport { root } from \".\";\n":
+    labels:
+    - source: import { root } from ".";
+      style: primary
+      start: 38
+      end: 63
+    - source: |-
+        import {
+        	alpha,
+        	beta,
+        } from "zod";
+      style: secondary
+      start: 0
+      end: 37
+    - source: |
+        import {
+        	alpha,
+        	beta,
+        } from "zod";
+        import { root } from ".";
+      style: secondary
+      start: 0
+      end: 64
+  "import { alpha } from \"bun\";\nimport { beta } from \"bunyan\";\n":
+    labels:
+    - source: import { beta } from "bunyan";
+      style: primary
+      start: 29
+      end: 59
+    - source: import { alpha } from "bun";
+      style: secondary
+      start: 0
+      end: 28
+    - source: |
+        import { alpha } from "bun";
+        import { beta } from "bunyan";
+      style: secondary
+      start: 0
+      end: 60
+  "import { gamma } from \"../gamma\";\n\nimport { delta } from \"./delta\";\n":
+    labels:
+    - source: import { delta } from "./delta";
+      style: primary
+      start: 35
+      end: 67
+    - source: import { gamma } from "../gamma";
+      style: secondary
+      start: 0
+      end: 33
+    - source: |
+        import { gamma } from "../gamma";
+
+        import { delta } from "./delta";
+      style: secondary
+      start: 0
+      end: 68
+  "import { gamma } from \"../gamma\";\nimport Icon from \"virtual:icons/alpha\";\n":
+    labels:
+    - source: import Icon from "virtual:icons/alpha";
+      style: primary
+      start: 34
+      end: 73
+    - source: import { gamma } from "../gamma";
+      style: secondary
+      start: 0
+      end: 33
+    - source: |
+        import { gamma } from "../gamma";
+        import Icon from "virtual:icons/alpha";
+      style: secondary
+      start: 0
+      end: 74
+  "import { readFile } from \"node:fs\";\nimport { zod } from \"zod\";\n":
+    labels:
+    - source: import { zod } from "zod";
+      style: primary
+      start: 36
+      end: 62
+    - source: import { readFile } from "node:fs";
+      style: secondary
+      start: 0
+      end: 35
+    - source: |
+        import { readFile } from "node:fs";
+        import { zod } from "zod";
+      style: secondary
+      start: 0
+      end: 63
+  "import { zod } from \"zod\";\n\n\nimport { delta } from \"./delta\";\n":
+    labels:
+    - source: import { delta } from "./delta";
+      style: primary
+      start: 29
+      end: 61
+    - source: import { zod } from "zod";
+      style: secondary
+      start: 0
+      end: 26
+    - source: |
+        import { zod } from "zod";
+
+
+        import { delta } from "./delta";
+      style: secondary
+      start: 0
+      end: 62
+  "import { zod } from \"zod\";\n\nimport { react } from \"react\";\n":
+    labels:
+    - source: import { react } from "react";
+      style: primary
+      start: 28
+      end: 58
+    - source: import { zod } from "zod";
+      style: secondary
+      start: 0
+      end: 26
+    - source: |
+        import { zod } from "zod";
+
+        import { react } from "react";
+      style: secondary
+      start: 0
+      end: 59
+  "import { zod } from \"zod\";\nimport { delta } from \"./delta\";\n":
+    labels:
+    - source: import { delta } from "./delta";
+      style: primary
+      start: 27
+      end: 59
+    - source: import { zod } from "zod";
+      style: secondary
+      start: 0
+      end: 26
+    - source: |
+        import { zod } from "zod";
+        import { delta } from "./delta";
+      style: secondary
+      start: 0
+      end: 60
+  "import { zod } from \"zod\"; // pinned\nimport { delta } from \"./delta\";\n":
+    labels:
+    - source: import { delta } from "./delta";
+      style: primary
+      start: 37
+      end: 69
+    - source: import { zod } from "zod";
+      style: secondary
+      start: 0
+      end: 26
+    - source: |
+        import { zod } from "zod"; // pinned
+        import { delta } from "./delta";
+      style: secondary
+      start: 0
+      end: 70
+  "import { zod } from 'zod'\nimport { delta } from './delta'\n":
+    labels:
+    - source: import { delta } from './delta'
+      style: primary
+      start: 26
+      end: 57
+    - source: import { zod } from 'zod'
+      style: secondary
+      start: 0
+      end: 25
+    - source: |
+        import { zod } from 'zod'
+        import { delta } from './delta'
+      style: secondary
+      start: 0
+      end: 58
