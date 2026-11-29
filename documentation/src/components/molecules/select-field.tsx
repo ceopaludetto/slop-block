@@ -33,7 +33,8 @@ const classes = tv({
 		icon: "shrink-0",
 		indicator: "text-muted",
 		positioner: "z-[60]",
-		content: "max-h-72 overflow-y-auto rounded-md border border-line bg-ground p-1.5 text-sm text-ink shadow-[0_12px_32px_-12px_rgb(0_0_0/0.3)] focus-visible:outline-line-strong",
+		// At least as wide as the trigger, and as wide as its longest option, so a compact trigger's list stays readable.
+		content: "max-h-72 w-max min-w-(--reference-width) overflow-y-auto rounded-md border border-line bg-ground p-1.5 text-sm text-ink shadow-[0_12px_32px_-12px_rgb(0_0_0/0.3)] focus-visible:outline-line-strong",
 		item: "flex min-h-10 cursor-pointer items-center justify-between gap-3 rounded-sm px-2.5 data-highlighted:bg-ink/7 data-[state=checked]:font-medium data-[state=checked]:text-action",
 	},
 	// tailwind-variants/lite joins classes without merging them, so each variant sets the classes the other one leaves out.
@@ -56,7 +57,8 @@ const classes = tv({
 
 /**
  * A labelled Ark UI select of one value. The trigger shows the chosen option's icon. Every other
- * property goes to `Select.Root`; the list matches the trigger's width unless `positioning` says otherwise.
+ * property goes to `Select.Root`. The list is at least as wide as the trigger; a compact one opens towards the
+ * start, so it stays inside a toolbar at the end of a bar.
  */
 export function SelectField(properties: SelectFieldProperties) {
 	const [local, rest] = splitProps(properties, [
@@ -72,7 +74,11 @@ export function SelectField(properties: SelectFieldProperties) {
 
 	return (
 		<Select.Root
-			positioning={{ sameWidth: true }}
+			positioning={{
+				placement: local.compact
+					? "bottom-end"
+					: "bottom-start",
+			}}
 			{...rest}
 			collection={collection()}
 			value={[local.value]}
