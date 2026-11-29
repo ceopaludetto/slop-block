@@ -32,7 +32,7 @@ export function RuleVariant(properties: RuleVariantProperties) {
 	return (
 		<ark.div data-language={variant.language} data-tone={variant.severity.tone} {...rest}>
 			<div role="tabpanel" id={`reported-${variant.language}`} aria-labelledby="tab-reported" data-panel="reported" class={slots.panel()}>
-				<For each={variant.reported} fallback={<p class={slots.empty()}>No reported examples are recorded.</p>}>
+				<For each={variant.reported} fallback={<p class={slots.empty()}>This language has no reported examples.</p>}>
 					{(example) => (
 						<div class={slots.example()}>
 							<div innerHTML={example.code} />
@@ -53,7 +53,7 @@ export function RuleVariant(properties: RuleVariantProperties) {
 				</For>
 			</div>
 			<div role="tabpanel" id={`accepted-${variant.language}`} aria-labelledby="tab-accepted" data-panel="accepted" hidden class={slots.panel()}>
-				<For each={variant.accepted} fallback={<p class={slots.empty()}>No accepted examples are recorded.</p>}>
+				<For each={variant.accepted} fallback={<p class={slots.empty()}>This language has no accepted examples.</p>}>
 					{(code) => <div class={slots.example()} innerHTML={code} />}
 				</For>
 			</div>

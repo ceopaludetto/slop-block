@@ -68,7 +68,7 @@ const imageURL = new URL(`${pathname.match(/^\/rules\/[^/]+/)?.[0] ?? ""}/image.
 			<slot />
 		</main>
 		<footer class={slots.footer()}>
-			<p class={slots.footerContent()}>Slop Block: rules for <a class={slots.footerLink()} href="https://ast-grep.github.io">ast-grep</a> that agents run after editing Rust, TypeScript, Dart and Java.</p>
+			<p class={slots.footerContent()}>Slop Block is <a class={slots.footerLink()} href={repositoryURL}>open source on GitHub</a>.</p>
 		</footer>
 	</body>
 </html>

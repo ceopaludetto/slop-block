@@ -67,11 +67,11 @@ The category groups rules by what they check: `control-flow`, `error-handling`, 
 | Rule | Category | Languages | Severity | Checks |
 |---|---|---|---|---|
 | `no-else` | control-flow | Rust, TypeScript, Dart, Java | error | Avoid `else` and `else if`. Return, continue or break early, or use `match`/`switch`. Rust's let-else is allowed. |
-| `no-single-statement-braces` | control-flow | TypeScript, Dart, Java | warning | Drop braces around a single-line statement when the `if` has no `else`. TypeScript puts the statement on the next line; Dart and Java keep it on the same line. Has a fix. |
+| `no-single-statement-braces` | control-flow | TypeScript, Dart, Java | warning | Drop braces around a single-line statement when the `if` has no `else`. TypeScript puts the statement on the next line; Dart and Java keep it on the same line. `ast-grep scan --update-all` fixes it. |
 | `prefer-early-continue` | control-flow | Rust, TypeScript, Dart, Java | warning | When a loop body is a single `if`, invert the condition and `continue` early. |
 | `prefer-guard-clause` | control-flow | Rust, TypeScript, Dart, Java | warning | When a function body is a single `if`, invert the condition and return early. |
 | `require-early-exit-on-new-line` | control-flow | TypeScript | warning | Put a single-statement `return` or `throw` on the line after the `if` condition, with or without braces. |
-| `require-explicit-return` | control-flow | Rust | error | End functions and block closures with `return value;`. Has a fix. |
+| `require-explicit-return` | control-flow | Rust | error | End functions and block closures with `return value;`. `ast-grep scan --update-all` fixes it. |
 | `no-unwrap` | error-handling | Rust | error | Propagate errors with `?`. Code under `#[cfg(test)]` and in `tests/` may unwrap. |
 | `require-blank-line-after-guard` | spacing | Dart, Java | warning | Leave a blank line after a one-line guard such as `if (index < 0) return;`. |
 | `require-blank-line-after-multiline-statement` | spacing | Rust, TypeScript, Dart, Java | warning | Leave a blank line after a multi-line statement, such as a control-flow block, an `if` or loop without braces, a method chain or a multi-line literal. |
@@ -103,7 +103,7 @@ The category groups rules by what they check: `control-flow`, `error-handling`, 
 | `no-unsafe-dictionary-type` | types | TypeScript, Dart | error | Give dictionary values a concrete type. Generic constraints such as `T extends Record<string, unknown>` are allowed. |
 | `prefer-type-alias` | types | TypeScript | warning | Declare object types with `type`. `interface` is allowed only inside `declare module` and `declare global`. |
 | `no-async-fn-in-traits` | idioms | Rust | warning | Trait methods return `impl Future<Output = T>`. Implementations may use `async fn`. |
-| `no-conditional-empty-object-spread` | idioms | TypeScript | warning | Reject `...(condition ? { value } : {})`. |
+| `no-conditional-empty-object-spread` | idioms | TypeScript | warning | Do not spread a conditional object with an empty branch, such as `...(condition ? { value } : {})`. |
 | `prefer-extension-trait` | idioms | Rust | hint | Consider a trait method when a free function takes `&PgPool`, `&Context` or a similar type first. |
 | `prefer-function-components` | idioms | TypeScript | warning | Declare React components with `function`, not as arrow functions assigned to a `const`. |
 | `no-commented-out-code` | comments | Rust, TypeScript, Dart, Java | warning | Delete code left in comments. |

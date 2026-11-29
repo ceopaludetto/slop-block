@@ -8,7 +8,7 @@ note: |
 metadata:
   rule: no-single-statement-braces
   category: control-flow
-  description: 'Drop braces around a single-line statement when the `if` has no `else`. TypeScript puts the statement on the next line; Dart and Java keep it on the same line. Has a fix.'
+  description: 'Drop braces around a single-line statement when the `if` has no `else`. TypeScript puts the statement on the next line; Dart and Java keep it on the same line. `ast-grep scan --update-all` fixes it.'
 ignores:
   - "**/*.g.dart"
   - "**/*.gr.dart"
