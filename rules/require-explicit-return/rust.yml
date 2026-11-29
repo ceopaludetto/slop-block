@@ -7,7 +7,7 @@ note: |
 metadata:
   rule: require-explicit-return
   category: control-flow
-  description: 'End functions and block closures with `return value;`. Has a fix.'
+  description: 'End functions and block closures with `return value;`. `ast-grep scan --update-all` fixes it.'
 utils:
   value-expression:
     any:

@@ -195,7 +195,7 @@ export function RuleCatalog(properties: RuleCatalogProperties) {
 					</TextLink>
 				</Show>
 			</div>
-			<Show when={rules().length > 0} fallback={<p class={slots.empty()}>No rule matches. Change the search or pick another category or language.</p>}>
+			<Show when={rules().length > 0} fallback={<p class={slots.empty()}>No rule matches. Change the search or pick another category, language or severity.</p>}>
 				<ul aria-label="Matching rules" class={slots.list()}>
 					<For each={rules()}>
 						{(rule) => {

@@ -8,7 +8,7 @@ note: |
 metadata:
   rule: no-conditional-empty-object-spread
   category: idioms
-  description: 'Reject `...(condition ? { value } : {})`.'
+  description: 'Do not spread a conditional object with an empty branch, such as `...(condition ? { value } : {})`.'
 ignores:
   - "**/*.d.ts"
 rule:
